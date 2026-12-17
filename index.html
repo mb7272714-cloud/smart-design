@@ -175,8 +175,7 @@ const CATS=[ // id, name, order link, images per card, shown on desktop / phone
   ["brochures","بروشورات","Brochures","اطلب بروشور","Order a brochure",1,6,3],
   ["cards","كروت وليبل","Cards and labels","اطلب كروت","Order cards",1,8,6],
   ["research","أبحاث وتقارير","Papers and reports","اطلب بحث أو تقرير","Order a paper or report",1,8,6],
-  ["video","فيديوهات","Videos","اطلب فيديو","Order a video",1,6,3],
-  ["brand","لوجوهات وويب","Logos and web","اطلب لوجو","Order a logo",1,6,3]];
+  ["brand","فيديو ولوجو وويب","Video, logo and web","اطلب فيديو أو لوجو","Order a video or logo",1,6,3]];
 const opened=new Set();
 let lang="ar";
 try{ if(localStorage.getItem("sd-lang")==="en") lang="en" }catch(e){}
@@ -194,13 +193,13 @@ function card(w,shown,eager){
   b.type="button";
   const order=w.feature&&w.cat==="posters"?[1,2,3,5]:Array.from({length:Math.min(w.feature?4:shown,w.pages)},(_,i)=>i+1);
   order.forEach(i=>{const s=el("span",w.fit?"fit":""),m=new Image();if(!eager)m.loading="lazy";m.alt="";m.src=src(w,i,1);if(w.bg)s.style.background=w.bg;s.append(m);
-    if(w.cat==="video")s.insertAdjacentHTML("beforeend",'<svg class="play" viewBox="0 0 68 68" aria-hidden="true"><path d="M27 21v26l21-13z" fill="currentColor"/></svg>');p.append(s)});
+    if(w.video)s.insertAdjacentHTML("beforeend",'<svg class="play" viewBox="0 0 68 68" aria-hidden="true"><path d="M27 21v26l21-13z" fill="currentColor"/></svg>');p.append(s)});
   const h3=el("h3","",w[lang]);h3.dir=dirOf(w[lang]);x.append(h3); if(w.pages>1) x.append(el("small","",count(w)));
   b.append(p,x); b.onclick=()=>show(w); return b;
 }
 function show(w){
   $("cap").replaceChildren(Object.assign(el("bdi","",w[lang]),{dir:dirOf(w[lang])}));
-  if(w.cat==="video"){const v=document.createElement("video");v.controls=v.playsInline=true;v.poster=src(w,1,1);v.src="video/"+w.id+".mp4";$("view").replaceChildren(v);v.play().catch(()=>{})}
+  if(w.video){const v=document.createElement("video");v.controls=v.playsInline=true;v.poster=src(w,1,1);v.src="video/"+w.id+".mp4";$("view").replaceChildren(v);v.play().catch(()=>{})}
   else $("view").replaceChildren(...Array.from({length:w.pages},(_,i)=>{const m=new Image();m.alt=w[lang]+" "+(i+1);if(i>1)m.loading="lazy";m.style.aspectRatio="1.4";m.onload=()=>{m.style.aspectRatio="";m.classList.toggle("tall",m.naturalHeight>m.naturalWidth)};m.src=src(w,i+1);return m}));
   const u=wa(t("السلام عليكم، عايز تصميم زي: ","Hello, I would like a design like: ")+w[lang]); $("like").hidden=!u; if(u)$("like").href=u;
   $("box").showModal(); document.documentElement.style.overflow="hidden"; $("view").scrollTop=0; $("view").focus({preventScroll:true});

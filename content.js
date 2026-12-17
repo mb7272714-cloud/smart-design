@@ -11,13 +11,12 @@ const CONTACT = {
 
 // 2) الأعمال — كل شغل له فولدر جوه img/work باسمه، وفيه الصفحات 1.webp و2.webp وهكذا،
 //    والصور المصغرة s1.webp وs2.webp. الترتيب هنا هو ترتيب الظهور.
-//    cat: slides | posters | brochures | cards | research | video | brand
+//    cat: slides | posters | brochures | cards | research | brand
 //    pages: عدد الصفحات     feature: true  يعني يظهر بعرض القسم كله
-//    bg: لون ورا الصورة لو مقاسها مختلف     الفيديو ملفه في video باسم id.mp4
+//    bg: لون ورا الصورة لو مقاسها مختلف     الفيديو بيتكتب له video: true وملفه في video باسم id.mp4
 const WORKS = [
   { id: "khodralab",          cat: "slides", pages: 11, ar: "KhodraLab، عرض مشروع",        en: "KhodraLab investor pitch" },
   { id: "drop-of-blood",      cat: "slides", pages: 16, ar: "What Can a Drop of Blood Tell Us?", en: "What Can a Drop of Blood Tell Us?" },
-  { id: "aye-aye",            cat: "slides", pages: 15, ar: "Can Night Devil Save Your Life?", en: "Can Night Devil Save Your Life?" },
   { id: "ammonium",           cat: "slides", pages: 15, ar: "Ammonium Chloride",            en: "Ammonium Chloride" },
   { id: "mulberry",           cat: "slides", pages: 17, ar: "Mulberry Leaf",                en: "Mulberry Leaf" },
   { id: "green-damietta",     cat: "slides", pages: 17, ar: "دمياط الخضراء",                en: "Green Damietta" },
@@ -35,8 +34,6 @@ const WORKS = [
   { id: "onswik",             cat: "posters", pages: 5, feature: true, ar: "Onswik: بوستر وفلاير وبروشور وكارت شكر", en: "Onswik: poster, flyer, brochure and thank-you card" },
   { id: "hbv",                cat: "posters", pages: 6, ar: "Hepatitis B: بوستر ورول أب وكروت", en: "Hepatitis B: poster, roll-up and cards" },
   { id: "dengue",             cat: "posters", pages: 3, ar: "Dengue Fever: بوستر وبروشور",  en: "Dengue Fever: poster and brochure" },
-  { id: "beauty",             cat: "posters", pages: 1, ar: "Beauty Essentials",            en: "Beauty Essentials" },
-  { id: "topical",            cat: "posters", pages: 1, ar: "Topical Dosage Forms",         en: "Topical Dosage Forms" },
   { id: "foundayo",           cat: "posters", pages: 3, ar: "Foundayo: رول أب وبوستر وبروشور", en: "Foundayo: roll-up, poster and brochure" },
   { id: "cmv",                cat: "posters", pages: 3, ar: "Cytomegalovirus: بوستر وبروشور", en: "Cytomegalovirus: poster and brochure" },
   { id: "animal-protein",     cat: "posters", pages: 3, ar: "Animal Protein، 3 أشكال",      en: "Animal Protein, 3 styles" },
@@ -47,7 +44,6 @@ const WORKS = [
   { id: "karyotyping",        cat: "posters", pages: 1, ar: "Karyotyping",                  en: "Karyotyping" },
   { id: "rtpcr",              cat: "posters", pages: 1, ar: "Reverse Transcriptase PCR",    en: "Reverse Transcriptase PCR" },
   { id: "learning-styles",    cat: "posters", pages: 1, ar: "Learning Styles",              en: "Learning Styles" },
-  { id: "restriction-poster", cat: "posters", pages: 1, ar: "Restriction Endonucleases",    en: "Restriction Endonucleases" },
 
   { id: "silver-sulfadiazine", cat: "brochures", pages: 2, ar: "Silver Sulfadiazine",       en: "Silver Sulfadiazine" },
   { id: "fosfomycin",         cat: "brochures", pages: 2, ar: "Fosfomycin",                 en: "Fosfomycin" },
@@ -76,7 +72,6 @@ const WORKS = [
   { id: "proteins",           cat: "research", pages: 10, ar: "Proteins",                   en: "Proteins" },
   { id: "scabies-paper",      cat: "research", pages: 6,  ar: "Sarcoptes scabiei",          en: "Sarcoptes scabiei" },
   { id: "nak-atpase",         cat: "research", pages: 7,  ar: "Na⁺/K⁺ ATPase",              en: "Na⁺/K⁺ ATPase" },
-  { id: "incubators-report",  cat: "research", pages: 12, ar: "تقرير Business Incubators",  en: "Business Incubators report" },
   { id: "fasciola",           cat: "research", pages: 5,  ar: "Fasciola",                   en: "Fasciola" },
   { id: "ascaris",            cat: "research", pages: 5,  ar: "Ascaris lumbricoides",       en: "Ascaris lumbricoides" },
   { id: "scabies",            cat: "research", pages: 5,  ar: "اكتيفيتي Scabies",           en: "Scabies activity" },
@@ -84,11 +79,8 @@ const WORKS = [
   { id: "dosage-forms",       cat: "research", pages: 7,  ar: "اسايمنت Dosage Forms",       en: "Dosage Forms assignment" },
   { id: "decision-making",    cat: "research", pages: 1,  ar: "اسايمنت Decision Making",    en: "Decision Making assignment" },
 
-  { id: "ozempic-video",      cat: "video", pages: 1, ar: "Ozempic في دقيقة",               en: "Ozempic in one minute" },
-  { id: "muscle-histology",   cat: "video", pages: 1, ar: "شرح Skeletal Muscle Histology",  en: "Skeletal Muscle Histology explainer" },
-  { id: "upper-limb-nerves",  cat: "video", pages: 1, ar: "شرح Nerves of the Upper Limb",   en: "Nerves of the Upper Limb explainer" },
+  { id: "ozempic-video",      cat: "brand", video: true, pages: 1, ar: "Ozempic في دقيقة",               en: "Ozempic in one minute" },
 
   { id: "smart-design",       cat: "brand", pages: 3, ar: "لوجو Smart Design",              en: "Smart Design logo", bg: "#f7f1e4", fit: true },
-  { id: "future",             cat: "brand", pages: 1, ar: "لوجو Future",                    en: "Future logo", bg: "#ffffff", fit: true },
   { id: "pr-research",        cat: "brand", pages: 1, ar: "صفحة ويب: بحوث العلاقات العامة",  en: "Web page: public relations research", bg: "#fdf6e6", fit: true }
 ];
