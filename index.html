@@ -149,7 +149,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   <div class="bar end"><button class="btn line" id="prev" type="button" data-ar="السابق" data-en="Previous">السابق</button><a class="btn gold" id="like" data-ar="اطلب تصميم زي ده" data-en="Order one like this">اطلب تصميم زي ده</a><button class="btn line" id="next" type="button" data-ar="التالي" data-en="Next">التالي</button></div>
 </dialog>
 
-<script src="content.js"></script>
+<script>document.write(`<script src="content.js?t=${Math.floor(Date.now()/60000)}"><\/script>`)</script>
 <script>
 {
 const $=i=>document.getElementById(i), all=s=>document.querySelectorAll(s);
