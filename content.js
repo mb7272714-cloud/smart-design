@@ -13,7 +13,7 @@ const CONTACT = {
 //    كل شغل له فولدر جوه img/work باسم الـ id، وفيه:
 //      cover.webp         الصورة اللي بتظهر في الكارت
 //      1.webp, 2.webp ... الصفحات اللي بتظهر لما تدوس عليه
-//    cat: posters | flyers | brochures | cards | boxes | slides | research | brand
+//    cat: posters | flyers | brochures | cards | boxes | slides | research | video | logos
 //    pages: عدد الصفحات     ar / en: الاسم     arNote / enNote: سطر الوصف (اختياري)
 //    feature: true  يعني الكارت ياخد مكان كارتين
 //    صور الأقسام في الصفحة الرئيسية جوه img/home باسم القسم
@@ -91,6 +91,9 @@ const WORKS = [
   { id: "osha",               cat: "research", pages: 10, ar: "OSHA Inspections and Citations", en: "OSHA Inspections and Citations" },
   { id: "sahha-report",       cat: "research", pages: 11, ar: "Sahha", en: "Sahha", arNote: "تقرير مشروع، 11 صفحة", enNote: "Startup report, 11 pages" },
 
-  { id: "ozempic-video",      cat: "brand", video: true, pages: 1, ar: "Ozempic في دقيقة",               en: "Ozempic in one minute" },
-  { id: "smart-design",       cat: "brand", pages: 3, ar: "لوجو Smart Design",              en: "Smart Design logo", bg: "#f7f1e4", fit: true }
+  { id: "ozempic-video",      cat: "video", video: true, pages: 1, ar: "Ozempic في دقيقة", en: "Ozempic in one minute" },
+
+  { id: "logo-main",          cat: "logos", pages: 1, ar: "اللوجو الأساسي",       en: "Main logo", arNote: "Smart Design", enNote: "Smart Design" },
+  { id: "logo-dark",          cat: "logos", pages: 1, ar: "النسخة الغامقة",       en: "Dark version", arNote: "Smart Design", enNote: "Smart Design" },
+  { id: "logo-icon",          cat: "logos", pages: 1, ar: "أيقونة البروفايل",     en: "Profile icon", arNote: "Smart Design", enNote: "Smart Design" }
 ];

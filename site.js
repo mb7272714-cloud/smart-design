@@ -10,7 +10,8 @@ const CATS=[
   ["boxes","علب الأدوية","Medicine boxes","اطلب علبة","Order a box",["صورة واحدة","العلبة والتصميم المفرود","صور","صورة","images"],4,2],
   ["slides","بريزنتيشن","Presentations","اطلب بريزنتيشن","Order a presentation",["شريحة واحدة","شريحتين","شرايح","شريحة","slides"],3,1],
   ["research","أبحاث وتقارير","Papers and reports","اطلب بحث","Order a paper",P,5,2],
-  ["brand","فيديو ولوجو","Video and logo","اطلب لوجو","Order a logo",D,2,1]
+  ["video","فيديوهات","Videos","اطلب فيديو","Order a video",["فيديو","فيديوهين","فيديوهات","فيديو","videos"],2,1],
+  ["logos","لوجوهات","Logos","اطلب لوجو","Order a logo",D,3,1]
 ].filter(c=>WORKS.some(w=>w.cat===c[0]));
 const phone=matchMedia("(max-width:700px)");
 let lang="ar"; try{ if(localStorage.getItem("sd-lang")==="en") lang="en" }catch(e){}
@@ -39,8 +40,11 @@ function home(){
   g.append(...CATS.map((c,i)=>{
     const a=link("tile","","#"+c[0]), x=el("span","text");
     x.append(el("b","",t(c[1],c[2])),el("small","",works(WORKS.filter(w=>w.cat===c[0]).length)));
-    a.append(pic(`img/home/${c[0]}.webp`,i<(phone.matches?4:8)),x); return a;
+    a.append(pic(`img/home/${c[0]}.webp`,i<(phone.matches?4:6)),x); return a;
   }));
+  // on narrow screens the tiles sit two by two, so an order tile closes an odd row
+  const o=wa(t("السلام عليكم، عايز أطلب تصميم","Hello, I would like to order a design"));
+  if(CATS.length%2&&o){const a=link("ask pair","",o);a.append(el("b","",t("تصميمك الجاي هنا","Your design goes here")),el("span","",t("اطلب دلوقتي","Order now")));g.append(a)}
   const box=el("div","wrap home"); box.append(el("h2","",t("أعمالنا","Our work")),g); return [box];
 }
 

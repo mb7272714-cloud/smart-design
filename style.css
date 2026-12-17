@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* home tiles */
 .home{padding-block:38px 56px}
 .home h2{font-size:clamp(24px,2.8vw,34px);line-height:1.35;margin-bottom:18px}
-.tiles{display:grid;gap:20px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}.ask.pair{display:none}
 .tile{display:block;border-radius:10px;overflow:hidden;background:var(--deep);color:#fff;text-decoration:none}
 .tile .pic{aspect-ratio:8/5;border-radius:0}
 .tile .text{display:block;padding:12px 16px 15px}
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card:hover{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
 .pic{display:block;position:relative;width:100%;aspect-ratio:var(--r);border-radius:5px;overflow:hidden;background:var(--mist)}
 .pic img{width:100%;height:100%;object-fit:cover;object-position:top}
-.slides{--r:16/9}.posters,.flyers{--r:3/4}.brochures{--r:24/17}.cards,.boxes{--r:4/3}.research{--r:10/13}.brand{--r:8/5}
+.slides{--r:16/9}.posters,.flyers{--r:3/4}.brochures{--r:24/17}.cards,.boxes{--r:4/3}.research{--r:10/13}.video,.logos{--r:8/5}
 .card h3{margin:11px 6px 0;font-size:17px;font-weight:700;line-height:1.45}
 [dir=rtl] .card h3{text-align:right}[dir=ltr] .card h3{text-align:left}
 .card small{margin:2px 6px 6px;font-size:14.5px;line-height:1.5;color:var(--soft)}
@@ -95,7 +95,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 
 @media(max-width:1000px){
  .hero .wrap{gap:20px}.grid,.tiles{gap:14px}
- .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ask.pair{display:flex}
  .card h3{font-size:15.5px}.card small{font-size:13.5px}
 }
 @media(max-width:700px){
@@ -109,7 +109,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
  .tile .text{padding:9px 11px 12px}.tile b{font-size:16px}.tile small{font-size:14px}
  .top .wrap{padding-block:10px 14px;gap:12px}.top .btn{padding-inline:14px;font-size:15.5px;min-height:46px}
  .grid{gap:12px;padding-top:16px}.card{padding:6px}.card h3{margin-top:9px}
- .slides h3,.brochures h3,.brand h3{font-size:18px}
+ .slides h3,.brochures h3,.video h3,.logos h3{font-size:18px}
  .research .wide{grid-column:auto}.research .wide .pic{flex:none;aspect-ratio:var(--r)}.research .wide .pic img{object-position:0 0}
  .posters .wide .pic{flex:none;aspect-ratio:3/2}
  .ask{min-height:130px}.ask b{font-size:16px}
