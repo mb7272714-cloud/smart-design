@@ -11,7 +11,7 @@ const CONTACT = {
 
 // 2) الأعمال — كل شغل له فولدر جوه img/work باسمه، وفيه الصفحات 1.webp و2.webp وهكذا،
 //    والصور المصغرة s1.webp وs2.webp. الترتيب هنا هو ترتيب الظهور.
-//    cat: slides | posters | brochures | cards | research | brand
+//    cat: slides | posters | brochures | cards | boxes | research | brand
 //    pages: عدد الصفحات     feature: true  يعني يظهر بعرض القسم كله
 //    bg: لون ورا الصورة لو مقاسها مختلف     الفيديو بيتكتب له video: true وملفه في video باسم id.mp4
 const WORKS = [
@@ -63,6 +63,11 @@ const WORKS = [
   { id: "ciprocin",           cat: "cards", pages: 1, ar: "كروت شوكولاتة Ciprocin",         en: "Ciprocin chocolate cards" },
   { id: "thank-you-nmu",      cat: "cards", pages: 1, ar: "كروت شكر PharmD",                en: "PharmD thank-you cards" },
   { id: "foundayo-stickers",  cat: "cards", pages: 1, ar: "ستيكرات Foundayo",               en: "Foundayo stickers" },
+
+  { id: "onswik-box",         cat: "boxes", pages: 2, ar: "علبة Onswik",                    en: "Onswik box" },
+  { id: "januvia-box",        cat: "boxes", pages: 2, ar: "علبة Januvia",                   en: "Januvia box" },
+  { id: "foundayo-box",       cat: "boxes", pages: 2, ar: "علبة Foundayo",                  en: "Foundayo box" },
+  { id: "xigduo-box",         cat: "boxes", pages: 3, ar: "علبتين Xigduo XR",               en: "Xigduo XR boxes" },
 
   { id: "cefa-storm",         cat: "research", pages: 11, feature: true, ar: "Cefa Storm: كتيب على شكل ملف قضية", en: "Cefa Storm: a booklet designed as a case file" },
   { id: "osha",               cat: "research", pages: 10, ar: "OSHA Inspections and Citations", en: "OSHA Inspections and Citations" },

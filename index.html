@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Smart Design</title>
-<meta name="claude:search" content="Portfolio website for the Smart Design group, in Arabic and English. Visitors browse presentations, posters, brochures, cards, papers, videos and logos by section, open any project to see all its pages, and order on WhatsApp or Facebook. Deep teal and gold look with a large SD logo.">
-<meta name="description" content="Smart Design: بريزنتيشن وبوسترات وبروشورات وكروت وأبحاث وفيديوهات ولوجوهات. شوف الشغل واطلب على واتساب.">
+<meta name="claude:search" content="Portfolio website for the Smart Design group, in Arabic and English. Visitors browse presentations, posters, brochures, cards, medicine boxes, papers, videos and logos by section, open any project to see all its pages, and order on WhatsApp or Facebook. Deep teal and gold look with a large SD logo.">
+<meta name="description" content="Smart Design: بريزنتيشن وبوسترات وبروشورات وكروت وعلب أدوية وأبحاث وفيديوهات ولوجوهات. شوف الشغل واطلب على واتساب.">
 <meta property="og:title" content="Smart Design">
 <meta property="og:description" content="Your task, our design">
 <meta property="og:image" content="https://mb7272714-cloud.github.io/smart-design/img/share.jpg">
@@ -71,7 +71,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <img class="mark" src="img/logo.png" width="742" height="742" alt="Smart Design">
   <div>
     <h1>Smart Design</h1>
-    <p data-ar="المطلوب عليك، والتصميم علينا. بريزنتيشن وبوسترات وبروشورات وكروت وأبحاث وفيديوهات ولوجوهات." data-en="Your task, our design. Presentations, posters, brochures, cards, papers, videos and logos.">المطلوب عليك، والتصميم علينا. بريزنتيشن وبوسترات وبروشورات وكروت وأبحاث وفيديوهات ولوجوهات.</p>
+    <p data-ar="المطلوب عليك، والتصميم علينا. بريزنتيشن وبوسترات وبروشورات وكروت وعلب أدوية وأبحاث وفيديوهات ولوجوهات." data-en="Your task, our design. Presentations, posters, brochures, cards, medicine boxes, papers, videos and logos.">المطلوب عليك، والتصميم علينا. بريزنتيشن وبوسترات وبروشورات وكروت وعلب أدوية وأبحاث وفيديوهات ولوجوهات.</p>
     <div class="acts">
       <a class="btn gold" data-link="whatsapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200c-1.6 0-3-.4-4.3-1.200l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.5-6.100c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.5-.7-2.5-1.4-3.4-3-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.300s1 2.7 1.1 2.800c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.2-.2-.3-.5-.4Z"/></svg><span data-ar="اطلب على واتساب" data-en="Order on WhatsApp">اطلب على واتساب</span></a>
       <a class="btn line" href="#slides" data-ar="شوف الشغل" data-en="See the work">شوف الشغل</a>
@@ -87,7 +87,7 @@ section:nth-of-type(even){background:var(--mist)}
 .head a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#0f6b67;text-underline-offset:6px}
 .head a:hover{color:var(--ink)}
 .grid{display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.posters .grid,.cards .grid,.research .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.posters .grid,.cards .grid,.boxes .grid,.research .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;position:relative;width:100%;padding:0;border:1px solid #c9dad7;border-radius:10px;background:#fff;text-align:start;outline:2px solid transparent;outline-offset:5px}
 .pics{display:grid;gap:4px;padding:8px 8px 0}
 .pics span{display:block;overflow:hidden;position:relative;border-radius:4px;background:#eef3f2}
@@ -105,7 +105,7 @@ section:nth-of-type(even){background:var(--mist)}
 .slides .pics span,.video .pics span{aspect-ratio:16/9}.slides .pics span:first-child{grid-column:1/-1}
 .posters .pics span{aspect-ratio:3/4}
 .brochures .pics span{aspect-ratio:1.41}
-.cards .pics span{aspect-ratio:4/3}
+.cards .pics span,.boxes .pics span{aspect-ratio:4/3}
 .research .pics span{aspect-ratio:4/5}
 .brand .pics span{aspect-ratio:16/10}
 .play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:var(--gold);color:#1d1503}
@@ -115,10 +115,10 @@ section:nth-of-type(even){background:var(--mist)}
 .posters .wide .pics span:nth-child(1){grid-column:1}.posters .wide .pics span:nth-child(2){grid-column:3}
 .research .wide .pics{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.research .wide .pics span{aspect-ratio:7/10}
 .more{display:flex;margin:26px auto 0;background:var(--deep);color:#fff}.more:hover{background:var(--deep2)}
-@media(max-width:900px){.grid,.posters .grid,.cards .grid,.research .grid{gap:14px}.card h3{font-size:16px}.card small{font-size:14px}.text{padding:9px 11px 12px}}
+@media(max-width:900px){.grid,.posters .grid,.cards .grid,.boxes .grid,.research .grid{gap:14px}.card h3{font-size:16px}.card small{font-size:14px}.text{padding:9px 11px 12px}}
 @media(max-width:700px){
  section{padding-block:34px 40px}.head{margin-bottom:16px}.more{width:100%}
- .grid{grid-template-columns:minmax(0,1fr)}.posters .grid,.cards .grid,.research .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .grid{grid-template-columns:minmax(0,1fr)}.posters .grid,.cards .grid,.boxes .grid,.research .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .slides .card h3,.brochures .card h3,.video .card h3,.brand .card h3,.wide h3{font-size:18px}
  .pics{padding:6px 6px 0}
  .research .wide .pics{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -174,6 +174,7 @@ const CATS=[ // id, name, order link, images per card, shown on desktop / phone
   ["posters","بوسترات ورول أب","Posters and roll-ups","اطلب بوستر","Order a poster",1,8,6],
   ["brochures","بروشورات","Brochures","اطلب بروشور","Order a brochure",1,6,3],
   ["cards","كروت وليبل","Cards and labels","اطلب كروت","Order cards",1,8,6],
+  ["boxes","علب الأدوية","Medicine boxes","اطلب علبة","Order a box",1,8,6],
   ["research","أبحاث وتقارير","Papers and reports","اطلب بحث أو تقرير","Order a paper or report",1,8,6],
   ["brand","فيديو ولوجو وويب","Video, logo and web","اطلب فيديو أو لوجو","Order a video or logo",1,6,3]];
 const opened=new Set();
@@ -184,8 +185,8 @@ const num=CONTACT.whatsapp.replace(/\D/g,"");
 const wa=msg=>num&&"https://wa.me/"+num+"?text="+encodeURIComponent(msg);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const src=(w,i,s)=>`img/work/${w.id}/${s?"s":""}${i}.webp`;
-const UNIT={slides:["شريحة","شرايح","slides"],research:["صفحة","صفحات","pages"],brochures:["وش","وشوش","sides"]}, DES=["تصميم","تصميمات","designs"];
-const count=w=>{const u=UNIT[w.cat]||DES;return w.pages===2&&lang==="ar"?{brochures:"وشين",research:"صفحتين"}[w.cat]||"تصميمين":w.pages+" "+(lang==="en"?u[2]:u[w.pages>2&&w.pages<11?1:0])};
+const UNIT={slides:["شريحة","شرايح","slides"],research:["صفحة","صفحات","pages"],brochures:["وش","وشوش","sides"],boxes:["صورة","صور","images"]}, DES=["تصميم","تصميمات","designs"];
+const count=w=>{const u=UNIT[w.cat]||DES;return w.pages===2&&lang==="ar"?{brochures:"وشين",research:"صفحتين",boxes:"صورتين"}[w.cat]||"تصميمين":w.pages+" "+(lang==="en"?u[2]:u[w.pages>2&&w.pages<11?1:0])};
 
 const dirOf=s=>/[\u0600-\u06ff]/.test(s)?"rtl":"ltr";
 function card(w,shown,eager){
