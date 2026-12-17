@@ -5,6 +5,7 @@ const $=i=>document.getElementById(i), all=s=>document.querySelectorAll(s);
    id: name (ar, en), order link (ar, en), what one page is called (one, two, 3-10, 11+, English), columns on desktop / phone */
 const D=["تصميم واحد","تصميمين","تصميمات","تصميم","designs"], P=["صفحة واحدة","صفحتين","صفحات","صفحة","pages"];
 const CATS={
+  team:     ["شغل تيم كامل","Full team packages","اطلب الباكدج","Order a full package",D,3,1],
   posters:  ["بوسترات ورول أب","Posters and roll-ups","اطلب بوستر","Order a poster",D,4,2],
   flyers:   ["فلايرات","Flyers","اطلب فلاير","Order a flyer",D,5,2],
   brochures:["بروشورات","Brochures","اطلب بروشور","Order a brochure",["صفحة واحدة","وش وضهر","صفحات","صفحة","sides"],4,1],
@@ -15,6 +16,7 @@ const CATS={
   video:    ["فيديوهات","Videos","اطلب فيديو","Order a video",["فيديو","فيديوهين","فيديوهات","فيديو","videos"],2,1],
   logos:    ["لوجوهات","Logos","اطلب لوجو","Order a logo",D,3,1]
 };
+const PARTS={poster:["البوستر","Poster"],rollup:["الرول أب","Roll-up"],flyer:["الفلاير A4","A4 flyer"],brochure:["البروشور","Brochure"],cards:["الكروت","Cards"],stickers:["الستيكرات","Stickers"]};
 const IDS=Object.keys(CATS), worksOf=k=>WORKS.filter(w=>w.cat===k);
 
 /* ---------- helpers ---------- */
@@ -28,16 +30,19 @@ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className
 const link=(cls,text,href)=>{const a=el("a",cls,text);a.href=href;if(href[0]!=="#"){a.target="_blank";a.rel="noopener"}return a};
 const dirOf=s=>/[\u0600-\u06ff]/.test(s)?"rtl":"ltr";
 const file=(w,n)=>`img/work/${w.id}/${n}`;
+// a page is a number in the project's own folder (or in src), or "folder/number"
+const pagesOf=w=>w.parts?Object.values(w.parts).flat():w.use||Array.from({length:w.pages||1},(_,i)=>i+1);
+const pageFile=(w,n)=>typeof n==="number"?`img/work/${w.src||w.id}/${n}.webp`:`img/work/${n}.webp`;
 const count=n=>lang==="en"?n+(n===1?" project":" projects"):n===1?"عمل واحد":n===2?"عملين":n<11?n+" أعمال":n+" عمل";
 const price=k=>{const p=String(PRICES[k]||"").trim();return p&&t(`يبدأ من ${p} جنيه`,`From EGP ${p}`)};
 function note(w,u){
   if(w[lang+"Note"]) return w[lang+"Note"];
   if(w.video) return t("فيديو","Video");
-  const n=w.pages;
+  const n=pagesOf(w).length;
   return lang==="en"?(n===1?"1 "+u[4].slice(0,-1):n+" "+u[4]):n===1?u[0]:n===2?u[1]:n+" "+(n<11?u[2]:u[3]);
 }
 // cover.avif is the light one; cover.webp, then the first page, stand in when it is missing
-const coversOf=w=>[file(w,"cover.avif"),file(w,"cover.webp"),file(w,"1.webp")];
+const coversOf=w=>[file(w,"cover.avif"),file(w,"cover.webp"),pageFile(w,pagesOf(w)[0])];
 
 /* ---------- a section: built once, then kept ---------- */
 const built=new Map();
@@ -54,7 +59,7 @@ function section(k){
   const key=k+lang+phone.matches; if(built.has(key)) return built.get(key);
   const c=CATS[k], [ar,en,oar,oen,u,big,small]=c, cols=phone.matches?small:big, mine=worksOf(k), o=order(c), cost=price(k);
   const top=el("div","top"), tw=el("div","wrap"), name=el("div");
-  name.append(link("back",t("كل الأقسام","All sections"),"#"),el("h1","",t(ar,en)),el("p","",count(mine.length)+(cost?t("، ",", ")+cost:"")));
+  name.append(link("back",t("كل الأقسام","All sections"),"#"),el("h1","",t(ar,en)),el("p","",count(mine.length)+(k==="team"?t("، كل قطع المشروع مع بعض",", every piece of the project together"):"")+(cost?t("، ",", ")+cost:"")));
   tw.append(name); if(o) tw.append(link("btn gold",t(oar,oen),o)); top.append(tw);
   const g=el("div","grid "+k); g.style.setProperty("--n",cols);
   g.append(...mine.map((w,i)=>card(w,u,i,cols*(cols>2?1:2))));
@@ -79,13 +84,15 @@ function show(w,cover){
   if(w.video){const f=el("video");f.controls=f.playsInline=true;f.preload="metadata";f.poster=file(w,"cover.webp");f.src="video/"+w.id+".mp4";view.replaceChildren(f);f.play().catch(()=>{})}
   else{
     const r={slides:1.78,brochures:1.41,research:.65,flyers:.72,posters:.7}[w.cat]||1.4;
-    view.replaceChildren(...Array.from({length:w.pages},(_,i)=>{
+    const one=(n,i)=>{
       const m=new Image(); m.alt=w[lang]+" "+(i+1); m.decoding="async"; m.style.aspectRatio=r; if(r<1)m.className="tall";
       // the cover is already here, so it fills the first page until that page arrives
-      if(!i&&!w.feature&&cover) m.style.background=`#fff url("${cover}") top/100% no-repeat`;
+      if(!i&&!w.feature&&!w.parts&&cover) m.style.background=`#fff url("${cover}") top/100% no-repeat`;
       m.onload=()=>{m.style.background="";m.style.aspectRatio=m.naturalWidth+"/"+m.naturalHeight;m.className=m.naturalHeight>m.naturalWidth?"tall":""};
-      m.dataset.src=file(w,i+1+".webp"); see.observe(m); return m;
-    }));
+      m.dataset.src=pageFile(w,n); see.observe(m); return m;
+    };
+    // a team package names each piece
+    view.replaceChildren(...(w.parts?Object.entries(w.parts).flatMap(([k,l],i)=>[el("h3","",t(PARTS[k][0],PARTS[k][1])),...l.map((n,x)=>one(n,i+x+1))]):pagesOf(w).map(one)));
   }
   view.scrollTop=0; view.focus({preventScroll:true});
 }
@@ -136,7 +143,7 @@ addEventListener("load",()=>{
   const net=navigator.connection||{}, idle=window.requestIdleCallback||(f=>setTimeout(f,300));
   if("serviceWorker" in navigator&&location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
   if(net.saveData||/2g/.test(net.effectiveType||"")) return;
-  const list=IDS.flatMap(k=>worksOf(k).slice(0,4).map(w=>coversOf(w)[0]));
+  const list=IDS.flatMap(k=>worksOf(k).slice(0,3).map(w=>coversOf(w)[0]));
   const next=()=>{const s=list.shift();if(!s)return;const m=new Image();m.fetchPriority="low";m.onload=m.onerror=()=>idle(next);m.src=s};
   idle(()=>{next();next();next()});
 });

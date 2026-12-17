@@ -12,6 +12,7 @@ const CONTACT = {
 // 2) الأسعار: اكتب الرقم بس بالجنيه بين العلامتين، مثال: posters: "150"
 //    اللي فاضي بيظهر مكانه "اعرف السعر" وبيفتح واتساب
 const PRICES = {
+  team: "",
   posters: "", flyers: "", brochures: "", cards: "", boxes: "",
   slides: "", research: "", video: "", logos: ""
 };
@@ -26,29 +27,44 @@ const ORDER = {
 //    كل شغل له فولدر جوه img/work باسم الـ id، وفيه:
 //      cover.webp         الصورة اللي بتظهر في الكارت (cover.avif نفس الصورة أخف، اختياري)
 //      1.webp, 2.webp ... الصفحات اللي بتظهر لما تدوس عليه
-//    cat: posters | flyers | brochures | cards | boxes | slides | research | video | logos
+//    cat: team | posters | flyers | brochures | cards | boxes | slides | research | video | logos
 //    pages: عدد الصفحات     ar / en: الاسم     arNote / enNote: سطر الوصف (اختياري)
+//    src + use: ياخد صفحات معينة من فولدر شغل تاني، عشان القطعة تظهر في مكانين من غير ما تترفع مرتين
+//    parts: قطع شغل التيم وأرقام صفحات كل قطعة
 //    feature: true  يعني الكارت ياخد مكان كارتين
 //    صور الأقسام في الصفحة الرئيسية جوه img/home باسم القسم
 //    الفيديو بيتكتب له video: true وملفه في فولدر video باسم id.mp4
 const WORKS = [
-  { id: "onswik",             cat: "posters", pages: 5, feature: true, ar: "Onswik", en: "Onswik", arNote: "بوستر وفلاير وبروشور وكارت شكر", enNote: "Poster, flyer, brochure and thank-you card" },
-  { id: "hbv", cat: "posters", pages: 6, ar: "Hepatitis B", en: "Hepatitis B", arNote: "بوستر وكروت ورول أب", enNote: "Poster, cards and roll-up" },
-  { id: "dengue", cat: "posters", pages: 4, ar: "Dengue Fever", en: "Dengue Fever", arNote: "بوستر وفلاير وبروشور", enNote: "Poster, flyer and brochure" },
-  { id: "foundayo", cat: "posters", pages: 4, ar: "Foundayo", en: "Foundayo", arNote: "بوستر وفلاير وبروشور ورول أب", enNote: "Poster, flyer, brochure and roll-up" },
-  { id: "cmv", cat: "posters", pages: 4, ar: "Cytomegalovirus", en: "Cytomegalovirus", arNote: "بوستر وفلاير وبروشور", enNote: "Poster, flyer and brochure" },
-  { id: "animal-protein",     cat: "posters", pages: 3, ar: "Animal Protein", en: "Animal Protein", arNote: "3 أشكال للبوستر", enNote: "Poster in 3 styles" },
-  { id: "pertussis", cat: "posters", pages: 3, ar: "Bordetella pertussis", en: "Bordetella pertussis", arNote: "بوستر وفلاير ورول أب", enNote: "Poster, flyer and roll-up" },
+  { id: "team-onswik", cat: "team", src: "onswik", ar: "Onswik", en: "Onswik", arNote: "بوستر، فلاير، بروشور، كارت شكر", enNote: "Poster, flyer, brochure, thank-you card",
+    parts: { poster: [1], flyer: [2], brochure: [3, 4], cards: [5] } },
+  { id: "team-foundayo", cat: "team", src: "foundayo", ar: "Foundayo", en: "Foundayo", arNote: "بوستر، رول أب، فلاير، بروشور، ستيكرات", enNote: "Poster, roll-up, flyer, brochure, stickers",
+    parts: { poster: [1], rollup: [4], flyer: [2], brochure: [3], stickers: ["foundayo-stickers/1"] } },
+  { id: "team-hbv", cat: "team", src: "hbv", ar: "Hepatitis B", en: "Hepatitis B", arNote: "بوستر، رول أب، كروت عربي وإنجليزي", enNote: "Poster, roll-up, cards in Arabic and English",
+    parts: { poster: [1], rollup: [6], cards: [2, 3, 4, 5] } },
+  { id: "team-cmv", cat: "team", src: "cmv", ar: "Cytomegalovirus", en: "Cytomegalovirus", arNote: "بوستر، فلاير، بروشور", enNote: "Poster, flyer, brochure",
+    parts: { poster: [1], flyer: [2], brochure: [3, 4] } },
+  { id: "team-dengue", cat: "team", src: "dengue", ar: "Dengue Fever", en: "Dengue Fever", arNote: "بوستر، فلاير، بروشور", enNote: "Poster, flyer, brochure",
+    parts: { poster: [1], flyer: [2], brochure: [3, 4] } },
+  { id: "team-pertussis", cat: "team", src: "pertussis", ar: "Bordetella pertussis", en: "Bordetella pertussis", arNote: "بوستر، رول أب، فلاير", enNote: "Poster, roll-up, flyer",
+    parts: { poster: [1], rollup: [3], flyer: [2] } },
+
+  { id: "onswik",             cat: "posters", use: [1],       ar: "Onswik",               en: "Onswik" },
+  { id: "hbv",                cat: "posters", use: [1, 6],    ar: "Hepatitis B",          en: "Hepatitis B", arNote: "بوستر ورول أب", enNote: "Poster and roll-up" },
+  { id: "dengue",             cat: "posters", use: [1],       ar: "Dengue Fever",         en: "Dengue Fever" },
+  { id: "foundayo",           cat: "posters", use: [4, 1],    ar: "Foundayo",             en: "Foundayo", arNote: "بوستر ورول أب", enNote: "Poster and roll-up" },
+  { id: "cmv",                cat: "posters", use: [1],       ar: "Cytomegalovirus",      en: "Cytomegalovirus" },
+  { id: "animal-protein",     cat: "posters", pages: 3,       ar: "Animal Protein",       en: "Animal Protein", arNote: "3 أشكال للبوستر", enNote: "Poster in 3 styles" },
+  { id: "pertussis",          cat: "posters", use: [1, 3],    ar: "Bordetella pertussis", en: "Bordetella pertussis", arNote: "بوستر ورول أب", enNote: "Poster and roll-up" },
   { id: "mec233",             cat: "posters", pages: 1, ar: "Human and Equipment Safety",   en: "Human and Equipment Safety" },
   { id: "hip-tests",          cat: "posters", pages: 1, ar: "Hip Joint Special Tests",      en: "Hip Joint Special Tests" },
   { id: "dysmenorrhea",       cat: "posters", pages: 1, ar: "Dysmenorrhea",                 en: "Dysmenorrhea" },
   { id: "rtpcr",              cat: "posters", pages: 1, ar: "Reverse Transcriptase PCR",    en: "Reverse Transcriptase PCR" },
 
-  { id: "flyer-onswik", cat: "flyers", pages: 1, ar: "Onswik", en: "Onswik" },
-  { id: "flyer-dengue", cat: "flyers", pages: 1, ar: "Dengue Fever", en: "Dengue Fever" },
-  { id: "flyer-foundayo", cat: "flyers", pages: 1, ar: "Foundayo", en: "Foundayo" },
-  { id: "flyer-pertussis", cat: "flyers", pages: 1, ar: "Bordetella pertussis", en: "Bordetella pertussis" },
-  { id: "flyer-cmv", cat: "flyers", pages: 1, ar: "Cytomegalovirus", en: "Cytomegalovirus" },
+  { id: "flyer-onswik", cat: "flyers", src: "onswik", use: [2], ar: "Onswik", en: "Onswik" },
+  { id: "flyer-dengue", cat: "flyers", src: "dengue", use: [2], ar: "Dengue Fever", en: "Dengue Fever" },
+  { id: "flyer-foundayo", cat: "flyers", src: "foundayo", use: [2], ar: "Foundayo", en: "Foundayo" },
+  { id: "flyer-pertussis", cat: "flyers", src: "pertussis", use: [2], ar: "Bordetella pertussis", en: "Bordetella pertussis" },
+  { id: "flyer-cmv", cat: "flyers", src: "cmv", use: [2], ar: "Cytomegalovirus", en: "Cytomegalovirus" },
 
   { id: "fosfomycin",         cat: "brochures", pages: 2, ar: "Fosfomycin",                 en: "Fosfomycin" },
   { id: "tobramycin",         cat: "brochures", pages: 2, ar: "Tobramycin",                 en: "Tobramycin" },
@@ -58,6 +74,10 @@ const WORKS = [
   { id: "clotrimazole",       cat: "brochures", pages: 2, ar: "Clotrimazole",               en: "Clotrimazole" },
   { id: "fluconazole",        cat: "brochures", pages: 2, ar: "Fluconazole",                en: "Fluconazole" },
   { id: "colistimethate",     cat: "brochures", pages: 2, ar: "Colistimethate Sodium",      en: "Colistimethate Sodium" },
+  { id: "brochure-onswik",    cat: "brochures", src: "onswik",   use: [3, 4], ar: "Onswik",          en: "Onswik" },
+  { id: "brochure-foundayo",  cat: "brochures", src: "foundayo", use: [3],    ar: "Foundayo",        en: "Foundayo" },
+  { id: "brochure-cmv",       cat: "brochures", src: "cmv",      use: [3, 4], ar: "Cytomegalovirus", en: "Cytomegalovirus" },
+  { id: "brochure-dengue",    cat: "brochures", src: "dengue",   use: [3, 4], ar: "Dengue Fever",    en: "Dengue Fever" },
 
   { id: "januvia",            cat: "cards", pages: 2, ar: "كروت شكر Januvia",               en: "Januvia thank-you cards" },
   { id: "crafted-smiles",     cat: "cards", pages: 1, ar: "كارت Crafted Smiles",            en: "Crafted Smiles card" },
@@ -67,6 +87,8 @@ const WORKS = [
   { id: "ciprocin",           cat: "cards", pages: 1, ar: "كروت شوكولاتة Ciprocin",         en: "Ciprocin chocolate cards" },
   { id: "thank-you-nmu",      cat: "cards", pages: 1, ar: "كروت شكر PharmD",                en: "PharmD thank-you cards" },
   { id: "foundayo-stickers",  cat: "cards", pages: 1, ar: "ستيكرات Foundayo",               en: "Foundayo stickers" },
+  { id: "card-onswik",        cat: "cards", src: "onswik", use: [5],          ar: "كارت شكر Onswik",      en: "Onswik thank-you card" },
+  { id: "card-hbv",           cat: "cards", src: "hbv",    use: [2, 3, 4, 5], ar: "كروت توعية Hepatitis B", en: "Hepatitis B awareness cards" },
 
   { id: "onswik-box",         cat: "boxes", pages: 2, ar: "علبة Onswik",                    en: "Onswik box" },
   { id: "januvia-box",        cat: "boxes", pages: 2, ar: "علبة Januvia",                   en: "Januvia box" },
