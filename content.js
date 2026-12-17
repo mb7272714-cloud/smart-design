@@ -15,21 +15,21 @@ const CONTACT = {
 //    pages: عدد الصفحات     feature: true  يعني يظهر بعرض القسم كله
 //    bg: لون ورا الصورة لو مقاسها مختلف     الفيديو بيتكتب له video: true وملفه في video باسم id.mp4
 const WORKS = [
+  { id: "fashion",            cat: "slides", pages: 5,  ar: "Fashion & Style",              en: "Fashion & Style" },
+  { id: "ion-chromatography", cat: "slides", pages: 17, ar: "Ion Chromatography",           en: "Ion Chromatography" },
   { id: "khodralab",          cat: "slides", pages: 11, ar: "KhodraLab، عرض مشروع",        en: "KhodraLab investor pitch" },
-  { id: "drop-of-blood",      cat: "slides", pages: 16, ar: "What Can a Drop of Blood Tell Us?", en: "What Can a Drop of Blood Tell Us?" },
   { id: "ammonium",           cat: "slides", pages: 15, ar: "Ammonium Chloride",            en: "Ammonium Chloride" },
   { id: "mulberry",           cat: "slides", pages: 17, ar: "Mulberry Leaf",                en: "Mulberry Leaf" },
   { id: "green-damietta",     cat: "slides", pages: 17, ar: "دمياط الخضراء",                en: "Green Damietta" },
   { id: "eucalyptus",         cat: "slides", pages: 16, ar: "Eucalyptus Leaf",              en: "Eucalyptus Leaf" },
   { id: "sahha",              cat: "slides", pages: 12, ar: "Sahha، عرض للمستثمرين",        en: "Sahha investor pitch" },
-  { id: "ion-chromatography", cat: "slides", pages: 17, ar: "Ion Chromatography",           en: "Ion Chromatography" },
   { id: "hypertension",       cat: "slides", pages: 10, ar: "Hypertension",                 en: "Hypertension" },
   { id: "pre-operative",      cat: "slides", pages: 19, ar: "Pre-operative Health Assessment", en: "Pre-operative Health Assessment" },
   { id: "dna-fingerprinting", cat: "slides", pages: 13, ar: "DNA Fingerprinting",           en: "DNA Fingerprinting" },
   { id: "inr",                cat: "slides", pages: 11, ar: "INR and the Mouth",            en: "INR and the Mouth" },
   { id: "rbcs",               cat: "slides", pages: 15, ar: "RBCs and the Mouth",           en: "RBCs and the Mouth" },
-  { id: "fashion",            cat: "slides", pages: 5,  ar: "Fashion & Style",              en: "Fashion & Style" },
   { id: "incubators",         cat: "slides", pages: 12, ar: "Business Incubators in Egypt", en: "Business Incubators in Egypt" },
+  { id: "drop-of-blood",      cat: "slides", pages: 16, ar: "What Can a Drop of Blood Tell Us?", en: "What Can a Drop of Blood Tell Us?" },
 
   { id: "onswik",             cat: "posters", pages: 5, feature: true, ar: "Onswik: بوستر وفلاير وبروشور وكارت شكر", en: "Onswik: poster, flyer, brochure and thank-you card" },
   { id: "hbv",                cat: "posters", pages: 6, ar: "Hepatitis B: بوستر ورول أب وكروت", en: "Hepatitis B: poster, roll-up and cards" },
@@ -41,9 +41,7 @@ const WORKS = [
   { id: "mec233",             cat: "posters", pages: 1, ar: "Human and Equipment Safety",   en: "Human and Equipment Safety" },
   { id: "hip-tests",          cat: "posters", pages: 1, ar: "Hip Joint Special Tests",      en: "Hip Joint Special Tests" },
   { id: "dysmenorrhea",       cat: "posters", pages: 1, ar: "Dysmenorrhea",                 en: "Dysmenorrhea" },
-  { id: "karyotyping",        cat: "posters", pages: 1, ar: "Karyotyping",                  en: "Karyotyping" },
   { id: "rtpcr",              cat: "posters", pages: 1, ar: "Reverse Transcriptase PCR",    en: "Reverse Transcriptase PCR" },
-  { id: "learning-styles",    cat: "posters", pages: 1, ar: "Learning Styles",              en: "Learning Styles" },
 
   { id: "silver-sulfadiazine", cat: "brochures", pages: 2, ar: "Silver Sulfadiazine",       en: "Silver Sulfadiazine" },
   { id: "fosfomycin",         cat: "brochures", pages: 2, ar: "Fosfomycin",                 en: "Fosfomycin" },

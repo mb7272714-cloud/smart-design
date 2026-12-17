@@ -88,6 +88,7 @@ section:nth-of-type(even){background:var(--mist)}
 .head a:hover{color:var(--ink)}
 .grid{display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .posters .grid,.cards .grid,.boxes .grid,.research .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.posters .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 .card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;position:relative;width:100%;padding:0;border:1px solid #c9dad7;border-radius:10px;background:#fff;text-align:start;outline:2px solid transparent;outline-offset:5px}
 .pics{display:grid;gap:4px;padding:8px 8px 0}
 .pics span{display:block;overflow:hidden;position:relative;border-radius:4px;background:#eef3f2}
@@ -171,7 +172,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 const $=i=>document.getElementById(i), all=s=>document.querySelectorAll(s);
 const CATS=[ // id, name, order link, images per card, shown on desktop / phone
   ["slides","بريزنتيشن","Presentations","اطلب بريزنتيشن","Order a presentation",4,6,3],
-  ["posters","بوسترات ورول أب","Posters and roll-ups","اطلب بوستر","Order a poster",1,8,6],
+  ["posters","بوسترات ورول أب","Posters and roll-ups","اطلب بوستر","Order a poster",1,10,6],
   ["brochures","بروشورات","Brochures","اطلب بروشور","Order a brochure",1,6,3],
   ["cards","كروت وليبل","Cards and labels","اطلب كروت","Order cards",1,8,6],
   ["boxes","علب الأدوية","Medicine boxes","اطلب علبة","Order a box",1,8,6],
