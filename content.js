@@ -9,9 +9,22 @@ const CONTACT = {
   instagram: "https://www.instagram.com/graphic_designer11200/"
 };
 
-// 2) الأعمال — الترتيب هنا هو ترتيب الظهور في الموقع
+// 2) الأسعار: اكتب الرقم بس بالجنيه بين العلامتين، مثال: posters: "150"
+//    اللي فاضي بيظهر مكانه "اعرف السعر" وبيفتح واتساب
+const PRICES = {
+  posters: "", flyers: "", brochures: "", cards: "", boxes: "",
+  slides: "", research: "", video: "", logos: ""
+};
+
+// 3) تفاصيل الطلب (اللي فاضي مش بيظهر في الموقع)
+const ORDER = {
+  time:    { ar: "", en: "" },   // مدة التسليم
+  payment: { ar: "", en: "" }    // طريقة الدفع
+};
+
+// 4) الأعمال — الترتيب هنا هو ترتيب الظهور في الموقع
 //    كل شغل له فولدر جوه img/work باسم الـ id، وفيه:
-//      cover.webp         الصورة اللي بتظهر في الكارت
+//      cover.webp         الصورة اللي بتظهر في الكارت (cover.avif نفس الصورة أخف، اختياري)
 //      1.webp, 2.webp ... الصفحات اللي بتظهر لما تدوس عليه
 //    cat: posters | flyers | brochures | cards | boxes | slides | research | video | logos
 //    pages: عدد الصفحات     ar / en: الاسم     arNote / enNote: سطر الوصف (اختياري)
@@ -76,18 +89,15 @@ const WORKS = [
   { id: "incubators",         cat: "slides", pages: 12, ar: "Business Incubators in Egypt", en: "Business Incubators in Egypt" },
   { id: "drop-of-blood",      cat: "slides", pages: 16, ar: "What Can a Drop of Blood Tell Us?", en: "What Can a Drop of Blood Tell Us?" },
 
+  { id: "proteins",           cat: "research", pages: 10, ar: "Proteins",                   en: "Proteins" },
+  { id: "grassland",          cat: "research", pages: 6,  ar: "Biomes: Grassland",          en: "Biomes: Grassland" },
   { id: "cefa-storm",         cat: "research", pages: 11, feature: true, ar: "Cefa Storm", en: "Cefa Storm", arNote: "كتيب على شكل ملف قضية، 11 صفحة", enNote: "A booklet designed as a case file, 11 pages" },
   { id: "trypanosoma",        cat: "research", pages: 5,  ar: "Trypanosoma",                en: "Trypanosoma" },
-  { id: "grassland",          cat: "research", pages: 6,  ar: "Biomes: Grassland",          en: "Biomes: Grassland" },
-  { id: "proteins",           cat: "research", pages: 10, ar: "Proteins",                   en: "Proteins" },
   { id: "nak-atpase",         cat: "research", pages: 7,  ar: "Na⁺/K⁺ ATPase",              en: "Na⁺/K⁺ ATPase" },
   { id: "fasciola",           cat: "research", pages: 5,  ar: "Fasciola",                   en: "Fasciola" },
   { id: "ascaris",            cat: "research", pages: 5,  ar: "Ascaris lumbricoides",       en: "Ascaris lumbricoides" },
   { id: "scabies",            cat: "research", pages: 5,  ar: "اكتيفيتي Scabies",           en: "Scabies activity" },
   { id: "article-covers",     cat: "research", pages: 4,  ar: "أغلفة مقالات Parasitology",  en: "Parasitology article covers" },
-  { id: "dosage-forms",       cat: "research", pages: 7,  ar: "اسايمنت Dosage Forms",       en: "Dosage Forms assignment" },
-  { id: "decision-making",    cat: "research", pages: 1,  ar: "اسايمنت Decision Making",    en: "Decision Making assignment" },
-  { id: "scabies-paper",      cat: "research", pages: 6,  ar: "Sarcoptes scabiei",          en: "Sarcoptes scabiei" },
   { id: "osha",               cat: "research", pages: 10, ar: "OSHA Inspections and Citations", en: "OSHA Inspections and Citations" },
   { id: "sahha-report",       cat: "research", pages: 11, ar: "Sahha", en: "Sahha", arNote: "تقرير مشروع، 11 صفحة", enNote: "Startup report, 11 pages" },
 

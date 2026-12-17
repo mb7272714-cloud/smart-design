@@ -11,31 +11,211 @@
 <meta name="theme-color" content="#0d3437">
 <link rel="icon" href="img/logo-small.webp">
 <link rel="apple-touch-icon" href="img/icon.png">
-<link rel="preload" as="image" href="img/logo.webp">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400..700&display=swap">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&text=Smart%20Design&display=swap">
-<script src="content.js?v=1217201750" defer></script>
-<script src="site.js?v=1217201750" defer></script>
-<link rel="stylesheet" href="style.css?v=1217201750">
+<link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
+<script src="content.js?v=1217213126" defer></script>
+<script src="site.js?v=1217213126" defer></script>
+<style>
+:root{--deep:#0d3437;--deep2:#14474a;--teal:#17706c;--gold:#d9a94f;--ink:#10292b;--soft:#4a6467;--page:#f1f6f5;--mist:#e2eeeb;--line:#d3e0de;color-scheme:light}
+@font-face{font-family:Alexandria;src:url(fonts/alexandria.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel.woff2) format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.7 Alexandria,"Segoe UI",Tahoma,sans-serif}
+h1,h2,h3,p,ol{margin:0;padding:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:6px 26px;border-radius:10px;border:2px solid transparent;font-weight:700;font-size:17px;line-height:1.4;text-decoration:none}
+.btn svg{width:24px;height:24px;flex:none}
+.gold{background:var(--gold);color:#1d1503}.gold:hover{background:#e6bd6f}
+.line{border-color:#7fa9a8;color:#fff;background:none}.line:hover{border-color:#fff}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.35}
+
+/* top bar */
+.nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:12px;min-height:58px}
+.nav .me{flex:none}
+#links{display:flex;gap:2px;margin-inline:auto;overflow-x:auto;scrollbar-width:none}
+#links::-webkit-scrollbar{display:none}
+#links a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:500;font-size:15px;color:#dcebe9}
+#links a:hover{color:#fff;background:var(--deep2)}
+#links a.on{color:#1d1503;background:var(--gold)}
+#lang{flex:none;min-height:42px;padding:4px 14px;border-radius:8px;border:2px solid #7fa9a8;background:none;color:#fff;font-weight:500;font-size:15px}
+#lang:hover{border-color:#fff}
+
+/* header */
+.hero{background:var(--deep);color:#fff;padding-bottom:84px}
+.hero .wrap{display:flex;align-items:center;gap:28px;padding-block:20px 28px}
+.mark{width:clamp(110px,12vw,150px);height:auto;flex:none}
+.hero h1{font:700 clamp(36px,4.8vw,60px)/1.1 Cinzel,Georgia,serif;color:var(--gold);direction:ltr}
+[dir=rtl] .hero h1{text-align:right}
+.hero p{margin-top:8px;font-size:clamp(18px,2vw,23px);line-height:1.5;color:#dcebe9}
+.acts{display:flex;gap:12px;margin-inline-start:auto}
+
+/* home: the work rises over the header */
+.work{margin-top:-84px}
+.tiles{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#fff;text-decoration:none;box-shadow:0 1px 2px #c9d8d5,0 8px 20px -12px #8fa9a6}
+.tile picture{display:block;flex:1;background:var(--mist);overflow:hidden}
+.tile img{width:100%;height:auto;aspect-ratio:10/7;object-fit:cover}
+.tile .text{display:block;padding:11px 16px 13px}
+.tile b{display:block;font-size:18px;line-height:1.5}
+.tile small{display:block;min-height:22px;font-size:15px;line-height:1.5;color:var(--soft)}
+.tile:hover b{color:var(--teal)}.tile:hover{box-shadow:0 0 0 3px var(--gold)}
+.big{grid-column:span 2;grid-row:span 2}
+.big picture{position:relative}.big img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.big b{font-size:24px}.big small{font-size:17px;min-height:26px}
+
+/* how to order */
+.how{padding-block:60px 64px}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.steps li{counter-increment:s;position:relative;padding:22px 24px 24px;padding-inline-start:84px;border-radius:14px;background:#fff}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:22px;top:22px;width:44px;height:44px;border-radius:50%;background:var(--deep);color:var(--gold);font-weight:700;font-size:21px;line-height:44px;text-align:center}
+.steps h3{font-size:20px;line-height:1.45}.steps p{margin-top:4px;color:var(--soft);font-size:16.5px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:18px}.facts b{margin-inline-end:8px}
+.cost{font-weight:700}
+.sub{margin-top:40px;font-size:22px;line-height:1.4}
+.sub+p{margin-top:4px;color:var(--soft)}
+#prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin-top:16px}
+#prices a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 18px;border-radius:10px;background:#fff;text-decoration:none}
+#prices b{font-weight:500}#prices span{color:var(--teal);font-weight:700;font-size:16px;white-space:nowrap}
+#prices a:hover{box-shadow:0 0 0 2px var(--gold)}
+
+/* section page */
+.top{background:var(--deep);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px 24px}
+.top h1{font-size:clamp(26px,3.4vw,42px);line-height:1.35}
+.top p{font-size:16px;color:#b9d3d0}
+.back{display:inline-block;padding-block:6px;font-size:15.5px;font-weight:500;color:var(--gold);text-underline-offset:5px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding-top:26px}
+.card{display:flex;flex-direction:column;justify-content:flex-start;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:#fff;text-align:start;box-shadow:0 1px 2px #c9d8d5,0 8px 20px -12px #8fa9a6}
+.card:hover{box-shadow:0 0 0 3px var(--gold)}
+.pic{display:block;position:relative;width:100%;aspect-ratio:var(--r);overflow:hidden;background:var(--mist)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.slides{--r:16/9}.posters,.flyers{--r:3/4}.brochures{--r:24/17}.cards,.boxes{--r:4/3}.research{--r:10/13}.video,.logos{--r:8/5}
+.card h3{margin:11px 14px 0;font-size:17px;font-weight:700;line-height:1.45}
+[dir=rtl] .card h3{text-align:right}[dir=ltr] .card h3{text-align:left}
+.card small{margin:2px 14px 14px;font-size:15px;line-height:1.5;color:var(--soft)}
+.wide{grid-column:span 2}.wide .pic{aspect-ratio:auto;flex:1}
+.wide .pic img{position:absolute;inset:0}
+.play{position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;background:var(--gold);color:#1d1503}
+.ask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:170px;padding:18px;border-radius:14px;background:var(--mist);text-align:center;text-decoration:none}
+.ask b{font-size:19px;line-height:1.5}.ask span{padding:9px 20px;border-radius:10px;background:var(--deep);color:#fff;font-weight:700;font-size:16px}
+.ask:hover span{background:var(--teal)}
+.next{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-block:26px 50px;padding:16px 22px;border-radius:14px;background:var(--mist);text-decoration:none}
+.next span{color:var(--soft);font-size:16px}.next b{font-size:20px}
+.next:hover{background:var(--deep);color:#fff}.next:hover span{color:#b9d3d0}
+
+/* contact */
+.talk{background:var(--deep2);color:#fff;padding-block:52px}
+.talk .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}
+.talk p{margin-top:10px;font-size:19px;color:#dcebe9;max-width:36ch}
+.ways{display:grid;gap:12px}
+.ways .btn{justify-content:space-between;min-height:62px;font-size:19px}
+.ways small{font-size:16px;font-weight:500;direction:ltr}
+footer{background:var(--deep);color:var(--gold);padding:22px 0;text-align:center;font:700 19px/1.4 Cinzel,Georgia,serif}
+.float{display:none}
+
+/* project viewer */
+dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--deep);color:#fff}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.bar{display:flex;align-items:center;gap:10px;padding:9px 18px;background:var(--deep2)}
+.bar p{flex:1;font-weight:700;font-size:18px;line-height:1.4}
+.bar .btn{min-height:46px;padding:4px 18px;font-size:16px}
+#view{overflow:auto;padding:20px 18px 40px;display:grid;gap:16px;justify-items:center;align-content:start;overscroll-behavior:contain;outline:0}
+#view img,#view video{width:min(1060px,100%);height:auto;background:#fff}
+#view img.tall{width:min(760px,100%)}
+#view video{background:#000;max-height:100%}
+
+@media(max-width:1000px){
+ .hero .wrap{gap:20px}.acts{flex-direction:column}
+ .grid,.tiles{gap:14px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .big{grid-row:auto}.big img{position:static;aspect-ratio:19/11;height:auto}
+ .steps{grid-template-columns:minmax(0,1fr);gap:10px}#prices{gap:10px}
+ .card h3{font-size:15.5px}.card small{font-size:14px}
+}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 28px)}
+ .nav .wrap{gap:8px;min-height:54px}
+ #links a{padding:8px 11px}#lang{min-height:40px;padding-inline:11px;font-size:14px}
+ .hero{padding-bottom:64px}
+ .hero .wrap{flex-wrap:wrap;gap:10px 14px;padding-block:10px 16px}
+ .mark{width:80px}.name{flex:1}.hero h1{font-size:clamp(26px,8vw,36px)}.hero p{margin-top:4px;font-size:16px}
+ .acts{flex:1 1 100%;flex-direction:row;gap:10px;margin:0}.acts .btn{flex:1 1 auto;gap:7px;padding-inline:8px;font-size:15px;min-height:50px;white-space:nowrap}.acts svg{width:20px}
+ .work{margin-top:-64px}.tiles{gap:12px}
+ .tile .text{padding:8px 12px 11px}.tile b{font-size:16px}.tile small{font-size:14px;min-height:21px}.big b{font-size:19px}.big small{font-size:15px}
+ .how{padding-block:38px 40px}.steps{margin-top:14px}.steps li{padding:16px 16px 18px;padding-inline-start:70px}.steps li::before{inset-inline-start:14px;top:17px;width:42px;height:42px;line-height:42px}
+ .sub{margin-top:30px}#prices{grid-template-columns:minmax(0,1fr);gap:8px}#prices a{min-height:52px;padding-inline:16px}
+ .top .wrap{padding-block:8px 14px;gap:12px}.top .btn{padding-inline:14px;font-size:15.5px;min-height:46px}
+ .grid{gap:12px;padding-top:16px}.card h3{margin:9px 11px 0}.card small{margin:2px 11px 11px}
+ .slides h3,.brochures h3,.video h3,.logos h3{font-size:18px}
+ .research .wide{grid-column:auto}.research .wide .pic{flex:none;aspect-ratio:var(--r)}.research .wide .pic img{object-position:0 0}
+ .posters .wide .pic{flex:none;aspect-ratio:3/2}
+ .ask{min-height:130px}.ask b{font-size:16px}
+ .next{margin-block:18px 34px;padding:14px 16px}.next b{font-size:18px}
+ .talk{padding-block:34px}.talk .wrap{grid-template-columns:minmax(0,1fr);gap:20px}.talk p{font-size:17px}
+ footer{padding-bottom:84px}
+ .float{display:grid;place-items:center;position:fixed;inset-block-end:16px;inset-inline-end:16px;z-index:4;width:56px;height:56px;border-radius:50%;background:var(--gold);color:#1d1503;border:2px solid var(--deep)}
+ .float svg{width:30px;height:30px}
+ .bar{padding:8px 12px;gap:8px}.bar p{font-size:15.5px}.bar .btn{padding-inline:12px;font-size:14.5px;min-height:44px}
+ #view{padding:10px 8px 28px;gap:10px}
+}
+</style>
 </head>
 <body>
+<svg hidden><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200c-1.6 0-3-.4-4.3-1.200l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.5-6.100c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.5-.7-2.5-1.4-3.4-3-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.300s1 2.7 1.1 2.800c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.2-.2-.3-.5-.4Z"/></symbol></svg>
+
 <nav class="nav"><div class="wrap">
   <a class="me" href="#" aria-label="Smart Design"><img src="img/logo-small.webp" width="44" height="44" alt=""></a>
-  <div id="links"></div>
+  <div id="links"><a href="#posters" data-ar="بوسترات ورول أب" data-en="Posters and roll-ups">بوسترات ورول أب</a><a href="#flyers" data-ar="فلايرات" data-en="Flyers">فلايرات</a><a href="#brochures" data-ar="بروشورات" data-en="Brochures">بروشورات</a><a href="#cards" data-ar="كروت وليبل" data-en="Cards and labels">كروت وليبل</a><a href="#boxes" data-ar="علب الأدوية" data-en="Medicine boxes">علب الأدوية</a><a href="#slides" data-ar="بريزنتيشن" data-en="Presentations">بريزنتيشن</a><a href="#research" data-ar="أبحاث وتقارير" data-en="Papers and reports">أبحاث وتقارير</a><a href="#video" data-ar="فيديوهات" data-en="Videos">فيديوهات</a><a href="#logos" data-ar="لوجوهات" data-en="Logos">لوجوهات</a></div>
   <button id="lang" type="button" lang="en">English</button>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <img class="mark" src="img/logo.webp" width="420" height="420" alt="">
-  <div class="name">
-    <h1>Smart Design</h1>
-    <p data-ar="المطلوب عليك، والتصميم علينا." data-en="Your task, our design.">المطلوب عليك، والتصميم علينا.</p>
-  </div>
-  <a class="btn gold" data-link="whatsapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200c-1.6 0-3-.4-4.3-1.200l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.5-6.100c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.5-.7-2.5-1.4-3.4-3-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.300s1 2.7 1.1 2.800c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.2-.2-.3-.5-.4Z"/></svg><span data-ar="اطلب على واتساب" data-en="Order on WhatsApp">اطلب على واتساب</span></a>
-</div></header>
+<main>
+<div id="home">
+  <header class="hero"><div class="wrap">
+    <img class="mark" src="img/logo.webp" width="420" height="420" alt="">
+    <div class="name"><h1>Smart Design</h1><p data-ar="المطلوب عليك، والتصميم علينا." data-en="Your task, our design.">المطلوب عليك، والتصميم علينا.</p></div>
+    <div class="acts">
+      <a class="btn gold" data-link="whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span data-ar="اطلب على واتساب" data-en="Order on WhatsApp">اطلب على واتساب</span></a>
+      <a class="btn line" href="#order"><span data-ar="الطريقة والأسعار" data-en="How it works">الطريقة والأسعار</span></a>
+    </div>
+  </div></header>
 
-<main id="work"></main>
+  <div class="wrap work"><div class="tiles">
+    <a class="tile big" href="#posters"><picture><source media="(max-width:1000px)" type="image/avif" srcset="img/home/posters-wide.avif"><source media="(max-width:1000px)" srcset="img/home/posters-wide.webp"><source type="image/avif" srcset="img/home/posters.avif"><img src="img/home/posters.webp" width="960" height="840" alt="" fetchpriority="high"></picture><span class="text"><b data-ar="بوسترات ورول أب" data-en="Posters and roll-ups">بوسترات ورول أب</b><small data-count="posters"></small></span></a>
+    <a class="tile" href="#flyers"><picture><source type="image/avif" srcset="img/home/flyers.avif"><img src="img/home/flyers.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="فلايرات" data-en="Flyers">فلايرات</b><small data-count="flyers"></small></span></a>
+    <a class="tile" href="#brochures"><picture><source type="image/avif" srcset="img/home/brochures.avif"><img src="img/home/brochures.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="بروشورات" data-en="Brochures">بروشورات</b><small data-count="brochures"></small></span></a>
+    <a class="tile" href="#cards"><picture><source type="image/avif" srcset="img/home/cards.avif"><img src="img/home/cards.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="كروت وليبل" data-en="Cards and labels">كروت وليبل</b><small data-count="cards"></small></span></a>
+    <a class="tile" href="#boxes"><picture><source type="image/avif" srcset="img/home/boxes.avif"><img src="img/home/boxes.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="علب الأدوية" data-en="Medicine boxes">علب الأدوية</b><small data-count="boxes"></small></span></a>
+    <a class="tile" href="#slides"><picture><source type="image/avif" srcset="img/home/slides.avif"><img src="img/home/slides.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="بريزنتيشن" data-en="Presentations">بريزنتيشن</b><small data-count="slides"></small></span></a>
+    <a class="tile" href="#research"><picture><source type="image/avif" srcset="img/home/research.avif"><img src="img/home/research.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="أبحاث وتقارير" data-en="Papers and reports">أبحاث وتقارير</b><small data-count="research"></small></span></a>
+    <a class="tile" href="#video"><picture><source type="image/avif" srcset="img/home/video.avif"><img src="img/home/video.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="فيديوهات" data-en="Videos">فيديوهات</b><small data-count="video"></small></span></a>
+    <a class="tile" href="#logos"><picture><source type="image/avif" srcset="img/home/logos.avif"><img src="img/home/logos.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="لوجوهات" data-en="Logos">لوجوهات</b><small data-count="logos"></small></span></a>
+  </div></div>
+
+  <section class="how" id="order"><div class="wrap">
+    <h2 data-ar="طريقة الطلب" data-en="How to order">طريقة الطلب</h2>
+    <ol class="steps">
+      <li><h3 data-ar="ابعت المطلوب" data-en="Send the brief">ابعت المطلوب</h3><p data-ar="على واتساب: الموضوع أو المحتوى، والمقاس، وميعاد التسليم." data-en="On WhatsApp: the topic or content, the size and your deadline.">على واتساب: الموضوع أو المحتوى، والمقاس، وميعاد التسليم.</p></li>
+      <li><h3 data-ar="نتفق على السعر" data-en="Agree on the price">نتفق على السعر</h3><p data-ar="نرد عليك بالسعر والمدة قبل ما نبدأ." data-en="We reply with the price and the time before we start.">نرد عليك بالسعر والمدة قبل ما نبدأ.</p></li>
+      <li><h3 data-ar="استلم التصميم" data-en="Get your design">استلم التصميم</h3><p data-ar="تراجع التصميم، وبعدها نبعتلك الملف النهائي." data-en="You review the design, then we send the final file.">تراجع التصميم، وبعدها نبعتلك الملف النهائي.</p></li>
+    </ol>
+    <div class="facts">
+      <p hidden><b data-ar="مدة التسليم:" data-en="Delivery time:">مدة التسليم:</b><span id="time"></span></p>
+      <p hidden><b data-ar="طريقة الدفع:" data-en="Payment:">طريقة الدفع:</b><span id="payment"></span></p>
+    </div>
+    <h3 class="sub" data-ar="الأسعار" data-en="Prices">الأسعار</h3>
+    <p data-ar="السعر بيختلف حسب النوع والحجم. اختار اللي محتاجه." data-en="Prices depend on the type and size. Pick what you need.">السعر بيختلف حسب النوع والحجم. اختار اللي محتاجه.</p>
+    <div id="prices"></div>
+  </div></section>
+</div>
+<div id="section" hidden></div>
+</main>
 
 <div class="talk" id="contact"><div class="wrap">
   <div>
@@ -43,14 +223,13 @@
     <p data-ar="ابعتلنا المطلوب والمقاس وميعاد التسليم، وهنرد عليك." data-en="Send us the brief, the size and your deadline, and we will get back to you.">ابعتلنا المطلوب والمقاس وميعاد التسليم، وهنرد عليك.</p>
   </div>
   <div class="ways">
-    <a class="btn gold" data-link="whatsapp"><span data-ar="واتساب" data-en="WhatsApp">واتساب</span><small id="tel"></small></a>
-    <a class="btn line" data-link="facebook"><span data-ar="فيسبوك" data-en="Facebook">فيسبوك</span><small>Smart Design</small></a>
-    <a class="btn line" data-link="instagram"><span data-ar="انستجرام" data-en="Instagram">انستجرام</span><small id="insta"></small></a>
+    <a class="btn gold" data-link="whatsapp" target="_blank" rel="noopener"><span data-ar="واتساب" data-en="WhatsApp">واتساب</span><small id="tel"></small></a>
+    <a class="btn line" data-link="facebook" target="_blank" rel="noopener"><span data-ar="فيسبوك" data-en="Facebook">فيسبوك</span><small>Smart Design</small></a>
+    <a class="btn line" data-link="instagram" target="_blank" rel="noopener"><span data-ar="انستجرام" data-en="Instagram">انستجرام</span><small id="insta"></small></a>
   </div>
 </div></div>
 <footer>Smart Design</footer>
-
-<a class="float" data-link="whatsapp" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200c-1.6 0-3-.4-4.3-1.200l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.5-6.100c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.5-.7-2.5-1.4-3.4-3-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.300s1 2.7 1.1 2.800c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.2-.2-.3-.5-.4Z"/></svg></a>
+<a class="float" data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></a>
 
 <dialog id="box" aria-labelledby="cap">
   <div class="bar"><p id="cap"></p><a class="btn gold" id="like" target="_blank" rel="noopener" data-ar="اطلب زيه" data-en="Order one like this">اطلب زيه</a><button class="btn line" id="close" type="button" data-ar="إغلاق" data-en="Close">إغلاق</button></div>
