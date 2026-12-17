@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Design</title>
+<meta name="claude:search" content="Portfolio website for the Smart Design group, in Arabic and English. Visitors browse posters, brochures, presentations and logos in a filterable gallery, open any piece full size, and get in touch by WhatsApp, Facebook or Instagram. Deep teal and gold look with a large SD logo.">
+<meta name="description" content="Smart Design: بوسترات وبروشورات وبريزنتيشن ولوجوهات. شوف الشغل واطلب على واتساب.">
+<meta property="og:title" content="Smart Design">
+<meta property="og:description" content="Your task, our design">
+<meta property="og:image" content="img/share.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&family=Playfair+Display:wght@900&display=swap">
+<style>
+:root{--deep:#0d3437;--deep2:#14474a;--teal:#1b8a85;--gold:#d3a24c;--ink:#10292b;--soft:#4b6365;--paper:#fff;--mist:#e3efed;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.75 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+h2{font-size:clamp(32px,5vw,54px);font-weight:700;line-height:1.25}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1240px,100% - 36px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:8px 28px;border-radius:8px;border:2px solid transparent;font-weight:700;font-size:18px;text-decoration:none;line-height:1.4}
+.gold{background:var(--gold);color:#1d1503}.gold:hover{background:#e2b565}
+.line{border-color:#7fa9a8;color:#fff}.line:hover{border-color:#fff}
+.btn svg{width:24px;height:24px;flex:none}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;min-height:min(820px,100svh)}
+.intro{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:22px;padding-block:88px 56px}
+.intro .logo{width:clamp(210px,25vw,320px)}
+h1{font:900 clamp(46px,6.4vw,84px)/1 "Playfair Display",Georgia,serif;direction:ltr;color:var(--gold)}
+.intro p{font-size:clamp(19px,2vw,23px);max-width:30ch;color:#d9e8e6}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.lang{position:absolute;inset-block-start:18px;inset-inline-start:max(18px,calc((100% - 1240px)/2));z-index:2;min-height:44px;padding:4px 20px;border-radius:8px;border:2px solid #7fa9a8;background:var(--deep);color:#fff;font-weight:500}
+.lang:hover{border-color:#fff}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:0;min-height:100%}
+.wall div{display:flex;flex-direction:column;gap:16px}
+.wall div:first-child{margin-top:-70px}.wall div:last-child{margin-top:-190px}
+.wall img{width:100%;border-radius:4px}
+@media(max-width:820px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}
+ .intro{align-items:center;text-align:center;padding-block:84px 36px}.acts{justify-content:center}
+ .wall{height:330px;min-height:0;gap:10px;margin-inline:-18px}.wall div{gap:10px}
+ .wall{overflow:hidden}.wall div:first-child,.wall div:last-child{margin-top:0}
+}
+</style>
+<header class="hero">
+  <button class="lang" id="lang" type="button" lang="en">English</button>
+  <div class="wrap">
+    <div class="intro">
+      <img class="logo" src="img/logo.png" width="656" height="656" alt="Smart Design">
+      <h1>Smart Design</h1>
+      <p data-ar="المطلوب عليك، والتصميم علينا. بوسترات وبروشورات وبريزنتيشن ولوجوهات." data-en="Your task, our design. Posters, brochures, presentations and logos.">المطلوب عليك، والتصميم علينا. بوسترات وبروشورات وبريزنتيشن ولوجوهات.</p>
+      <div class="acts">
+        <a class="btn gold" data-link="whatsapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.500-.7-2.500-1.400-3.400-3-.3-.4.2-.4.6-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.500-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.300-1 .900-1 2.300s1 2.700 1.100 2.800c.1.200 2 3.100 4.900 4.300 1.800.800 2.500.800 3.400.700.500-.1 1.500-.600 1.800-1.200.2-.600.2-1.100.1-1.200 0-.200-.2-.300-.5-.400Z"/></svg><span data-ar="اطلب على واتساب" data-en="Order on WhatsApp">اطلب على واتساب</span></a>
+        <a class="btn line" href="#work" data-ar="شوف الشغل" data-en="See the work">شوف الشغل</a>
+      </div>
+    </div>
+    <div class="wall" aria-hidden="true">
+      <div><img src="img/tetra-cover.jpg" alt=""><img src="img/role1.jpg" alt=""><img src="img/onswik-flyer.jpg" alt=""></div>
+      <div><img src="img/onswik-poster.jpg" alt=""><img src="img/onswik-card.jpg" alt=""><img src="img/tetra-lineage.jpg" alt=""></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<style>
+.work{padding-block:88px 96px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:22px;margin-bottom:32px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:48px;padding:6px 20px;border-radius:8px;border:2px solid var(--mist);background:var(--mist);font-weight:500}
+.tabs button:hover{border-color:var(--teal)}
+.tabs [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+#grid{columns:3;column-gap:22px}
+.item{--c:#fff;display:block;width:100%;break-inside:avoid;margin:0 0 22px;padding:0;border:0;background:none;text-align:start}
+.pic{display:block;position:relative;outline:2px solid transparent;outline-offset:5px}
+.pic img{width:100%;max-height:760px;object-fit:cover;object-position:top;border:1px solid #d5e2e0}
+/* selection frame with anchor points, from the pen-tool curve in the logo */
+.pic::before{content:"";position:absolute;inset:-12px;opacity:0;--a:linear-gradient(var(--teal),var(--teal));background:var(--a) 0 0/11px 11px,var(--a) 100% 0/11px 11px,var(--a) 0 100%/11px 11px,var(--a) 100% 100%/11px 11px;background-repeat:no-repeat;pointer-events:none}
+.item:hover .pic,.item:focus-visible .pic{outline-color:var(--teal)}
+.item:hover .pic::before,.item:focus-visible .pic::before{opacity:1}
+.item:focus-visible{outline:0}
+.name{display:block;padding-top:12px;font-weight:500;line-height:1.6}
+@media(max-width:900px){#grid{columns:2;column-gap:16px}}
+@media(max-width:520px){.work{padding-block:60px}#grid{columns:1}.tabs button{padding-inline:15px}}
+</style>
+<section class="work wrap" id="work">
+  <div class="top">
+    <h2 data-ar="شغل اتعمل قبل كده" data-en="Work we have done">شغل اتعمل قبل كده</h2>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div id="grid"></div>
+</section>
+
+<style>
+.talk{background:var(--deep2);color:#fff;padding-block:84px}
+.talk .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+.talk p{margin:14px 0 30px;font-size:20px;color:#d9e8e6;max-width:38ch}
+.ways{display:grid;gap:12px}
+.ways .btn{justify-content:space-between;min-height:76px;font-size:21px;width:100%}
+.ways small{font-size:16px;font-weight:500;direction:ltr}
+.off{opacity:.62;cursor:default}
+.talk img{width:min(430px,100%);margin-inline:auto}
+footer{background:var(--deep);color:#d9e8e6;padding:22px 0;text-align:center;direction:ltr}
+@media(max-width:820px){.talk{padding-block:60px}.talk .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.talk img{width:230px;order:-1}}
+</style>
+<section class="talk" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 data-ar="عندك تصميم محتاجه؟" data-en="Need something designed?">عندك تصميم محتاجه؟</h2>
+      <p data-ar="ابعتلنا المطلوب والمقاس وميعاد التسليم، وهنرد عليك." data-en="Send us the brief, the size and your deadline, and we will get back to you.">ابعتلنا المطلوب والمقاس وميعاد التسليم، وهنرد عليك.</p>
+      <div class="ways">
+        <a class="btn gold" data-link="whatsapp"><span data-ar="واتساب" data-en="WhatsApp">واتساب</span><small data-note="whatsapp"></small></a>
+        <a class="btn line" data-link="facebook"><span data-ar="فيسبوك" data-en="Facebook">فيسبوك</span><small data-note="facebook"></small></a>
+        <a class="btn line" data-link="instagram"><span data-ar="انستجرام" data-en="Instagram">انستجرام</span><small data-note="instagram"></small></a>
+      </div>
+    </div>
+    <img src="img/logo.png" width="656" height="656" alt="" loading="lazy">
+  </div>
+</section>
+</main>
+<footer>Smart Design</footer>
+
+<style>
+dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--deep);color:#fff}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}
+.bar p{font-weight:500;line-height:1.5}
+.bar .btn{min-height:48px;padding:6px 18px;font-size:16px;background:none}
+.view{overflow:auto;padding:0 18px}.view img{margin:auto;width:auto;max-width:min(1100px,100%)}
+.bar.end{justify-content:center;flex-wrap:wrap}.bar.end .gold{background:var(--gold)}
+@media(max-width:520px){.bar.end{flex-wrap:nowrap}.bar.end .btn{padding-inline:12px;font-size:15px}}
+</style>
+<dialog id="box" aria-labelledby="cap">
+  <div class="bar"><p id="cap"></p><button class="btn line" id="close" type="button" data-ar="إغلاق" data-en="Close">إغلاق</button></div>
+  <div class="view" id="view" tabindex="-1"><img id="big" alt=""></div>
+  <div class="bar end"><button class="btn line" id="prev" type="button" data-ar="السابق" data-en="Previous">السابق</button><a class="btn gold" id="like" data-ar="اطلب تصميم زي ده" data-en="Order one like this">اطلب تصميم زي ده</a><button class="btn line" id="next" type="button" data-ar="التالي" data-en="Next">التالي</button></div>
+</dialog>
+
+<script src="content.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), all=s=>document.querySelectorAll(s);
+const TYPES=[["all","الكل","All"],["poster","بوسترات","Posters"],["brochure","بروشورات ومطبوعات","Brochures and print"],["slides","بريزنتيشن","Presentations"],["logo","لوجوهات","Logos"]];
+let lang="ar", type="all", at=0, shown=[];
+try{ if(localStorage.getItem("sd-lang")==="en") lang="en" }catch(e){}
+const t=(ar,en)=>lang==="ar"?ar:en;
+const num=CONTACT.whatsapp.replace(/\D/g,"");
+const wa=msg=>"https://wa.me/"+num+"?text="+encodeURIComponent(msg);
+const open=(a,href)=>{ if(href){a.href=href;a.target="_blank";a.rel="noopener"} else {a.removeAttribute("href");a.classList.add("off")} };
+
+function grid(){
+  shown=WORKS.filter(w=>type==="all"||w.type===type);
+  $("grid").replaceChildren(...shown.map((w,i)=>{
+    const b=document.createElement("button"), p=document.createElement("span"), m=new Image(), n=document.createElement("span");
+    b.type="button"; b.className="item"; p.className="pic"; n.className="name";
+    m.src="img/"+w.img; m.alt=""; m.decoding="async"; if(i>5)m.loading="lazy"; n.textContent=w[lang];
+    p.append(m); b.append(p,n); b.onclick=()=>{show(i);$("box").showModal()}; return b;
+  }));
+}
+function tabs(){
+  $("tabs").replaceChildren(...TYPES.filter(([k])=>k==="all"||WORKS.some(w=>w.type===k)).map(([k,ar,en])=>{
+    const b=document.createElement("button"); b.type="button"; b.textContent=t(ar,en); b.setAttribute("aria-pressed",k===type);
+    b.onclick=()=>{type=k;[...$("tabs").children].forEach(x=>x.setAttribute("aria-pressed",x===b));grid()}; return b;
+  }));
+}
+function show(i){
+  at=(i+shown.length)%shown.length; const w=shown[at];
+  $("big").src="img/full/"+w.img; $("big").onerror=e=>{e.target.onerror=null;e.target.src="img/"+w.img};
+  $("big").alt=$("cap").textContent=w[lang]; $("view").scrollTop=0;
+  open($("like"), num&&wa(t("السلام عليكم، عايز تصميم زي: ","Hello, I would like a design like: ")+w[lang]));
+}
+function paint(){
+  document.documentElement.lang=lang; document.documentElement.dir=t("rtl","ltr");
+  all("[data-ar]").forEach(e=>e.textContent=e.dataset[lang]);
+  $("lang").textContent=t("English","العربية"); $("lang").lang=t("en","ar");
+  const links={whatsapp:num&&wa(t("السلام عليكم، عايز أطلب تصميم","Hello, I would like to order a design")),facebook:CONTACT.facebook,instagram:CONTACT.instagram};
+  all("[data-link]").forEach(a=>open(a,links[a.dataset.link]));
+  all("[data-note]").forEach(s=>s.textContent=!links[s.dataset.note]?t("قريبًا","Coming soon"):s.dataset.note==="whatsapp"?"+"+num:"");
+  tabs(); grid();
+}
+$("lang").onclick=()=>{lang=t("en","ar");try{localStorage.setItem("sd-lang",lang)}catch(e){}paint()};
+$("close").onclick=()=>$("box").close(); $("prev").onclick=()=>show(at-1); $("next").onclick=()=>show(at+1);
+$("box").onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)show(at+(lang==="ar"?-d:d))};
+paint();
+}
+</script>
+</body>
+</html>
