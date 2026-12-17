@@ -70,12 +70,9 @@ const WORKS = [
   { id: "xigduo-box",         cat: "boxes", pages: 3, ar: "علبتين Xigduo XR",               en: "Xigduo XR boxes" },
 
   { id: "cefa-storm",         cat: "research", pages: 11, feature: true, ar: "Cefa Storm: كتيب على شكل ملف قضية", en: "Cefa Storm: a booklet designed as a case file" },
-  { id: "osha",               cat: "research", pages: 10, ar: "OSHA Inspections and Citations", en: "OSHA Inspections and Citations" },
-  { id: "sahha-report",       cat: "research", pages: 11, ar: "تقرير مشروع Sahha",          en: "Sahha startup report" },
   { id: "trypanosoma",        cat: "research", pages: 5,  ar: "Trypanosoma",                en: "Trypanosoma" },
   { id: "grassland",          cat: "research", pages: 6,  ar: "Biomes: Grassland",          en: "Biomes: Grassland" },
   { id: "proteins",           cat: "research", pages: 10, ar: "Proteins",                   en: "Proteins" },
-  { id: "scabies-paper",      cat: "research", pages: 6,  ar: "Sarcoptes scabiei",          en: "Sarcoptes scabiei" },
   { id: "nak-atpase",         cat: "research", pages: 7,  ar: "Na⁺/K⁺ ATPase",              en: "Na⁺/K⁺ ATPase" },
   { id: "fasciola",           cat: "research", pages: 5,  ar: "Fasciola",                   en: "Fasciola" },
   { id: "ascaris",            cat: "research", pages: 5,  ar: "Ascaris lumbricoides",       en: "Ascaris lumbricoides" },
@@ -83,9 +80,11 @@ const WORKS = [
   { id: "article-covers",     cat: "research", pages: 4,  ar: "أغلفة مقالات Parasitology",  en: "Parasitology article covers" },
   { id: "dosage-forms",       cat: "research", pages: 7,  ar: "اسايمنت Dosage Forms",       en: "Dosage Forms assignment" },
   { id: "decision-making",    cat: "research", pages: 1,  ar: "اسايمنت Decision Making",    en: "Decision Making assignment" },
+  { id: "scabies-paper",      cat: "research", pages: 6,  ar: "Sarcoptes scabiei",          en: "Sarcoptes scabiei" },
+  { id: "osha",               cat: "research", pages: 10, ar: "OSHA Inspections and Citations", en: "OSHA Inspections and Citations" },
+  { id: "sahha-report",       cat: "research", pages: 11, ar: "تقرير مشروع Sahha",          en: "Sahha startup report" },
 
   { id: "ozempic-video",      cat: "brand", video: true, pages: 1, ar: "Ozempic في دقيقة",               en: "Ozempic in one minute" },
 
-  { id: "smart-design",       cat: "brand", pages: 3, ar: "لوجو Smart Design",              en: "Smart Design logo", bg: "#f7f1e4", fit: true },
-  { id: "pr-research",        cat: "brand", pages: 1, ar: "صفحة ويب: بحوث العلاقات العامة",  en: "Web page: public relations research", bg: "#fdf6e6", fit: true }
+  { id: "smart-design",       cat: "brand", pages: 3, ar: "لوجو Smart Design",              en: "Smart Design logo", bg: "#f7f1e4", fit: true }
 ];

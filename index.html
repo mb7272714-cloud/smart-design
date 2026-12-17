@@ -107,7 +107,7 @@ section:nth-of-type(even){background:var(--mist)}
 .brochures .pics span{aspect-ratio:1.41}
 .cards .pics span,.boxes .pics span{aspect-ratio:4/3}
 .research .pics span{aspect-ratio:4/5}
-.brand .pics span{aspect-ratio:16/10}
+.brand .pics span{aspect-ratio:16/10}.brand .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:var(--gold);color:#1d1503}
 .wide{margin-bottom:22px}.wide h3{font-size:clamp(19px,2.1vw,25px)}
 .posters .wide .pics{grid-template-columns:340fr 440fr 480fr;grid-template-rows:repeat(2,clamp(130px,21vw,272px));gap:8px}
@@ -118,7 +118,7 @@ section:nth-of-type(even){background:var(--mist)}
 @media(max-width:900px){.grid,.posters .grid,.cards .grid,.boxes .grid,.research .grid{gap:14px}.card h3{font-size:16px}.card small{font-size:14px}.text{padding:9px 11px 12px}}
 @media(max-width:700px){
  section{padding-block:34px 40px}.head{margin-bottom:16px}.more{width:100%}
- .grid{grid-template-columns:minmax(0,1fr)}.posters .grid,.cards .grid,.boxes .grid,.research .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .grid,.brand .grid{grid-template-columns:minmax(0,1fr)}.posters .grid,.cards .grid,.boxes .grid,.research .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .slides .card h3,.brochures .card h3,.video .card h3,.brand .card h3,.wide h3{font-size:18px}
  .pics{padding:6px 6px 0}
  .research .wide .pics{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -176,7 +176,7 @@ const CATS=[ // id, name, order link, images per card, shown on desktop / phone
   ["cards","كروت وليبل","Cards and labels","اطلب كروت","Order cards",1,8,6],
   ["boxes","علب الأدوية","Medicine boxes","اطلب علبة","Order a box",1,8,6],
   ["research","أبحاث وتقارير","Papers and reports","اطلب بحث أو تقرير","Order a paper or report",1,8,6],
-  ["brand","فيديو ولوجو وويب","Video, logo and web","اطلب فيديو أو لوجو","Order a video or logo",1,6,3]];
+  ["brand","فيديو ولوجو","Video and logo","اطلب فيديو أو لوجو","Order a video or logo",1,6,3]];
 const opened=new Set();
 let lang="ar";
 try{ if(localStorage.getItem("sd-lang")==="en") lang="en" }catch(e){}
