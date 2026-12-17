@@ -6,7 +6,7 @@
 const CONTACT = {
   whatsapp: "201021410677",   // الرقم بكود الدولة من غير +
   facebook: "https://www.facebook.com/share/1JbPGqQdTR/",
-  instagram: ""               // لينك الانستا كامل
+  instagram: "https://www.instagram.com/graphic_designer11200/"               // لينك الانستا كامل
 };
 
 // 2) الأعمال — كل شغل له فولدر جوه img/work باسمه، وفيه الصفحات 1.webp و2.webp وهكذا
