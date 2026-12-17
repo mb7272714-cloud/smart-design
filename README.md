@@ -1,3 +1,6 @@
 # Smart Design
 
-موقع جروب Smart Design. التعديل كله من ملف content.js، والصور جوه img/work.
+- content.js: بيانات التواصل وقايمة الأعمال (ده اللي بتعدل فيه)
+- style.css: الشكل
+- site.js: طريقة عمل الموقع
+- img/work: صور الأعمال

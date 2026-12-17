@@ -9,20 +9,23 @@ const CONTACT = {
   instagram: "https://www.instagram.com/graphic_designer11200/"
 };
 
-// 2) الأعمال — كل شغل له فولدر جوه img/work باسمه، وفيه الصفحات 1.webp و2.webp وهكذا،
-//    والصور المصغرة s1.webp وs2.webp. الترتيب هنا هو ترتيب الظهور.
+// 2) الأعمال — الترتيب هنا هو ترتيب الظهور في الموقع
+//    كل شغل له فولدر جوه img/work باسم الـ id، وفيه:
+//      cover.webp         الصورة اللي بتظهر في الكارت
+//      1.webp, 2.webp ... الصفحات اللي بتظهر لما تدوس عليه
 //    cat: slides | posters | brochures | cards | boxes | research | brand
-//    pages: عدد الصفحات     feature: true  يعني يظهر بعرض القسم كله
-//    bg: لون ورا الصورة لو مقاسها مختلف     الفيديو بيتكتب له video: true وملفه في video باسم id.mp4
+//    pages: عدد الصفحات     ar / en: الاسم     arNote / enNote: سطر الوصف (اختياري)
+//    feature: true  يعني يظهر بعرض القسم كله (ومعاه cover-phone.webp للموبايل)
+//    الفيديو بيتكتب له video: true وملفه في فولدر video باسم id.mp4
 const WORKS = [
   { id: "fashion",            cat: "slides", pages: 5,  ar: "Fashion & Style",              en: "Fashion & Style" },
   { id: "ion-chromatography", cat: "slides", pages: 17, ar: "Ion Chromatography",           en: "Ion Chromatography" },
-  { id: "khodralab",          cat: "slides", pages: 11, ar: "KhodraLab، عرض مشروع",        en: "KhodraLab investor pitch" },
+  { id: "khodralab",          cat: "slides", pages: 11, ar: "KhodraLab", en: "KhodraLab", arNote: "عرض مشروع، 11 شريحة", enNote: "Investor pitch, 11 slides" },
   { id: "ammonium",           cat: "slides", pages: 15, ar: "Ammonium Chloride",            en: "Ammonium Chloride" },
   { id: "mulberry",           cat: "slides", pages: 17, ar: "Mulberry Leaf",                en: "Mulberry Leaf" },
   { id: "green-damietta",     cat: "slides", pages: 17, ar: "دمياط الخضراء",                en: "Green Damietta" },
   { id: "eucalyptus",         cat: "slides", pages: 16, ar: "Eucalyptus Leaf",              en: "Eucalyptus Leaf" },
-  { id: "sahha",              cat: "slides", pages: 12, ar: "Sahha، عرض للمستثمرين",        en: "Sahha investor pitch" },
+  { id: "sahha",              cat: "slides", pages: 12, ar: "Sahha", en: "Sahha", arNote: "عرض للمستثمرين، 12 شريحة", enNote: "Investor pitch, 12 slides" },
   { id: "hypertension",       cat: "slides", pages: 10, ar: "Hypertension",                 en: "Hypertension" },
   { id: "pre-operative",      cat: "slides", pages: 19, ar: "Pre-operative Health Assessment", en: "Pre-operative Health Assessment" },
   { id: "dna-fingerprinting", cat: "slides", pages: 13, ar: "DNA Fingerprinting",           en: "DNA Fingerprinting" },
@@ -31,13 +34,13 @@ const WORKS = [
   { id: "incubators",         cat: "slides", pages: 12, ar: "Business Incubators in Egypt", en: "Business Incubators in Egypt" },
   { id: "drop-of-blood",      cat: "slides", pages: 16, ar: "What Can a Drop of Blood Tell Us?", en: "What Can a Drop of Blood Tell Us?" },
 
-  { id: "onswik",             cat: "posters", pages: 5, feature: true, ar: "Onswik: بوستر وفلاير وبروشور وكارت شكر", en: "Onswik: poster, flyer, brochure and thank-you card" },
-  { id: "hbv",                cat: "posters", pages: 6, ar: "Hepatitis B: بوستر ورول أب وكروت", en: "Hepatitis B: poster, roll-up and cards" },
-  { id: "dengue",             cat: "posters", pages: 3, ar: "Dengue Fever: بوستر وبروشور",  en: "Dengue Fever: poster and brochure" },
-  { id: "foundayo",           cat: "posters", pages: 3, ar: "Foundayo: رول أب وبوستر وبروشور", en: "Foundayo: roll-up, poster and brochure" },
-  { id: "cmv",                cat: "posters", pages: 3, ar: "Cytomegalovirus: بوستر وبروشور", en: "Cytomegalovirus: poster and brochure" },
-  { id: "animal-protein",     cat: "posters", pages: 3, ar: "Animal Protein، 3 أشكال",      en: "Animal Protein, 3 styles" },
-  { id: "pertussis",          cat: "posters", pages: 2, ar: "Bordetella pertussis: رول أب وبوستر", en: "Bordetella pertussis: roll-up and poster" },
+  { id: "onswik",             cat: "posters", pages: 5, feature: true, ar: "Onswik", en: "Onswik", arNote: "بوستر وفلاير وبروشور وكارت شكر", enNote: "Poster, flyer, brochure and thank-you card" },
+  { id: "hbv",                cat: "posters", pages: 6, ar: "Hepatitis B", en: "Hepatitis B", arNote: "بوستر ورول أب وكروت", enNote: "Poster, roll-up and cards" },
+  { id: "dengue",             cat: "posters", pages: 3, ar: "Dengue Fever", en: "Dengue Fever", arNote: "بوستر وبروشور", enNote: "Poster and brochure" },
+  { id: "foundayo",           cat: "posters", pages: 3, ar: "Foundayo", en: "Foundayo", arNote: "رول أب وبوستر وبروشور", enNote: "Roll-up, poster and brochure" },
+  { id: "cmv",                cat: "posters", pages: 3, ar: "Cytomegalovirus", en: "Cytomegalovirus", arNote: "بوستر وبروشور", enNote: "Poster and brochure" },
+  { id: "animal-protein",     cat: "posters", pages: 3, ar: "Animal Protein", en: "Animal Protein", arNote: "3 أشكال للبوستر", enNote: "Poster in 3 styles" },
+  { id: "pertussis",          cat: "posters", pages: 2, ar: "Bordetella pertussis", en: "Bordetella pertussis", arNote: "رول أب وبوستر", enNote: "Roll-up and poster" },
   { id: "mec233",             cat: "posters", pages: 1, ar: "Human and Equipment Safety",   en: "Human and Equipment Safety" },
   { id: "hip-tests",          cat: "posters", pages: 1, ar: "Hip Joint Special Tests",      en: "Hip Joint Special Tests" },
   { id: "dysmenorrhea",       cat: "posters", pages: 1, ar: "Dysmenorrhea",                 en: "Dysmenorrhea" },
@@ -67,7 +70,7 @@ const WORKS = [
   { id: "foundayo-box",       cat: "boxes", pages: 2, ar: "علبة Foundayo",                  en: "Foundayo box" },
   { id: "xigduo-box",         cat: "boxes", pages: 3, ar: "علبتين Xigduo XR",               en: "Xigduo XR boxes" },
 
-  { id: "cefa-storm",         cat: "research", pages: 11, feature: true, ar: "Cefa Storm: كتيب على شكل ملف قضية", en: "Cefa Storm: a booklet designed as a case file" },
+  { id: "cefa-storm",         cat: "research", pages: 11, feature: true, ar: "Cefa Storm", en: "Cefa Storm", arNote: "كتيب على شكل ملف قضية، 11 صفحة", enNote: "A booklet designed as a case file, 11 pages" },
   { id: "trypanosoma",        cat: "research", pages: 5,  ar: "Trypanosoma",                en: "Trypanosoma" },
   { id: "grassland",          cat: "research", pages: 6,  ar: "Biomes: Grassland",          en: "Biomes: Grassland" },
   { id: "proteins",           cat: "research", pages: 10, ar: "Proteins",                   en: "Proteins" },
@@ -80,7 +83,7 @@ const WORKS = [
   { id: "decision-making",    cat: "research", pages: 1,  ar: "اسايمنت Decision Making",    en: "Decision Making assignment" },
   { id: "scabies-paper",      cat: "research", pages: 6,  ar: "Sarcoptes scabiei",          en: "Sarcoptes scabiei" },
   { id: "osha",               cat: "research", pages: 10, ar: "OSHA Inspections and Citations", en: "OSHA Inspections and Citations" },
-  { id: "sahha-report",       cat: "research", pages: 11, ar: "تقرير مشروع Sahha",          en: "Sahha startup report" },
+  { id: "sahha-report",       cat: "research", pages: 11, ar: "Sahha", en: "Sahha", arNote: "تقرير مشروع، 11 صفحة", enNote: "Startup report, 11 pages" },
 
   { id: "ozempic-video",      cat: "brand", video: true, pages: 1, ar: "Ozempic في دقيقة",               en: "Ozempic in one minute" },
 
