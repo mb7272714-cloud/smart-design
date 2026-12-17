@@ -5,7 +5,7 @@
 // 1) بيانات التواصل
 const CONTACT = {
   whatsapp: "",   // الرقم بكود الدولة من غير + ولا أصفار، مثال: "201012345678"
-  facebook: "",   // لينك صفحة أو جروب الفيس كامل
+  facebook: "https://www.facebook.com/share/1JbPGqQdTR/",   // لينك صفحة أو جروب الفيس كامل
   instagram: ""   // لينك الانستا كامل
 };
 
