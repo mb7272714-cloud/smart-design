@@ -27,11 +27,10 @@ const IDS=Object.keys(CATS), worksOf=k=>WORKS.filter(w=>w.cat===k);
 
 /* ---------- helpers ---------- */
 const phone=matchMedia("(max-width:700px)");
-let lang="ar"; try{ if(localStorage.getItem("sd-lang")==="en") lang="en" }catch(e){}
+let pick=""; let lang="ar"; try{ if(localStorage.getItem("sd-lang")==="en") lang="en" }catch(e){}
 const t=(ar,en)=>lang==="ar"?ar:en;
 const num=CONTACT.whatsapp.replace(/\D/g,"");
 const wa=m=>num&&"https://wa.me/"+num+"?text="+encodeURIComponent(m);
-const order=c=>wa(t("السلام عليكم، عايز "+c[2].replace("اطلب","أطلب"),"Hello, I would like to: "+c[3]));
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const link=(cls,text,href)=>{const a=el("a",cls,text);a.href=href;if(href[0]!=="#"){a.target="_blank";a.rel="noopener"}return a};
 const dirOf=s=>/[\u0600-\u06ff]/.test(s)?"rtl":"ltr";
@@ -44,7 +43,6 @@ const pageFile=(w,n)=>typeof n==="number"?`img/work/${w.src||w.id}/${n}.webp${ve
 // a presentation shows its show video unless the panel says it has none
 const hasShow=w=>w.cat==="slides"&&w.show!==false;
 const count=n=>lang==="en"?n+(n===1?" project":" projects"):n===1?"عمل واحد":n===2?"عملين":n<11?n+" أعمال":n+" عمل";
-const price=k=>{const p=String(PRICES[k]||"").trim();return p&&t(`يبدأ من ${p} جنيه`,`From EGP ${p}`)};
 function note(w,u){
   if(w[lang+"Note"]) return w[lang+"Note"];
   if(w.video) return t("فيديو","Video");
@@ -70,15 +68,16 @@ function card(w,u,i,first,list){
 }
 function section(k){
   const key=k+lang+phone.matches; if(built.has(key)) return built.get(key);
-  const c=CATS[k], [ar,en,oar,oen,u,big,small]=c, cols=phone.matches?small:big, mine=worksOf(k), o=order(c), cost=price(k);
+  const c=CATS[k], [ar,en,oar,oen,u,big,small]=c, cols=phone.matches?small:big, mine=worksOf(k), o="#order";
   const top=el("div","top"), tw=el("div","wrap"), name=el("div");
-  name.append(link("back",t("كل الأقسام","All sections"),"#"),el("h1","",t(ar,en)),el("p","",count(mine.length)+(k==="team"?t("، كل قطع المشروع مع بعض",", every piece of the project together"):"")+(cost?t("، ",", ")+cost:"")));
-  tw.append(name); if(o) tw.append(link("btn gold",t(oar,oen),o)); top.append(tw);
+  name.append(link("back",t("كل الأقسام","All sections"),"#"),el("h1","",t(ar,en)),el("p","",count(mine.length)+(k==="team"?t("، كل قطع المشروع مع بعض",", every piece of the project together"):"")));
+  // ordering goes through the order form, with this section already picked
+  const ob=link("btn gold",t(oar,oen),o); ob.dataset.pick=k; tw.append(name,ob); top.append(tw);
   const g=el("div","grid "+k); g.style.setProperty("--n",cols);
   g.append(...mine.map((w,i)=>card(w,u,i,cols*(cols>2?1:2),mine)));
   // the last row is always full: an order tile takes whatever is left
   const wide=k==="research"&&phone.matches?0:mine.filter(w=>w.feature).length, left=(mine.length+(cols>1?wide:0))%cols;
-  if(left&&o){const a=link("ask","",o);a.style.gridColumn="span "+(cols-left);a.append(el("b","",t("تصميمك الجاي هنا","Your design goes here")),el("span","",t(oar,oen)));g.append(a)}
+  if(left&&o){const a=link("ask","",o);a.dataset.pick=k;a.style.gridColumn="span "+(cols-left);a.append(el("b","",t("تصميمك الجاي هنا","Your design goes here")),el("span","",t(oar,oen)));g.append(a)}
   const n=IDS[(IDS.indexOf(k)+1)%IDS.length], nx=link("next","","#"+n), box=el("div","wrap");
   nx.append(el("span","",t("القسم اللي بعده","Next section")),el("b","",t(CATS[n][0],CATS[n][1])));
   box.append(g,nx); built.set(key,[top,box]); return [top,box];
@@ -202,10 +201,8 @@ function paint(first){
   all("[data-link]").forEach(a=>{const u=links[a.dataset.link];a.hidden=!u;if(u)a.href=u});
   $("tel").textContent="+"+num; $("insta").textContent=(CONTACT.instagram.match(/instagram\.com\/([^/?]+)/)||[])[1]||"";
   all("[data-count]").forEach(e=>e.textContent=count(worksOf(e.dataset.count).length));
-  $("prices").replaceChildren(...IDS.map(k=>{
-    const c=CATS[k], cost=price(k), a=link("","",wa(t("السلام عليكم، عايز أعرف سعر: ","Hello, how much is: ")+t(c[0],c[1]))||"#contact");
-    a.append(el("b","",t(c[0],c[1])),el("span",cost?"cost":"",cost||t("اعرف السعر","Ask the price"))); return a;
-  }));
+  $("otype").replaceChildren(...IDS.map(k=>{const b=el("button","ochip",t(CATS[k][0],CATS[k][1]));b.type="button";b.dataset.k=k;b.setAttribute("role","radio");b.setAttribute("aria-checked",String(k===pick));return b}));
+  all("[data-ph-ar]").forEach(e=>e.placeholder=e.dataset[lang==="ar"?"phAr":"phEn"]);
   words();
   $("sheet-g").replaceChildren(...IDS.map((k,i)=>{const a=link("","","#"+k),m=new Image();m.alt="";m.width=600;m.height=420;m.decoding="async";m.dataset.src=`img/home/${k}.webp`;
     a.style.setProperty("--i",i);a.classList.toggle("on",k===now);a.append(m,el("b","",t(CATS[k][0],CATS[k][1])),el("small","",count(worksOf(k).length)));return a}));
@@ -215,11 +212,58 @@ function paint(first){
   for(const k of ["time","payment"]){const v=ORDER[k][lang]||ORDER[k].ar;$(k).textContent=v;$(k).parentNode.hidden=!v}
   go(true);
 }
-$("lang").onclick=()=>{lang=t("en","ar");try{localStorage.setItem("sd-lang",lang)}catch(e){}paint()};
+$("lang").onclick=()=>{lang=t("en","ar");try{localStorage.setItem("sd-lang",lang)}catch(e){}paint();fitName()};
 paint(true); if(location.hash.length>1&&!now) go();
 
+/* ---------- the order form: what they need, in one WhatsApp message ---------- */
+function setPick(k){pick=CATS[k]?k:"";all("#otype .ochip").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.k===pick)));$("otype").classList.remove("bad")}
+$("otype").addEventListener("click",e=>{const b=e.target.closest(".ochip");if(b)setPick(b.dataset.k===pick?"":b.dataset.k)});
+// "order" buttons in a section open the form with that section picked
+addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-pick]");if(!a)return;setPick(a.dataset.pick);const f=$("orderbox");f.classList.remove("flash");setTimeout(()=>f.classList.add("flash"),450)});
+function orderText(){
+  const v=id=>$(id).value.trim(), name=v("oname"), topic=v("otopic"), miss=[];
+  all("#oform .bad").forEach(x=>x.classList.remove("bad"));
+  if(!pick){miss.push(t("نوع التصميم","the design type"));$("otype").classList.add("bad")}
+  if(!name){miss.push(t("اسمك","your name"));$("oname").classList.add("bad")}
+  if(!topic){miss.push(t("الموضوع","the topic"));$("otopic").classList.add("bad")}
+  if(miss.length){$("oerr").textContent=t("ناقص: ","Please add: ")+miss.join(t("، ",", "));$("oerr").hidden=false;const first=$("oform").querySelector(".bad");if(first&&first.focus)first.focus({preventScroll:true});first&&first.scrollIntoView({block:"center",behavior:"smooth"});return ""}
+  $("oerr").hidden=true;
+  const d=v("odate"), date=d?new Date(d+"T12:00").toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{weekday:"long",day:"numeric",month:"long"}):"";
+  const L=[t("السلام عليكم، عايز أطلب تصميم:","Hello, I would like to order a design:"),t("• الاسم: ","• Name: ")+name,t("• النوع: ","• Type: ")+t(pick==="team"?CATS[pick][0]:CATS[pick][2].replace(/^اطلب\s+/,""),CATS[pick][1]),t("• الموضوع: ","• Topic: ")+topic];
+  if(v("osize"))L.push(t("• المقاس أو العدد: ","• Size or count: ")+v("osize"));
+  if(date)L.push(t("• ميعاد التسليم: ","• Deadline: ")+date);
+  if(v("onote"))L.push(t("• تفاصيل: ","• Details: ")+v("onote"));
+  return L.join("\n");
+}
+function hint(msg,withLinks){
+  const h=$("ohint");h.replaceChildren(msg);
+  if(withLinks)[["facebook","Facebook"],["instagram","Instagram"]].forEach(([k,n])=>{if(CONTACT[k]){h.append(" ",link("",n,CONTACT[k]))}});
+  h.hidden=false;
+}
+$("oform").addEventListener("submit",e=>{
+  e.preventDefault(); const m=orderText(); if(!m) return;
+  const u=wa(m); if(u){window.open(u,"_blank","noopener");hint(t("اتفتح واتساب والطلب مكتوب فيه، دوس «إرسال» هناك.","WhatsApp opened with your order written in it: press send there."))}
+  else copyOrder(m);
+});
+function copyOrder(m){
+  const done=()=>hint(t("اتنسخ الطلب. الصقه في رسالة لينا على ","Order copied. Paste it in a message to us on "),true);
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(m).then(done,()=>{prompt(t("انسخ الطلب:","Copy the order:"),m)});
+  else prompt(t("انسخ الطلب:","Copy the order:"),m);
+}
+$("ocopy").addEventListener("click",()=>{const m=orderText();if(m)copyOrder(m)});
+$("oform").addEventListener("input",e=>{if(e.target.classList.contains("bad")&&e.target.value.trim())e.target.classList.remove("bad")});
+
+/* ---------- the name in the header always fits next to the logo ---------- */
+function fitName(){
+  const h=document.querySelector(".hero h1"); if(!h) return;
+  h.style.fontSize=""; const fs=parseFloat(getComputedStyle(h).fontSize), cw=h.clientWidth, sw=h.scrollWidth;
+  if(cw&&sw>cw+1) h.style.fontSize=(fs*cw/sw*.98).toFixed(2)+"px";
+}
+fitName(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitName);
+addEventListener("resize",()=>{clearTimeout(fitName.t);fitName.t=setTimeout(fitName,150)});
+
 addEventListener("pointerdown",e=>{
-  const c=e.target.closest&&e.target.closest(".btn,.tile,.card,.ask,.next,#prices a,.track button,.float"); if(!c) return;
+  const c=e.target.closest&&e.target.closest(".btn,.tile,.card,.ask,.next,.ochip,.track button,.float"); if(!c) return;
   const b=c.getBoundingClientRect(), s=el("i","ripple"), d=Math.max(b.width,b.height)*2.2;
   s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-b.left-d/2}px;top:${e.clientY-b.top-d/2}px`;
   c.append(s); setTimeout(()=>s.remove(),700);

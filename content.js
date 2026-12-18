@@ -46,8 +46,8 @@ const WORKS = [
     parts: { poster: [1], flyer: [2], brochure: [3, 4] } },
   { id: "team-dengue", cat: "team", src: "dengue", ar: "Dengue Fever", en: "Dengue Fever", arNote: "فلايرين A4، بروشور", enNote: "Two A4 flyers, brochure",
     parts: { flyer: [1, 2], brochure: [3, 4] } },
-  { id: "team-pertussis", cat: "team", src: "pertussis", ar: "Bordetella pertussis", en: "Bordetella pertussis", arNote: "بوستر، فلايرين A4", enNote: "Poster, two A4 flyers",
-    parts: { poster: [3], flyer: [1, 2] } },
+  { id: "team-pertussis", cat: "team", src: "pertussis", ar: "Bordetella pertussis", en: "Bordetella pertussis", arNote: "بوستر، فلايرين A4، كارت شكر", enNote: "Poster, two A4 flyers, thank-you card",
+    parts: { poster: [3], flyer: [2, 1], cards: [4] } },
 
   { id: "onswik",             cat: "posters", use: [1],       ar: "Onswik",               en: "Onswik" },
   { id: "hbv",                cat: "posters", use: [6],       ar: "Hepatitis B",          en: "Hepatitis B" },
@@ -60,7 +60,7 @@ const WORKS = [
   { id: "flyer-hbv",          cat: "flyers", src: "hbv",       use: [1],    ar: "Hepatitis B",          en: "Hepatitis B" },
   { id: "dengue",             cat: "flyers", use: [1, 2],      ar: "Dengue Fever",         en: "Dengue Fever", arNote: "تصميمين", enNote: "Two designs" },
   { id: "flyer-foundayo",     cat: "flyers", src: "foundayo",  use: [2],    ar: "Foundayo",             en: "Foundayo" },
-  { id: "flyer-pertussis",    cat: "flyers", src: "pertussis", use: [1, 2], ar: "Bordetella pertussis", en: "Bordetella pertussis", arNote: "تصميمين", enNote: "Two designs" },
+  { id: "flyer-pertussis",    cat: "flyers", src: "pertussis", use: [2, 1], ar: "Bordetella pertussis", en: "Bordetella pertussis", arNote: "تصميمين", enNote: "Two designs" },
   { id: "flyer-cmv",          cat: "flyers", src: "cmv",       use: [2],    ar: "Cytomegalovirus",      en: "Cytomegalovirus" },
   { id: "animal-protein",     cat: "flyers", pages: 3,         ar: "Animal Protein",       en: "Animal Protein", arNote: "3 أشكال", enNote: "3 styles" },
   { id: "hip-tests",          cat: "flyers", pages: 1,         ar: "Hip Joint Special Tests", en: "Hip Joint Special Tests" },
@@ -90,6 +90,7 @@ const WORKS = [
   { id: "foundayo-stickers",  cat: "cards", pages: 1, ar: "ستيكرات Foundayo",               en: "Foundayo stickers" },
   { id: "card-onswik",        cat: "cards", src: "onswik", use: [5],          ar: "كارت شكر Onswik",      en: "Onswik thank-you card" },
   { id: "card-hbv",           cat: "cards", src: "hbv",    use: [2, 3, 4, 5], ar: "كروت توعية Hepatitis B", en: "Hepatitis B awareness cards" },
+  { id: "card-pertussis",     cat: "cards", src: "pertussis", use: [4], ar: "كارت شكر Bordetella pertussis", en: "Bordetella pertussis thank-you card", arNote: "مقاس A6", enNote: "A6 size" },
 
   { id: "onswik-box",         cat: "boxes", pages: 2, ar: "علبة Onswik",                    en: "Onswik box" },
   { id: "januvia-box",        cat: "boxes", pages: 2, ar: "علبة Januvia",                   en: "Januvia box" },

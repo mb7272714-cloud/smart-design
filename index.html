@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <script>document.documentElement.className="js";setTimeout(function(){if(!window.SD_OK)document.documentElement.className=""},4000)</script>
 <link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
-<script src="content.js?v=1218190000" defer></script>
-<script src="site.js?v=1218190000" defer></script>
+<script src="content.js?v=1218200000" defer></script>
+<script src="site.js?v=1218200000" defer></script>
 <style>
 :root{--deep:#0d3437;--deep2:#14474a;--teal:#17706c;--gold:#d9a94f;--ink:#10292b;--soft:#4a6467;--page:#f1f6f5;--mist:#e2eeeb;--line:#d3e0de;color-scheme:light}
 @font-face{font-family:Alexandria;src:url(fonts/alexandria.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -507,6 +507,50 @@ footer{background:linear-gradient(90deg,#0a2a2d,#0e3a40 50%,#122f47);border-top:
  .tile{transform-style:flat}
  .gold::after{animation-iteration-count:3}
 }
+
+/* order form */
+.orderbox{margin-top:40px;padding:26px 26px 28px;border-radius:20px;background:linear-gradient(160deg,#fff,#f6faf9 60%,#fbf5e8);box-shadow:0 1px 0 #d9a94f40,0 18px 36px -24px #0d3437}
+.orderbox .sub{margin-top:0}
+#oform{display:grid;gap:16px;margin-top:18px}
+.ofield{display:grid;gap:7px;min-width:0}
+.ofield>span{font-weight:700;font-size:16.5px;color:var(--ink)}
+.ofield input,.ofield textarea{width:100%;min-height:50px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:16px;line-height:1.5;color:var(--ink)}
+.ofield textarea{min-height:96px;resize:vertical}
+.ofield input::placeholder,.ofield textarea::placeholder{color:#8aa19f}
+.ofield input:focus,.ofield textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px #17706c33}
+.ofield .bad{border-color:#b3261e;box-shadow:0 0 0 3px #b3261e22}
+.orow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ochips{display:flex;flex-wrap:wrap;gap:8px}
+.ochip{min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:15.5px;font-weight:600;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s,scale .2s var(--ease)}
+.ochip:hover{border-color:var(--teal)}
+.ochip[aria-checked=true]{background:linear-gradient(140deg,#0d3437,#17706c);border-color:transparent;color:#fff;box-shadow:0 0 0 3px #d9a94f55}
+.ochips.bad .ochip{border-color:#b3261e88}
+.oacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.oacts .btn.gold{flex:1 1 280px}
+.btn.soft{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn.soft:hover{background:var(--mist)}
+.oerr{color:#b3261e;font-weight:700}
+.ohint{color:var(--teal);font-weight:700}
+.ohint a{color:inherit}
+.orderbox.flash{animation:oflash 1.4s ease-out}
+@keyframes oflash{0%,30%{box-shadow:0 0 0 4px #d9a94f,0 18px 36px -24px #0d3437}100%{box-shadow:0 1px 0 #d9a94f40,0 18px 36px -24px #0d3437}}
+@media(max-width:700px){
+  .orderbox{margin-top:28px;padding:18px 16px 20px}
+  .orow{grid-template-columns:minmax(0,1fr)}
+  .ochip{padding-inline:13px;font-size:15px}
+  .oacts .btn{flex:1 1 100%}
+}
+/* header: the name always fits next to the logo (on phones the logo sits above the name) */
+@media(max-width:700px){
+  .hero .wrap{flex-direction:column;align-items:center;text-align:center;gap:8px;padding-block:16px 18px}
+  .hero .ring{margin-inline:auto}
+  .hero .mark{width:96px}
+  .name{flex:none;width:100%}
+  .hero h1,[dir=rtl] .hero h1{text-align:center;font-size:min(46px,calc((100vw - 40px) / 7.7))}
+  .hero .name p{text-align:center}
+  .acts{width:100%;margin-top:4px}
+}
+@media(min-width:701px) and (max-width:1180px){.hero h1{font-size:min(clamp(42px,5.2vw,74px),calc(3.5vw + 12px))}}
 </style>
 </head>
 <body>
@@ -526,7 +570,7 @@ footer{background:linear-gradient(90deg,#0a2a2d,#0e3a40 50%,#122f47);border-top:
     <div class="name"><h1><span>Smart</span> <span>Design</span></h1><p data-ar="المطلوب عليك، والتصميم علينا." data-en="Your task, our design.">المطلوب عليك، والتصميم علينا.</p><p class="rot"><span data-ar="بنصمم:" data-en="We design:">بنصمم:</span> <span class="words" id="words" aria-live="off"></span></p></div>
     <div class="acts">
       <a class="btn gold" data-link="whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span data-ar="اطلب على واتساب" data-en="Order on WhatsApp">اطلب على واتساب</span></a>
-      <a class="btn line" href="#order"><span data-ar="الطريقة والأسعار" data-en="How it works">الطريقة والأسعار</span></a>
+      <a class="btn line" href="#order"><span data-ar="اكتب طلبك" data-en="Write your order">اكتب طلبك</span></a>
     </div>
   </div></header>
 
@@ -566,9 +610,28 @@ footer{background:linear-gradient(90deg,#0a2a2d,#0e3a40 50%,#122f47);border-top:
       <p hidden><b data-ar="مدة التسليم:" data-en="Delivery time:">مدة التسليم:</b><span id="time"></span></p>
       <p hidden><b data-ar="طريقة الدفع:" data-en="Payment:">طريقة الدفع:</b><span id="payment"></span></p>
     </div>
-    <h3 class="sub" data-ar="الأسعار" data-en="Prices">الأسعار</h3>
-    <p data-ar="السعر بيختلف حسب النوع والحجم. اختار اللي محتاجه." data-en="Prices depend on the type and size. Pick what you need.">السعر بيختلف حسب النوع والحجم. اختار اللي محتاجه.</p>
-    <div id="prices" class="reveal"></div>
+    <div class="orderbox reveal" id="orderbox">
+      <h3 class="sub" data-ar="اكتب طلبك" data-en="Write your order">اكتب طلبك</h3>
+      <p data-ar="املا البيانات دي ودوس «ابعت الطلب»، وهيتفتحلك واتساب والطلب مكتوب جاهز." data-en="Fill this in and press “Send the order”: WhatsApp opens with your order already written.">املا البيانات دي ودوس «ابعت الطلب»، وهيتفتحلك واتساب والطلب مكتوب جاهز.</p>
+      <form id="oform" novalidate>
+        <div class="ofield"><span class="olabel" id="otype-l" data-ar="محتاج إيه؟" data-en="What do you need?">محتاج إيه؟</span><div class="ochips" id="otype" role="radiogroup" aria-labelledby="otype-l"></div></div>
+        <div class="orow">
+          <label class="ofield"><span data-ar="اسمك" data-en="Your name">اسمك</span><input id="oname" autocomplete="name" enterkeyhint="next"></label>
+          <label class="ofield"><span data-ar="الموضوع" data-en="Topic">الموضوع</span><input id="otopic" enterkeyhint="next" data-ph-ar="مثال: Hepatitis B، أو علبة دوا" data-ph-en="e.g. Hepatitis B, or a medicine box"></label>
+        </div>
+        <div class="orow">
+          <label class="ofield"><span data-ar="المقاس أو العدد" data-en="Size or count">المقاس أو العدد</span><input id="osize" enterkeyhint="next" data-ph-ar="مثال: A4، أو 12 شريحة" data-ph-en="e.g. A4, or 12 slides"></label>
+          <label class="ofield"><span data-ar="ميعاد التسليم" data-en="Deadline">ميعاد التسليم</span><input id="odate" type="date"></label>
+        </div>
+        <label class="ofield"><span data-ar="تفاصيل تانية (لو في)" data-en="Anything else (optional)">تفاصيل تانية (لو في)</span><textarea id="onote" rows="3" data-ph-ar="الأسماء اللي هتتكتب، اللوجوهات، الألوان اللي بتحبها…" data-ph-en="Names to write, logos, colours you like…"></textarea></label>
+        <p class="oerr" id="oerr" role="alert" hidden></p>
+        <div class="oacts">
+          <button class="btn gold" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span data-ar="ابعت الطلب على واتساب" data-en="Send the order on WhatsApp">ابعت الطلب على واتساب</span></button>
+          <button class="btn soft" type="button" id="ocopy"><span data-ar="انسخ الطلب" data-en="Copy the order">انسخ الطلب</span></button>
+        </div>
+        <p class="ohint" id="ohint" role="status" hidden></p>
+      </form>
+    </div>
   </div></section>
 </div>
 <div id="section" hidden></div>

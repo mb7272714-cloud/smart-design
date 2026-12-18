@@ -148,7 +148,7 @@ input[dir=ltr]{text-align:left}
 <main class="login" id="login" hidden>
   <img class="logo" src="../img/logo.webp" width="86" height="86" alt="">
   <h1>لوحة تحكم Smart Design</h1>
-  <p class="lead">من هنا بتضيف الشغل وتشيله وترتّبه، وتغيّر الأسعار وبيانات التواصل.</p>
+  <p class="lead">من هنا بتضيف الشغل وتشيله وترتّبه، وتغيّر تفاصيل الطلب وبيانات التواصل.</p>
   <div class="card">
     <h3>أول مرة بس: اعمل مفتاح الدخول</h3>
     <p class="lead">اللوحة بتعدّل الموقع على GitHub، فمحتاجة مفتاح (توكن) منك. بتعمله مرة واحدة، ويفضل شغال سنة.</p>
@@ -370,7 +370,7 @@ async function load(){
 }
 
 /* ---------- screens ---------- */
-const TABS=[["works","الأعمال"],["prices","الأسعار والطلب"],["contact","التواصل"],["names","أسماء الأقسام"]];
+const TABS=[["works","الأعمال"],["prices","الطلب"],["contact","التواصل"],["names","أسماء الأقسام"]];
 function render(){
   $("tabs").replaceChildren(...TABS.map(([k,n])=>h("button",{type:"button",class:k===tab?"on":"",onclick:()=>{tab=k;render();scrollTo(0,0)}},n)));
   const m=$("main");
@@ -419,13 +419,10 @@ async function remove(w){
 }
 function field(label,input,hint){return h("label",{class:"field"},h("span",{},label),input,hint?h("small",{},hint):null)}
 function pricesView(){
-  const rows=KEYS.map(k=>h("div",{class:"price"},h("label",{for:"p-"+k},nameOf(k)),
-    h("input",{type:"text",id:"p-"+k,inputmode:"numeric",dir:"ltr",placeholder:"اعرف السعر",value:String(D.PRICES[k]||""),
-      oninput:e=>{const v=e.target.value.replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[^\d.,]/g,"");e.target.value=v;D.PRICES[k]=v;change("prices","الأسعار")}})));
+  // the site has no price list any more: people order through the order form; only these two lines show under it
   const o=D.ORDER, inp=(obj,key,ph,dir)=>h("input",{type:"text",dir,placeholder:ph,value:obj[key]||"",oninput:e=>{obj[key]=e.target.value;change("order","مدة التسليم وطريقة الدفع")}});
-  return [h("h2",{},"الأسعار والطلب"),h("p",{class:"lead"},"اكتب السعر المبدئي بالجنيه. اللي تسيبه فاضي بيظهر مكانه «اعرف السعر» وبيفتح واتساب."),
-    h("div",{class:"card"},h("h3",{},"يبدأ من (جنيه)"),rows),
-    h("div",{class:"card"},h("h3",{},"تفاصيل الطلب"),h("p",{class:"lead"},"اللي فاضي مش بيظهر في الموقع."),
+  return [h("h2",{},"الطلب"),h("p",{class:"lead"},"الناس بتطلب من فورم «اكتب طلبك» في الموقع، والطلب بيوصلك على واتساب. السطرين دول بيظهروا فوق الفورم، واللي تسيبه فاضي مش بيظهر."),
+    h("div",{class:"card"},h("h3",{},"تفاصيل الطلب"),
       field("مدة التسليم (عربي)",inp(o.time,"ar","مثال: من يوم لتلات أيام","rtl")),field("مدة التسليم (English)",inp(o.time,"en","Example: 1 to 3 days","ltr")),
       field("طريقة الدفع (عربي)",inp(o.payment,"ar","مثال: فودافون كاش أو إنستاباي","rtl")),field("طريقة الدفع (English)",inp(o.payment,"en","Example: Vodafone Cash or InstaPay","ltr")))];
 }
