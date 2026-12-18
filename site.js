@@ -73,7 +73,7 @@ function section(k){
   const top=el("div","top"), tw=el("div","wrap"), name=el("div");
   name.append(link("back",t("كل الأقسام","All sections"),"#"),el("h1","",t(ar,en)),el("p","",count(mine.length)+(k==="team"?t("، كل قطع المشروع مع بعض",", every piece of the project together"):"")));
   // ordering goes through the order form, with this section already picked
-  const ob=link("btn gold",t(oar,oen),o); ob.dataset.pick=k; tw.append(name,ob); top.append(tw);
+  const ob=link("btn gold",t(oar,oen),o); ob.dataset.pick=k; tw.append(badge(k),name,ob); top.append(tw);
   const g=el("div","grid "+k); g.style.setProperty("--n",cols);
   g.append(...mine.map((w,i)=>card(w,u,i,cols*(cols>2?1:2),mine)));
   // the last row is always full: an order tile takes whatever is left
@@ -237,6 +237,10 @@ const ICON={team:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',poste
   slides:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/>',research:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',video:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z"/>',
   logos:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6-4.5-4.1 6-.7z"/>',labels:'<path d="M3.5 11.5V4.5a1 1 0 0 1 1-1h7l9 9-8 8z"/><circle cx="8" cy="8" r="1.6"/>'};
 const tt=p=>Array.isArray(p)?t(p[0],p[1]):p;
+// the same line icons everywhere: on the section tiles, in the top bar, in the sections sheet, on a section's title band
+const svgOf=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(k.startsWith("s:")?STAT[k.slice(2)]:ICON[k]||"")+'</svg>';
+const badge=(k,cls)=>{const i=el("i",cls||"tb");i.setAttribute("aria-hidden","true");i.innerHTML=svgOf(k);return i};
+const STAT={designs:'<path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',pages:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',team:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6A4.5 4.5 0 0 1 21 19"/>',cats:'<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>'};
 const CHIP={team:AR_EN("شغل تيم كامل","Team package"),posters:AR_EN("بوستر","Poster"),research:AR_EN("بحث أو تقرير","Paper"),slides:AR_EN("بريزنتيشن","Slides"),flyers:AR_EN("فلاير","Flyer"),brochures:AR_EN("بروشور","Brochure"),cards:AR_EN("كروت","Cards"),labels:AR_EN("ليبل","Label"),boxes:AR_EN("علبة دوا","Box"),video:AR_EN("فيديو","Video"),logos:AR_EN("لوجو","Logo")};
 const TYPES=Object.keys(CHIP);
 const DV={}; let when=-1;
@@ -400,6 +404,9 @@ function paint(first){
   all("[data-link]").forEach(a=>{const u=links[a.dataset.link];a.hidden=!u;if(u)a.href=u});
   $("tel").textContent="+"+num; $("insta").textContent=(CONTACT.instagram.match(/instagram\.com\/([^/?]+)/)||[])[1]||"";
   all("[data-count]").forEach(e=>e.textContent=count(worksOf(e.dataset.count).length));
+  all(".tile[href^='#']").forEach(a=>{const k=a.hash.slice(1),p=a.querySelector("picture");if(ICON[k]&&p&&!p.querySelector(".tb"))p.append(badge(k))});
+  all("#links a").forEach(a=>{const k=a.hash.slice(1);if(ICON[k]&&!a.querySelector("svg"))a.insertAdjacentHTML("afterbegin",svgOf(k))});
+  all(".nums [data-num]").forEach(b=>{const d=b.parentNode;if(!d.querySelector(".ni"))d.prepend(badge("s:"+b.dataset.num,"ni"))});
   $("flinks").replaceChildren(...IDS.map(k=>link("",t(CATS[k][0],CATS[k][1]),"#"+k)));
   $("otype").replaceChildren(...TYPES.map(k=>{const b=el("button","ochip");b.type="button";b.dataset.k=k;b.setAttribute("role","radio");b.setAttribute("aria-checked",String(k===pick));
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+'</svg>';b.append(el("span","",tt(CHIP[k])));return b}));
@@ -407,7 +414,7 @@ function paint(first){
   all("[data-ph-ar]").forEach(e=>e.placeholder=e.dataset[lang==="ar"?"phAr":"phEn"]);
   words();
   $("sheet-g").replaceChildren(...IDS.map((k,i)=>{const a=link("","","#"+k),m=new Image();m.alt="";m.width=600;m.height=420;m.decoding="async";m.dataset.src=`img/home/${k}.webp`;
-    a.style.setProperty("--i",i);a.classList.toggle("on",k===now);a.append(m,el("b","",t(CATS[k][0],CATS[k][1])),el("small","",count(worksOf(k).length)));return a}));
+    a.style.setProperty("--i",i);a.classList.toggle("on",k===now);a.append(m,badge(k),el("b","",t(CATS[k][0],CATS[k][1])),el("small","",count(worksOf(k).length)));return a}));
   if(!sheet.hidden) sheet.querySelectorAll("img[data-src]").forEach(m=>{m.src=m.dataset.src;m.removeAttribute("data-src")});
   const made=WORKS.filter(w=>w.cat!=="team"), nums={designs:made.length,pages:made.filter(w=>!w.src).reduce((s,w)=>s+pagesOf(w).length,0),team:worksOf("team").length,cats:IDS.length};
   all("[data-num]").forEach(e=>{e.dataset.n=nums[e.dataset.num];e.textContent=e.dataset.go||calm.matches||!pop?e.dataset.n:"0"});
@@ -435,21 +442,40 @@ fitName(); navMore(); if(document.fonts&&document.fonts.ready) document.fonts.re
 addEventListener("resize",()=>{clearTimeout(fitName.t);fitName.t=setTimeout(()=>{fitName();navMore()},150)});
 $("links").addEventListener("scroll",()=>{const L=$("links");L.classList.toggle("more",L.scrollWidth-L.clientWidth-Math.abs(L.scrollLeft)>4)},{passive:true});
 
+function burst(x,y){
+  const b=el("i","burst"); b.style.transform=`translate(${x}px,${y}px)`;
+  for(let i=0;i<10;i++){const s=el("b"),a=i/10*6.283+Math.random()*.6,d=30+Math.random()*38;s.style.cssText=`--dx:${(Math.cos(a)*d).toFixed(1)}px;--dy:${(Math.sin(a)*d).toFixed(1)}px;--w:${Math.round(Math.random()*80)}ms`;b.append(s)}
+  document.body.append(b); setTimeout(()=>b.remove(),1100);
+}
 addEventListener("pointerdown",e=>{
+  if(e.target.closest&&e.target.closest(".btn.gold,.navcta,.tile.cta,.ask,.otypes .ochip,.oq,.float,.cta-go")) burst(e.clientX,e.clientY);
   const c=e.target.closest&&e.target.closest(".btn,.tile,.card,.ask,.next,.ochip,.track button,.float,.way,.sb,.oq"); if(!c) return;
   const b=c.getBoundingClientRect(), s=el("i","ripple"), d=Math.max(b.width,b.height)*2.2;
   s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-b.left-d/2}px;top:${e.clientY-b.top-d/2}px`;
   c.append(s); setTimeout(()=>s.remove(),700);
 },{passive:true});
 /* ---------- life: count-up, scroll bar, reveals, the moving strip ---------- */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  let f=0,cur=null,ev=null;
+  const lean=()=>{f=0;const c=ev.target.closest&&ev.target.closest(".tile,.card");
+    if(cur&&cur!==c){cur.style.removeProperty("--rx");cur.style.removeProperty("--ry")} cur=c; if(!c) return;
+    const b=c.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width,y=(ev.clientY-b.top)/b.height;
+    c.style.setProperty("--ry",((x-.5)*7).toFixed(2)+"deg"); c.style.setProperty("--rx",((.5-y)*7).toFixed(2)+"deg");
+    const p=c.querySelector("picture,.pic"); if(p){const r=p.getBoundingClientRect();p.style.setProperty("--mx",(ev.clientX-r.left).toFixed(0)+"px");p.style.setProperty("--my",(ev.clientY-r.top).toFixed(0)+"px")}};
+  addEventListener("pointermove",e=>{ev=e;if(!f)f=requestAnimationFrame(lean)},{passive:true});
+}
 {
   // only the bar and the ring change while scrolling, so the rest of the page is not restyled on every frame
   let f=0, upOn=null, navOn=null, H=0; const root=document.documentElement, nav=document.querySelector(".nav"), bar=nav.querySelector(".bar-p"), up=$("up"), ring2=up.querySelector(".prg");
   const size=()=>{H=root.scrollHeight-innerHeight};
-  const tick=()=>{f=0;if(!H)size();const p=H>0?Math.min(1,scrollY/H):0;bar.style.transform="scaleX("+p.toFixed(4)+")";
+  const lays=[...document.querySelectorAll(".hero .lay")], heroEl=document.querySelector(".hero"); let hh=0, px=0, py=0;
+  const depth=()=>{if(!hh)hh=heroEl.offsetHeight;const s=scrollY;if(s>hh+40||$("home").hidden)return;
+    lays.forEach((l,i)=>{const k=[.34,.22,.12][i],m=[8,16,28][i];l.style.transform=`translate3d(${(px*m).toFixed(1)}px,${(s*k+py*m).toFixed(1)}px,0)`})};
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches){let pf=0;heroEl.addEventListener("pointermove",e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;if(!pf)pf=requestAnimationFrame(()=>{pf=0;depth()})},{passive:true})}
+  const tick=()=>{f=0;if(!H)size();depth();const p=H>0?Math.min(1,scrollY/H):0;bar.style.transform="scaleX("+p.toFixed(4)+")";
     const n=scrollY>8,u=scrollY>innerHeight*.8; if(n!==navOn){navOn=n;nav.classList.toggle("up",n)} if(u!==upOn){upOn=u;up.classList.toggle("show",u)}
     ring2.style.strokeDashoffset=(125.7*(1-p)).toFixed(1)};
-  addEventListener("resize",()=>{H=0},{passive:true}); if("ResizeObserver" in window) new ResizeObserver(()=>{H=0}).observe(document.body);
+  addEventListener("resize",()=>{H=0;hh=0},{passive:true}); if("ResizeObserver" in window) new ResizeObserver(()=>{H=0;hh=0}).observe(document.body);
   addEventListener("scroll",()=>{if(!f)f=requestAnimationFrame(tick)},{passive:true}); tick();
   up.onclick=()=>scrollTo({top:0,behavior:calm.matches?"auto":"smooth"});
   if("IntersectionObserver" in window){const fl=document.querySelector(".float"),seen=new Set();
@@ -473,18 +499,16 @@ function belt(){
     // the run is doubled so the loop never shows a seam
     tr.replaceChildren(...items,...items.map(b=>{const c=b.cloneNode(true);c.tabIndex=-1;c.setAttribute("aria-hidden","true");c.onclick=b.onclick;return c}));};
   fill("track",pick.filter((_,i)=>i%2===0)); fill("track2",pick.filter((_,i)=>i%2===1));
-  // the strip only moves while it is on screen
-  new IntersectionObserver(([e])=>document.querySelector(".reel").classList.toggle("off",!e.isIntersecting)).observe(document.querySelector(".reel"));
-  // the same for the header, the steps and the contact band: their loops rest off screen
-  if("IntersectionObserver" in window){const rest=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off",!e.isIntersecting)),{rootMargin:"80px 0px"});document.querySelectorAll(".hero,.how,.talk").forEach(x=>rest.observe(x))}
 }
+// every part with loops (the header, the moving strip, the order box, the contact band) rests while it is off screen
+if("IntersectionObserver" in window){const rest=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off",!e.isIntersecting)),{rootMargin:"80px 0px"});document.querySelectorAll(".hero,.reel,.how,.talk").forEach(x=>rest.observe(x))}
 
 /* ---------- what people say: one chat after another, by itself, until someone touches it ---------- */
 {
   const list=typeof REVIEWS!=="undefined"?REVIEWS:[], box=document.querySelector(".says"), tr=$("says"), dots=$("says-dots");
   if(!list.length) box.hidden=true;
   else{
-    tr.replaceChildren(...list.map((n,i)=>{const f=el("figure","say"),m=new Image();m.src=`img/reviews/${n}.webp`;m.alt=t("رأي من محادثة واتساب","A review from a WhatsApp chat");m.loading="lazy";m.decoding="async";f.append(el("i","","“"),m);return f}));
+    tr.replaceChildren(...list.map((n,i)=>{const f=el("figure","say"),m=new Image();m.src=`img/reviews/${n}.webp`;m.alt=t("رأي من محادثة واتساب","A review from a WhatsApp chat");m.loading="lazy";m.decoding="async";f.append(el("span","halo"),el("i","","“"),m);return f}));
     dots.replaceChildren(...list.map(()=>el("b")));
     box.classList.toggle("one",list.length<2);
     const cards=[...tr.children]; let at=0, held=false, idle;
