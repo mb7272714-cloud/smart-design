@@ -251,8 +251,8 @@ rise(all(".tile")); window.SD_OK=1;
 function belt(){
   // a mixed run of covers: one from each section in turn
   const lists=["posters","brochures","research","flyers","cards","team","boxes","slides"].map(k=>worksOf(k).slice());
-  const pick=[]; for(let i=0;pick.length<36&&i<20;i++) for(const l of lists){const w=l.shift(); if(w&&!w.video) pick.push(w)}
-  const fill=(id,list)=>{const tr=$(id),items=list.map(w=>{const b=el("button"),m=new Image(),src=coversOf(w);b.type="button";b.setAttribute("aria-label",w[lang]);m.alt="";m.decoding="async";
+  const max=phone.matches?20:30, pick=[]; for(let i=0;pick.length<max&&i<20;i++) for(const l of lists){const w=l.shift(); if(w&&!w.video) pick.push(w)}
+  const fill=(id,list)=>{const tr=$(id),items=list.map(w=>{const b=el("button"),m=new Image(),src=coversOf(w);b.type="button";b.setAttribute("aria-label",w[lang]);m.alt="";m.decoding="async";m.loading="lazy";
       m.onerror=()=>{src.shift();if(src[0])m.src=src[0];else m.onerror=null};m.src=src[0];b.append(m);b.onclick=()=>show(w,m.currentSrc,list);return b});
     // the run is doubled so the loop never shows a seam
     tr.replaceChildren(...items,...items.map(b=>{const c=b.cloneNode(true);c.tabIndex=-1;c.setAttribute("aria-hidden","true");c.onclick=b.onclick;return c}));};
@@ -266,11 +266,14 @@ function belt(){
 /* ---------- after the page is up: fetch the first covers of each section, so it opens at once ---------- */
 addEventListener("load",()=>{
   const net=navigator.connection||{}, idle=window.requestIdleCallback||(f=>setTimeout(f,300));
-  belt();
+  // the strip of covers is built only when it is about to come into view
+  const reel=document.querySelector(".reel");
+  if("IntersectionObserver" in window){const near=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;near.disconnect();belt()},{rootMargin:"500px 0px"});near.observe(reel)} else belt();
   if("serviceWorker" in navigator&&location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
   if(net.saveData||/2g/.test(net.effectiveType||"")) return;
-  const list=IDS.flatMap(k=>worksOf(k).slice(0,3).map(w=>coversOf(w)[0]));
+  if(net.effectiveType&&net.effectiveType!=="4g") return;
+  const list=IDS.flatMap(k=>worksOf(k).slice(0,phone.matches?1:3).map(w=>coversOf(w)[0]));
   const next=()=>{const s=list.shift();if(!s)return;const m=new Image();m.fetchPriority="low";m.onload=m.onerror=()=>idle(next);m.src=s};
-  idle(()=>{next();next();next()});
+  setTimeout(()=>idle(()=>{next();next()}),2500);
 });
 }

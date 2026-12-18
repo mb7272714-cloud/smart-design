@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <script>document.documentElement.className="js";setTimeout(function(){if(!window.SD_OK)document.documentElement.className=""},4000)</script>
 <link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
-<script src="content.js?v=1218150000" defer></script>
-<script src="site.js?v=1218150000" defer></script>
+<script src="content.js?v=1218160000" defer></script>
+<script src="site.js?v=1218160000" defer></script>
 <style>
 :root{--deep:#0d3437;--deep2:#14474a;--teal:#17706c;--gold:#d9a94f;--ink:#10292b;--soft:#4a6467;--page:#f1f6f5;--mist:#e2eeeb;--line:#d3e0de;color-scheme:light}
 @font-face{font-family:Alexandria;src:url(fonts/alexandria.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -422,7 +422,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 /* hero: colours that drift and blend where they meet */
 .hero{isolation:isolate;background:linear-gradient(160deg,#0d3437,#0f3d44 55%,#13304a)}
 .blob{mix-blend-mode:screen;opacity:.9}
-.hero::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,#1f8f8800,#1f8f8838 12%,#d9a94f2e 28%,#2b5c8f00 40%,#4fc0b633 58%,#2b5c8f30 72%,#1f8f8800);mix-blend-mode:screen;animation:spin 46s linear infinite;will-change:transform}
+.hero::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:110vmax;height:110vmax;margin:-55vmax 0 0 -55vmax;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,#1f8f8800,#1f8f8838 12%,#d9a94f2e 28%,#2b5c8f00 40%,#4fc0b633 58%,#2b5c8f30 72%,#1f8f8800);animation:spin 46s linear infinite;will-change:transform}
 .blob{z-index:-1}
 @media(max-width:700px){.b1{width:380px;height:380px;left:-120px;top:-150px}.b2{width:340px;height:340px;right:-110px;top:-90px}.b3{width:260px;height:260px;top:40%}}
 
@@ -452,6 +452,18 @@ footer span+span{background-image:linear-gradient(100deg,#2fa69c,#9ff0e6 45%,#4f
 .talk::before{background:linear-gradient(100deg,#0d3437,#17706c 25%,#1d4a6e 50%,#15585e 75%,#0d3437)}
 .talk::after{content:"";position:absolute;z-index:-1;width:420px;height:420px;inset-block-start:-160px;inset-inline-end:-120px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#d9a94f55,#d9a94f00);mix-blend-mode:screen;animation:wander 15s ease-in-out infinite alternate}
 .talk.off::after{animation-play-state:paused}
+
+/* phones: keep the colour, drop the costly extras */
+@media(max-width:700px),(hover:none){
+ .hero::after{display:none}
+ .blob,.talk::after{mix-blend-mode:normal}
+ .net circle{animation:none;opacity:.6}
+ .hero h1 span{animation-iteration-count:1,2}
+ .play-chip,.play{animation-iteration-count:3}
+ .big img{animation:none}
+ .tile{transform-style:flat}
+ .gold::after{animation-iteration-count:3}
+}
 </style>
 </head>
 <body>
