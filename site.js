@@ -47,7 +47,7 @@ const coversOf=w=>[file(w,"cover.avif"),file(w,"cover.webp"),pageFile(w,pagesOf(
 /* ---------- a section: built once, then kept ---------- */
 const built=new Map();
 function card(w,u,i,first){
-  const b=el("button","card"+(w.feature?" wide":"")), p=el("span","pic"), m=new Image(), h=el("h3","",w[lang]), src=coversOf(w);
+  const b=el("button","card"+(w.feature?" wide":"")); b.style.setProperty("--i",Math.min(i,12)); const p=el("span","pic"), m=new Image(), h=el("h3","",w[lang]), src=coversOf(w);
   b.type="button"; h.dir=dirOf(w[lang]); m.alt=""; m.decoding="async";
   if(i<first) m.fetchPriority="high"; else m.loading="lazy";
   m.onerror=()=>{src.shift();if(src.length>1||src[0]) m.src=src[0];else m.onerror=null};
@@ -88,6 +88,7 @@ function show(w,cover){
       const m=new Image(); m.alt=w[lang]+" "+(i+1); m.decoding="async"; m.style.aspectRatio=r; if(r<1)m.className="tall";
       // the cover is already here, so it fills the first page until that page arrives
       if(!i&&!w.feature&&!w.parts&&cover) m.style.background=`#fff url("${cover}") top/100% no-repeat`;
+      m.classList.add("wait");
       m.onload=()=>{m.style.background="";m.style.aspectRatio=m.naturalWidth+"/"+m.naturalHeight;m.className=m.naturalHeight>m.naturalWidth?"tall":""};
       m.dataset.src=pageFile(w,n); see.observe(m); return m;
     };
@@ -107,7 +108,13 @@ addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a) fres
 addEventListener("popstate",()=>{if(box.open) shut()});
 addEventListener("hashchange",()=>{spots[now]=scrollY;go()});
 phone.onchange=()=>go(true);
+const calm=matchMedia("(prefers-reduced-motion:reduce)");
 function go(keep){
+  // a soft hand-over between home and sections where the browser can do it
+  if(!keep&&document.startViewTransition&&!calm.matches&&!box.open){document.startViewTransition(()=>move(keep));return}
+  move(keep);
+}
+function move(keep){
   const id=location.hash.slice(1), k=CATS[id]?id:"", spot=!k&&id&&$(id);
   now=k; $("home").hidden=!!k; $("section").hidden=!k;
   if(k) $("section").replaceChildren(...section(k));
@@ -138,9 +145,43 @@ function paint(first){
 $("lang").onclick=()=>{lang=t("en","ar");try{localStorage.setItem("sd-lang",lang)}catch(e){}paint()};
 paint(true); if(location.hash.length>1&&!now) go();
 
+/* ---------- life: pointer tilt, count-up, scroll bar, reveals, the moving strip ---------- */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!calm.matches){
+  let f=0;
+  addEventListener("pointermove",e=>{
+    const c=e.target.closest&&e.target.closest(".tile,.card"); if(!c||f) return;
+    f=requestAnimationFrame(()=>{f=0;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+      c.style.setProperty("--ry",(x*8).toFixed(2)+"deg");c.style.setProperty("--rx",(-y*8).toFixed(2)+"deg")});
+  },{passive:true});
+  const net=document.querySelector(".net"), hero=document.querySelector(".hero");
+  hero.addEventListener("pointermove",e=>{net.style.setProperty("--px",((e.clientX/innerWidth-.5)*-26).toFixed(1)+"px");net.style.setProperty("--py",((e.clientY/220-.5)*-10).toFixed(1)+"px")},{passive:true});
+}
+{
+  let f=0; const bar=document.querySelector(".bar-p");
+  addEventListener("scroll",()=>{if(!f)f=requestAnimationFrame(()=>{f=0;const h=document.documentElement.scrollHeight-innerHeight;bar.style.setProperty("--p",h>0?(scrollY/h).toFixed(3):0)})},{passive:true});
+}
+const watch=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const x=e.target;watch.unobserve(x);
+  if(x.classList.contains("reveal")) x.classList.add("in");
+  else if(x.dataset.count&&!calm.matches){const n=worksOf(x.dataset.count).length,t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/900),v=Math.max(1,Math.round(n*(1-Math.pow(1-k,3))));x.textContent=count(v);if(k<1)requestAnimationFrame(step)})(t0)}
+}),{threshold:.25});
+all(".reveal,[data-count]").forEach(e=>watch.observe(e));
+function belt(){
+  // a mixed run of covers: one from each section in turn
+  const lists=["posters","brochures","research","flyers","cards","team","boxes","slides"].map(k=>worksOf(k).slice());
+  const pick=[]; for(let i=0;pick.length<36&&i<20;i++) for(const l of lists){const w=l.shift(); if(w&&!w.video) pick.push(w)}
+  const fill=(id,list)=>{const tr=$(id),items=list.map(w=>{const b=el("button"),m=new Image(),src=coversOf(w);b.type="button";b.setAttribute("aria-label",w[lang]);m.alt="";m.decoding="async";
+      m.onerror=()=>{src.shift();if(src[0])m.src=src[0];else m.onerror=null};m.src=src[0];b.append(m);b.onclick=()=>show(w,m.currentSrc);return b});
+    // the run is doubled so the loop never shows a seam
+    tr.replaceChildren(...items,...items.map(b=>{const c=b.cloneNode(true);c.tabIndex=-1;c.setAttribute("aria-hidden","true");c.onclick=b.onclick;return c}));};
+  fill("track",pick.filter((_,i)=>i%2===0)); fill("track2",pick.filter((_,i)=>i%2===1));
+  // the strip only moves while it is on screen
+  new IntersectionObserver(([e])=>document.querySelector(".reel").classList.toggle("off",!e.isIntersecting)).observe(document.querySelector(".reel"));
+}
+
 /* ---------- after the page is up: fetch the first covers of each section, so it opens at once ---------- */
 addEventListener("load",()=>{
   const net=navigator.connection||{}, idle=window.requestIdleCallback||(f=>setTimeout(f,300));
+  belt();
   if("serviceWorker" in navigator&&location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
   if(net.saveData||/2g/.test(net.effectiveType||"")) return;
   const list=IDS.flatMap(k=>worksOf(k).slice(0,3).map(w=>coversOf(w)[0]));
