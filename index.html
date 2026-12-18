@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <script>document.documentElement.className="js";setTimeout(function(){if(!window.SD_OK)document.documentElement.className=""},4000)</script>
 <link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
-<script src="content.js?v=1218203103" defer></script>
-<script src="site.js?v=1218203103" defer></script>
+<script src="content.js?v=1218221500" defer></script>
+<script src="site.js?v=1218221500" defer></script>
 <style>
 :root{--deep:#0d3437;--deep2:#14474a;--teal:#17706c;--gold:#d9a94f;--ink:#10292b;--soft:#4a6467;--page:#f1f6f5;--mist:#e2eeeb;--line:#d3e0de;color-scheme:light}
 @font-face{font-family:Alexandria;src:url(fonts/alexandria.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -745,6 +745,8 @@ footer.foot{padding-bottom:92px}
 #owhen{margin-bottom:2px}
 #odate{max-width:260px}
 .oother{margin-top:2px}
+.ogroup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-top:12px}.ogroup:not([hidden]){animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:700px){.ogroup{grid-template-columns:minmax(0,1fr);gap:12px}}
 /* the message, the way WhatsApp will show it */
 .osum{padding:12px 16px 14px;border-radius:18px 18px 18px 6px;background:linear-gradient(160deg,#e9fbe5,#d9f6d0);border:1px solid #b5e3a9;box-shadow:0 12px 24px -18px #2f7d32;animation:detin .4s var(--ease) both}
 [dir=ltr] .osum{border-radius:18px 18px 6px 18px}
@@ -945,7 +947,7 @@ html[dir=ltr] .says-go svg{transform:scaleX(-1)}
     <div class="orderbox reveal" id="orderbox">
       <h2 class="pop-h ohead" data-ar="اكتب طلبك" data-en="Write your order">اكتب طلبك</h2>
       <ol class="oflow" aria-label="Smart Design">
-        <li><b>1</b><span data-ar="اختار نوع التصميم واملا خاناته" data-en="Pick the design type and fill in its boxes">اختار نوع التصميم واملا خاناته</span></li>
+        <li><b>1</b><span data-ar="اختار نوع التصميم، وحدد جامعتك وكليتك والليفل، وفردي ولا جروب" data-en="Pick the design type, your university, faculty and level, and one student or a group">اختار نوع التصميم، وحدد جامعتك وكليتك والليفل، وفردي ولا جروب</span></li>
         <li><b>2</b><span data-ar="دوس «ابعت»، وواتساب يفتح والطلب مكتوب" data-en="Press “Send”: WhatsApp opens with the order written">دوس «ابعت»، وواتساب يفتح والطلب مكتوب</span></li>
         <li><b>3</b><span data-ar="نرد عليك بالسعر والمدة، وتراجع التصميم قبل الملف النهائي" data-en="We reply with the price and time; you review before the final file">نرد عليك بالسعر والمدة، وتراجع التصميم قبل الملف النهائي</span></li>
       </ol>
@@ -960,8 +962,20 @@ html[dir=ltr] .says-go svg{transform:scaleX(-1)}
           <label class="ofield"><span id="otopic-l" data-ar="الموضوع" data-en="Topic">الموضوع</span><input id="otopic" enterkeyhint="next"></label>
           <label class="ofield"><span data-ar="اسمك" data-en="Your name">اسمك</span><input id="oname" autocomplete="name" enterkeyhint="next"></label>
         </div>
+        <div class="orow">
+          <label class="ofield"><span data-ar="الجامعة" data-en="University">الجامعة</span><input id="ouni" list="ounis" autocomplete="organization" enterkeyhint="next" data-ph-ar="اكتب أو اختار جامعتك" data-ph-en="Type or pick your university"></label>
+          <label class="ofield"><span data-ar="الكلية" data-en="Faculty">الكلية</span><input id="ofac" list="ofacs" enterkeyhint="next" data-ph-ar="اكتب أو اختار كليتك" data-ph-en="Type or pick your faculty"></label>
+        </div>
+        <datalist id="ounis"></datalist><datalist id="ofacs"></datalist>
+        <div class="ofield"><span class="olabel" id="olevel-l" data-ar="الليفل (الفرقة)" data-en="Level (year)">الليفل (الفرقة)</span><div class="ochips small" id="olevel" role="radiogroup" aria-labelledby="olevel-l"></div></div>
+        <div class="ofield"><span class="olabel" id="owho-l" data-ar="الأسماء: الطلب فردي ولا جروب؟" data-en="Names: one student or a group?">الأسماء: الطلب فردي ولا جروب؟</span><div class="ochips small" id="owho" role="radiogroup" aria-labelledby="owho-l"></div>
+          <div class="ogroup" id="ogroup" hidden>
+            <label class="ofield"><span data-ar="رقم الجروب (لو في)" data-en="Group number (if any)">رقم الجروب (لو في)</span><input id="ogno" inputmode="numeric" data-ph-ar="مثال: 13" data-ph-en="e.g. 13"></label>
+            <label class="ofield"><span data-ar="أسماء أعضاء الجروب" data-en="Group members' names">أسماء أعضاء الجروب</span><textarea id="onames" rows="3" data-ph-ar="كل اسم في سطر، ومعاه الـ ID لو مطلوب" data-ph-en="One name per line, with the ID if needed"></textarea></label>
+          </div>
+        </div>
         <div class="ofield"><span class="olabel" id="owhen-l" data-ar="ميعاد التسليم" data-en="Deadline">ميعاد التسليم</span><div class="ochips small" id="owhen" role="radiogroup" aria-labelledby="owhen-l"></div><input id="odate" type="date" hidden aria-labelledby="owhen-l"></div>
-        <label class="ofield"><span data-ar="تفاصيل تانية (لو في)" data-en="Anything else (optional)">تفاصيل تانية (لو في)</span><textarea id="onote" rows="2" data-ph-ar="الأسماء اللي هتتكتب، اللوجوهات، الألوان اللي بتحبها…" data-ph-en="Names to write, logos, colours you like…"></textarea></label>
+        <label class="ofield"><span data-ar="تفاصيل تانية (لو في)" data-en="Anything else (optional)">تفاصيل تانية (لو في)</span><textarea id="onote" rows="2" data-ph-ar="اللوجوهات، الألوان اللي بتحبها، اسم الدكتور…" data-ph-en="Logos, colours you like, the lecturer's name…"></textarea></label>
         <div class="osum" id="osum" hidden><b data-ar="الرسالة اللي هتتبعت:" data-en="The message we will get:">الرسالة اللي هتتبعت:</b><p id="osum-t" dir="auto"></p></div>
         <p class="oerr" id="oerr" role="alert" hidden></p>
         <div class="oacts">

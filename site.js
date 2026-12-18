@@ -305,6 +305,7 @@ function message(name,topic){
   if(name) L.push(t("• الاسم: ","• Name: ")+name);
   if(pick) L.push(t("• النوع: ","• Type: ")+tt(CHIP[pick]));
   if(topic) L.push("• "+(pick&&TOPIC[pick]?tt(TOPIC[pick]):t("الموضوع","Topic"))+": "+topic);
+  L.push(...studentLines());
   L.push(...detLines());
   const w=whenText(); if(w) L.push(t("• ميعاد التسليم: ","• Deadline: ")+w);
   const n=$("onote").value.trim(); if(n) L.push(t("• تفاصيل: ","• Details: ")+n);
@@ -312,9 +313,39 @@ function message(name,topic){
 }
 function summary(){
   const v=id=>$(id).value.trim(), m=message(v("oname"),v("otopic"));$("osum").hidden=!pick;$("osum-t").textContent=m;
-  if(!$("oerr").hidden){const miss=[];if(!pick)miss.push(t("نوع التصميم","the design type"));if(!v("otopic"))miss.push(pick&&TOPIC[pick]?tt(TOPIC[pick]):t("الموضوع","the topic"));if(!v("oname"))miss.push(t("اسمك","your name"));
+  if(!$("oerr").hidden){const miss=[];if(!pick)miss.push(t("نوع التصميم","the design type"));if(!v("otopic"))miss.push(pick&&TOPIC[pick]?tt(TOPIC[pick]):t("الموضوع","the topic"));if(!v("oname"))miss.push(t("اسمك","your name"));miss.push(...studentMiss(false));
     if(pick)$("otype").classList.remove("bad");
     if(miss.length)$("oerr").textContent=t("ناقص: ","Please add: ")+miss.join(t("، ",", "));else $("oerr").hidden=true}
+}
+// who it is for: university, faculty, level, and one student or a group
+const UNIS=["جامعة المنصورة الجديدة","جامعة المنصورة","جامعة دراية","جامعة الإسماعيلية الجديدة الأهلية"];
+const FACS=[AR_EN("صيدلة","Pharmacy"),AR_EN("طب بشري","Medicine"),AR_EN("طب أسنان","Dentistry"),AR_EN("علوم","Science"),AR_EN("تمريض","Nursing"),AR_EN("علاج طبيعي","Physical therapy"),AR_EN("تكنولوجيا العلوم الصحية التطبيقية","Applied health sciences technology"),AR_EN("هندسة","Engineering"),AR_EN("حاسبات ومعلومات","Computers and information"),AR_EN("تجارة وإدارة أعمال","Business"),AR_EN("آداب","Arts")];
+const LEVELS=[AR_EN("ليفل 1","Level 1"),AR_EN("ليفل 2","Level 2"),AR_EN("ليفل 3","Level 3"),AR_EN("ليفل 4","Level 4"),AR_EN("ليفل 5","Level 5"),AR_EN("ليفل 6","Level 6"),AR_EN("دراسات عليا","Postgraduate")];
+const WHO=[AR_EN("فردي","One student"),AR_EN("جروب","Group")];
+let level=-1, who=0;
+function studentChips(){
+  $("olevel").replaceChildren(...chipRow(LEVELS,i=>i===level,i=>{level=i;studentChips();$("olevel").classList.remove("bad");summary()},false,true).children);
+  $("owho").replaceChildren(...chipRow(WHO,i=>i===who,i=>{who=i;studentChips();$("ogroup").hidden=who!==1;if(who===1)$("onames").focus({preventScroll:true});summary()},false,true).children);
+  $("ogroup").hidden=who!==1;
+  $("ounis").replaceChildren(...UNIS.map(u=>new Option(u)));
+  $("ofacs").replaceChildren(...FACS.map(f=>new Option(tt(f))));
+}
+function studentLines(){
+  const v=id=>$(id).value.trim(), L=[];
+  if(v("ouni")) L.push(t("• الجامعة: ","• University: ")+v("ouni"));
+  if(v("ofac")) L.push(t("• الكلية: ","• Faculty: ")+v("ofac"));
+  if(level>=0) L.push(t("• الليفل: ","• Level: ")+tt(LEVELS[level]));
+  L.push(t("• الطلب: ","• Order for: ")+(who===1?t("جروب","a group")+(v("ogno")?" "+v("ogno"):""):t("فردي","one student")));
+  if(who===1&&v("onames")) L.push(t("• أسماء الجروب:","• Group names:")+"\n"+v("onames"));
+  return L;
+}
+function studentMiss(mark){
+  const v=id=>$(id).value.trim(), miss=[];
+  if(!v("ouni")){miss.push(t("الجامعة","the university"));if(mark)$("ouni").classList.add("bad")}
+  if(!v("ofac")){miss.push(t("الكلية","the faculty"));if(mark)$("ofac").classList.add("bad")}
+  if(level<0){miss.push(t("الليفل","the level"));if(mark)$("olevel").classList.add("bad")}
+  if(who===1&&!v("onames")){miss.push(t("أسماء الجروب","the group names"));if(mark)$("onames").classList.add("bad")}
+  return miss;
 }
 function setPick(k){
   const was=pick; pick=CHIP[k]?k:"";
@@ -334,6 +365,7 @@ function orderText(){
   if(!pick){miss.push(t("نوع التصميم","the design type"));$("otype").classList.add("bad")}
   if(!topic){miss.push(pick&&TOPIC[pick]?tt(TOPIC[pick]):t("الموضوع","the topic"));$("otopic").classList.add("bad")}
   if(!name){miss.push(t("اسمك","your name"));$("oname").classList.add("bad")}
+  miss.push(...studentMiss(true));
   if(miss.length){$("oerr").textContent=t("ناقص: ","Please add: ")+miss.join(t("، ",", "));$("oerr").hidden=false;const first=$("oform").querySelector(".bad");if(first&&first.focus)first.focus({preventScroll:true});first&&first.scrollIntoView({block:"center",behavior:"smooth"});return ""}
   $("oerr").hidden=true;
   return message(name,topic);
@@ -371,7 +403,7 @@ function paint(first){
   $("flinks").replaceChildren(...IDS.map(k=>link("",t(CATS[k][0],CATS[k][1]),"#"+k)));
   $("otype").replaceChildren(...TYPES.map(k=>{const b=el("button","ochip");b.type="button";b.dataset.k=k;b.setAttribute("role","radio");b.setAttribute("aria-checked",String(k===pick));
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+'</svg>';b.append(el("span","",tt(CHIP[k])));return b}));
-  details(false); whenChips();
+  details(false); whenChips(); studentChips();
   all("[data-ph-ar]").forEach(e=>e.placeholder=e.dataset[lang==="ar"?"phAr":"phEn"]);
   words();
   $("sheet-g").replaceChildren(...IDS.map((k,i)=>{const a=link("","","#"+k),m=new Image();m.alt="";m.width=600;m.height=420;m.decoding="async";m.dataset.src=`img/home/${k}.webp`;
