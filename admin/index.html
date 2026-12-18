@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d3437">
+<title>لوحة التحكم | Smart Design</title>
+<link rel="icon" href="../img/logo-small.webp">
+<style>
+@font-face{font-family:Alexandria;src:url(../fonts/alexandria.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--deep:#0d3437;--deep2:#14474a;--teal:#17706c;--gold:#d9a94f;--ink:#10292b;--soft:#4a6467;--page:#f1f6f5;--mist:#e2eeeb;--line:#d3e0de;--red:#b3261e;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.6 Alexandria,"Segoe UI",Tahoma,sans-serif}
+h1,h2,h3,p{margin:0}
+a{color:var(--teal)}
+button{font:inherit;color:inherit;cursor:pointer}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.ico{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--deep);color:#fff}
+.top img{width:38px;height:38px;flex:none}
+.top b{flex:1;font-size:17px;line-height:1.3}
+.top b small{display:block;font-size:12.5px;font-weight:400;color:#b9d3d0}
+.tb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:9px;border:1px solid #6f9c9a;background:none;color:#fff;font-size:14px;text-decoration:none}
+.tb:hover{border-color:#fff}
+.tabs{position:sticky;top:60px;z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 14px 10px;background:var(--deep2);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:40px;padding:6px 15px;border:0;border-radius:999px;background:none;color:#cfe3e0;font-weight:500;font-size:15px}
+.tabs button.on{background:var(--gold);color:#1d1503}
+
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px 140px}
+.lead{color:var(--soft);font-size:14.5px;margin-top:4px}
+h2{font-size:21px;line-height:1.4}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.chips button{flex:none;min-height:40px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14.5px}
+.chips button small{display:inline-block;margin-inline-start:7px;padding:0 7px;border-radius:999px;background:var(--mist);color:var(--soft);font-size:12.5px;unicode-bidi:isolate}
+.chips button.on{background:var(--deep);border-color:var(--deep);color:#fff}.chips button.on small{background:#ffffff26;color:#fff}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin-top:10px;border:2px dashed #8fb6b1;border-radius:14px;background:#fff;color:var(--teal);font-weight:700;font-size:16px}
+.add:hover{border-color:var(--teal)}
+.list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.item{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 12px;align-items:center;padding:10px;border-radius:14px;background:#fff;box-shadow:0 1px 2px #c9d8d5}
+.item>img{grid-row:span 2;width:84px;height:84px;border-radius:10px;object-fit:cover;object-position:top;background:var(--mist)}
+.item b{display:block;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.item small{display:block;color:var(--soft);font-size:13.5px;line-height:1.45}
+.tag{display:inline-block;margin-inline-start:6px;padding:0 8px;border-radius:999px;background:#fbefd5;color:#7a5410;font-size:12px;font-weight:500;vertical-align:middle}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;min-width:38px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:14px}
+.ib:hover{border-color:var(--teal)}
+.ib:disabled{opacity:.3;cursor:default}
+.ib.red{color:var(--red);border-color:#efcdca}
+.ib.gold{background:var(--gold);border-color:var(--gold);color:#1d1503;font-weight:700}
+@media(min-width:700px){.item{grid-template-columns:96px minmax(0,1fr) auto}.item>img{width:96px;height:96px;grid-row:auto}.acts{flex-wrap:nowrap}}
+.empty{padding:30px 10px;color:var(--soft);text-align:center}
+
+.card{margin-top:14px;padding:16px;border-radius:14px;background:#fff;box-shadow:0 1px 2px #c9d8d5}
+.card h3{font-size:17px}
+.field{display:grid;gap:5px;margin-top:12px}
+.field>span{font-weight:500;font-size:14.5px}
+.field small{color:var(--soft);font-size:13px}
+input[type=text],input[type=url],input[type=tel],input[type=password],select{width:100%;min-height:48px;padding:8px 12px;border:1px solid #b5cbc7;border-radius:10px;background:#fff;color:inherit;font:inherit}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+input[dir=ltr]{text-align:left}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.price{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--mist)}
+.price:last-child{border:0}
+.price label{font-weight:500}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px}
+.check input{width:22px;height:22px;accent-color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 22px;border:0;border-radius:11px;font-weight:700;font-size:16px;text-decoration:none}
+.btn.gold{background:var(--gold);color:#1d1503}.btn.gold:hover{background:#e6bd6f}
+.btn.dark{background:var(--deep);color:#fff}
+.btn.ghost{background:none;border:1px solid #6f9c9a;color:#fff}
+.btn.line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.note{margin-top:12px;padding:10px 12px;border:1px solid #efdcae;border-radius:12px;background:#fff8e8;color:#5b4310;font-size:14px;line-height:1.6}
+.err{min-height:1.5em;margin-top:10px;color:var(--red);font-weight:500}
+
+/* sign in */
+.login{max-width:540px;margin:0 auto;padding:26px 16px 70px}
+.login .logo{width:86px;height:86px;margin:0 auto 10px}
+.login h1{text-align:center;font-size:24px;line-height:1.4}
+.login .lead{text-align:center}
+.steps{margin:12px 0 0;padding-inline-start:22px}
+.steps li{margin:8px 0;line-height:1.6}
+.steps b{color:var(--teal)}
+.login .btn{width:100%;margin-top:14px}
+
+/* publish bar */
+#pub{position:fixed;inset:auto 0 0;z-index:6;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--deep);color:#fff;box-shadow:0 -10px 24px -14px #000}
+#pub p{flex:1;font-size:14.5px;line-height:1.45}
+#pub p small{display:block;color:#b9d3d0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pub .btn{min-height:46px;padding:6px 16px;font-size:15px}
+#live{position:fixed;inset:auto 0 0;z-index:6;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#0f5a4c;color:#fff;text-align:center;font-size:14.5px}
+#live a{color:#ffe29e;font-weight:700}
+
+/* editor */
+#ed{width:100%;max-width:780px;height:100%;max-height:100%;margin:auto;padding:0;border:0;background:var(--page);color:var(--ink)}
+#ed[open]{display:flex;flex-direction:column}
+#ed::backdrop{background:#0d3437b3}
+@media(min-width:820px){#ed{height:auto;max-height:94vh;border-radius:16px}}
+.edh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--deep);color:#fff}
+.edh b{flex:1;font-size:17px}
+.edb{flex:1;overflow:auto;padding:4px 14px 24px;overscroll-behavior:contain}
+.edf{display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.edf .btn{flex:1}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:10px}
+.pg{position:relative;padding:6px;border-radius:12px;background:#fff;box-shadow:0 1px 2px #c9d8d5}
+.pg img{width:100%;aspect-ratio:3/4;border-radius:8px;object-fit:contain;background:var(--mist)}
+.pg .n{position:absolute;top:10px;inset-inline-start:10px;padding:0 8px;border-radius:999px;background:var(--deep);color:#fff;font-size:12px}
+.pg.fresh{box-shadow:0 0 0 2px var(--gold)}
+.pg .row{display:flex;justify-content:space-between;gap:4px;margin-top:6px}
+.pg .ib{min-height:34px;min-width:34px;padding:3px 6px}
+.part{margin-top:16px;font-weight:700;color:var(--teal)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:10px;padding:18px 12px;border:2px dashed #8fb6b1;border-radius:14px;background:#fff;color:var(--teal);text-align:center;font-weight:700;cursor:pointer}
+.drop small{color:var(--soft);font-weight:400;font-size:13px}
+.drop.over{border-color:var(--gold);background:#fff8e8}
+.media{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:12px;border-radius:12px;background:#fff}
+.media p{flex:1;font-size:14.5px}
+
+/* confirm, busy, toast */
+#ask{max-width:420px;width:calc(100% - 28px);padding:20px;border:0;border-radius:16px;color:var(--ink)}
+#ask::backdrop{background:#0d3437b3}
+#ask p{line-height:1.7}
+#ask .row{display:flex;gap:10px;margin-top:18px}
+#ask .btn{flex:1}
+#busy{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:#0d3437eb;color:#fff;text-align:center}
+#busy p{max-width:320px;font-size:16px;line-height:1.7}
+.spin{width:46px;height:46px;margin:0 auto 16px;border:4px solid #ffffff33;border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#toast{position:fixed;inset-inline:14px;bottom:92px;z-index:31;max-width:520px;margin:auto;padding:12px 16px;border-radius:12px;background:var(--ink);color:#fff;font-size:14.5px;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;pointer-events:none}
+#toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="../img/logo-small.webp" width="38" height="38" alt="">
+  <b>لوحة التحكم<small>Smart Design</small></b>
+  <a class="tb" href="../" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M19 14v5H5V5h5"/></svg>الموقع</a>
+  <button class="tb" id="out" type="button" hidden>خروج</button>
+</header>
+
+<!-- sign in -->
+<main class="login" id="login" hidden>
+  <img class="logo" src="../img/logo.webp" width="86" height="86" alt="">
+  <h1>لوحة تحكم Smart Design</h1>
+  <p class="lead">من هنا بتضيف الشغل وتشيله وترتّبه، وتغيّر الأسعار وبيانات التواصل.</p>
+  <div class="card">
+    <h3>أول مرة بس: اعمل مفتاح الدخول</h3>
+    <p class="lead">اللوحة بتعدّل الموقع على GitHub، فمحتاجة مفتاح (توكن) منك. بتعمله مرة واحدة، ويفضل شغال سنة.</p>
+    <ol class="steps">
+      <li><a id="mk" target="_blank" rel="noopener"><b>افتح صفحة عمل المفتاح</b></a>. الاسم والصلاحية متعبّيين لوحدهم.</li>
+      <li>في <b>Repository access</b> اختار <b>All repositories</b>.</li>
+      <li>انزل لآخر الصفحة ودوس <b>Generate token</b>، وبعدها انسخ المفتاح. بيبدأ بـ <span dir="ltr">github_pat_</span>.</li>
+      <li>ارجع هنا والصقه تحت.</li>
+    </ol>
+  </div>
+  <form class="card" id="in">
+    <label class="field"><span>مفتاح الدخول</span>
+      <input type="password" id="key" autocomplete="off" spellcheck="false" dir="ltr" placeholder="github_pat_..." required></label>
+    <label class="check"><input type="checkbox" id="remember" checked>افتكرني على الجهاز ده</label>
+    <p class="err" id="inerr" role="alert"></p>
+    <button class="btn gold" type="submit">دخول</button>
+    <p class="note">المفتاح بيتحفظ على جهازك بس، ومش بيتبعت لأي حد غير GitHub. متبعتهوش لحد ومتكتبهوش في أي شات.</p>
+  </form>
+</main>
+
+<!-- the panel -->
+<div id="app" hidden>
+  <nav class="tabs" id="tabs"></nav>
+  <main class="wrap" id="main"></main>
+</div>
+
+<div id="pub" hidden>
+  <p id="pubtxt"></p>
+  <button class="btn line" id="undo" type="button">إلغاء</button>
+  <button class="btn gold" id="go" type="button">نشر على الموقع</button>
+</div>
+<div id="live" hidden role="status"></div>
+
+<dialog id="ed" aria-labelledby="edt">
+  <div class="edh"><b id="edt"></b><button class="tb" id="edx" type="button" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="edb" id="edb"></div>
+  <div class="edf"><button class="btn line" id="edc" type="button">إلغاء</button><button class="btn dark" id="eds" type="button">حفظ</button></div>
+</dialog>
+
+<dialog id="ask"><p id="asktxt"></p><div class="row"><button class="btn line" id="askno" type="button">لأ</button><button class="btn dark" id="askyes" type="button">أيوه</button></div></dialog>
+<div id="busy" hidden><div><div class="spin"></div><p id="busytxt"></p></div></div>
+<div id="toast" role="status"></div>
+<input type="file" id="pick" hidden>
+
+<script>
+"use strict";
+/* ============================================================
+   لوحة تحكم Smart Design
+   بتقرا content.js من GitHub، وبتكتب التعديلات والصور الجديدة في commit واحد.
+   ============================================================ */
+const OWNER="smartdesign-eg", REPO="smartdesign-eg.github.io", BRANCH="main", API="https://api.github.com", R=`/repos/${OWNER}/${REPO}`;
+const SITE=new URL("../",location.href).href;
+const TOKEN_URL="https://github.com/settings/personal-access-tokens/new?"+new URLSearchParams({name:"Smart Design panel",description:"لوحة تحكم موقع Smart Design",target_name:OWNER,expires_in:"366",contents:"write"});
+const SECTIONS={team:["شغل تيم كامل","Full team packages"],posters:["بوسترات","Posters"],flyers:["فلاير A4","A4 flyers"],brochures:["بروشورات","Brochures"],cards:["كروت وليبل","Cards and labels"],boxes:["علب الأدوية","Medicine boxes"],slides:["بريزنتيشن","Presentations"],research:["أبحاث وتقارير","Papers and reports"],video:["فيديوهات","Videos"],logos:["لوجوهات","Logos"]};
+const KEYS=Object.keys(SECTIONS);
+const PARTS={poster:"البوستر 80×200",flyer:"الفلاير A4",brochure:"البروشور",cards:"الكروت",photopoint:"الفوتو بوينت",stickers:"الستيكرات"};
+const RATIO={team:10/7,posters:1/2,flyers:3/4,brochures:24/17,cards:4/3,boxes:4/3,slides:16/9,research:10/13,video:8/5,logos:8/5};
+const BOARDS=["#cfe4ec","#d9d0ee","#f1e2b8","#f0e6f2","#dfe4c4","#cfe3e4"];
+const MARK="// آخر نشر من لوحة التحكم: ";
+const IC={
+  up:'<path d="M12 19V5M5 12l7-7 7 7"/>', down:'<path d="M12 5v14M19 12l-7 7-7-7"/>', top:'<path d="M5 4h14M12 20V9M6 14l6-6 6 6"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>', del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  before:'<path d="m9 6 6 6-6 6"/>', after:'<path d="m15 6-6 6 6 6"/>', img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/>',
+  film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>'
+};
+const icon=(n,cls="ico")=>{const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("class",cls);s.setAttribute("aria-hidden","true");s.innerHTML=IC[n];return s};
+const $=id=>document.getElementById(id);
+function h(tag,props,...kids){
+  const e=document.createElement(tag);
+  for(const [k,v] of Object.entries(props||{})){
+    if(v==null||v===false) continue;
+    if(k==="class") e.className=v; else if(k==="text") e.textContent=v;
+    else if(k.startsWith("on")) e.addEventListener(k.slice(2),v);
+    else if(["value","checked","disabled","hidden","selected"].includes(k)) e[k]=v;
+    else e.setAttribute(k,v===true?"":v);
+  }
+  for(const c of kids.flat()) if(c!=null&&c!==false) e.append(c.nodeType?c:document.createTextNode(c));
+  return e;
+}
+const ib=(name,label,onclick,extra={})=>h("button",{class:"ib"+(extra.cls?" "+extra.cls:""),type:"button",title:label,"aria-label":label,onclick,disabled:extra.disabled},icon(name),extra.text||null);
+
+/* ---------- small helpers ---------- */
+let tt=0;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3800)}
+function busy(msg){$("busy").hidden=!msg;if(msg)$("busytxt").textContent=msg}
+function ask(msg,yes="أيوه",no="لأ"){return new Promise(ok=>{const d=$("ask");$("asktxt").textContent=msg;$("askyes").textContent=yes;$("askno").textContent=no;
+  $("askyes").onclick=()=>{d.close();ok(true)};$("askno").onclick=()=>{d.close();ok(false)};d.oncancel=()=>ok(false);d.showModal()})}
+const count=n=>n===1?"صورة واحدة":n===2?"صورتين":n<11?n+" صور":n+" صورة";
+const works=n=>n===0?"مفيش شغل":n===1?"عمل واحد":n===2?"عملين":n<11?n+" أعمال":n+" عمل";
+const nameOf=k=>(D.SECTION_NAMES[k]&&D.SECTION_NAMES[k].ar)||(SECTIONS[k]||[k])[0];
+const utf8=b64=>new TextDecoder().decode(bytes(b64));
+function bytes(b64){const s=atob(b64.replace(/\s/g,""));const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+async function base64(blob){const a=new Uint8Array(await blob.arrayBuffer());let s="";for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)}
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+
+/* ---------- the token ---------- */
+let token="";
+function saved(){try{return localStorage.getItem("sd-admin")||sessionStorage.getItem("sd-admin")||""}catch(e){return ""}}
+function keep(t,remember){try{localStorage.removeItem("sd-admin");sessionStorage.removeItem("sd-admin");(remember?localStorage:sessionStorage).setItem("sd-admin",t)}catch(e){}}
+function forget(){try{localStorage.removeItem("sd-admin");sessionStorage.removeItem("sd-admin")}catch(e){}}
+
+/* ---------- GitHub ---------- */
+async function gh(path,opt={}){
+  let r;
+  try{
+    r=await fetch(API+path,{method:opt.method||"GET",cache:"no-store",
+      headers:Object.assign({Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",Authorization:"Bearer "+token},opt.body?{"Content-Type":"application/json"}:{}),
+      body:opt.body?JSON.stringify(opt.body):undefined});
+  }catch(e){throw Object.assign(new Error("network"),{status:0})}
+  if(!r.ok){let info={};try{info=await r.json()}catch(e){}throw Object.assign(new Error(info.message||"HTTP "+r.status),{status:r.status,info})}
+  return r.status===204?null:r.json();
+}
+function why(e){
+  if(e.conflict) return "الموقع اتعدّل من مكان تاني بعد ما فتحت اللوحة. دوس «إلغاء» عشان تحمّل آخر نسخة، وبعدها اعمل تعديلاتك تاني.";
+  if(e.status===0) return "مفيش نت، أو GitHub مش بيرد دلوقتي. جرّب تاني بعد شوية.";
+  if(e.status===401) return "المفتاح غلط أو مدته خلصت. اعمل مفتاح جديد وادخل بيه.";
+  if(e.status===403||e.status===404) return "المفتاح ده مش معاه صلاحية تعديل الموقع. اعمل مفتاح جديد من نفس الخطوات، واتأكد إنك اخترت All repositories.";
+  if(e.status===409||e.status===422) return "حصل تعارض مع تعديل تاني على الموقع. دوس «إلغاء» وجرّب تاني.";
+  if(e.status===413) return "الملف كبير أوي على GitHub. صغّره وجرّب تاني.";
+  return "حصلت مشكلة: "+e.message;
+}
+
+/* ---------- reading and writing content.js ---------- */
+function readData(src){
+  const f=new Function(src+`
+;return {CONTACT:typeof CONTACT!=="undefined"?CONTACT:{},PRICES:typeof PRICES!=="undefined"?PRICES:{},ORDER:typeof ORDER!=="undefined"?ORDER:{},
+ WORKS:typeof WORKS!=="undefined"?WORKS:[],VERSIONS:typeof VERSIONS!=="undefined"?VERSIONS:{},SECTION_NAMES:typeof SECTION_NAMES!=="undefined"?SECTION_NAMES:{}}`);
+  const d=JSON.parse(JSON.stringify(f()));
+  d.ORDER.time=d.ORDER.time||{ar:"",en:""}; d.ORDER.payment=d.ORDER.payment||{ar:"",en:""};
+  return d;
+}
+const KEY=/^[A-Za-z_$][\w$]*$/;
+function lit(v){
+  if(Array.isArray(v)) return "["+v.map(lit).join(", ")+"]";
+  if(v&&typeof v==="object"){const e=Object.entries(v).filter(([,x])=>x!==undefined);return e.length?"{ "+e.map(([k,x])=>(KEY.test(k)?k:JSON.stringify(k))+": "+lit(x)).join(", ")+" }":"{}"}
+  return JSON.stringify(v);
+}
+// replace the value of one `const NAME = …` in the file, leaving every other line as it was
+function setBlock(src,name,value,comment){
+  const m=new RegExp("(^|\\n)const\\s+"+name+"\\s*=\\s*").exec(src);
+  if(!m){
+    let at=src.search(/\n\/\/ 4\)/); if(at<0) at=src.search(/\nconst\s+WORKS\s*=/); if(at<0) at=src.length-1;
+    return src.slice(0,at+1)+(comment?comment+"\n":"")+"const "+name+" = "+value+";\n\n"+src.slice(at+1);
+  }
+  const i=m.index+m[0].length; let d=0,q=null;
+  for(let j=i;j<src.length;j++){
+    const c=src[j];
+    if(q){if(c==="\\"){j++;continue}if(c===q)q=null;continue}
+    if(c==='"'||c==="'"||c==="`"){q=c;continue}
+    if(c==="/"&&src[j+1]==="/"){const n=src.indexOf("\n",j);j=n<0?src.length:n;continue}
+    if(c==="/"&&src[j+1]==="*"){const n=src.indexOf("*/",j+2);j=n<0?src.length:n+1;continue}
+    if(c==="{"||c==="[") d++;
+    else if(c==="}"||c==="]"){d--;if(d===0) return src.slice(0,i)+value+src.slice(j+1)}
+  }
+  throw new Error("content.js: "+name);
+}
+const FIELDS=["id","cat","src","use","pages","parts","video","show","feature","ar","en","arNote","enNote"];
+function workLine(w){const k=[...FIELDS.filter(f=>f in w),...Object.keys(w).filter(f=>!FIELDS.includes(f))];const o={};k.forEach(f=>o[f]=w[f]);return "  "+lit(o)}
+function writeData(src,d,stamp){
+  let s=src.replace(/^\/\/ آخر نشر من لوحة التحكم: .*\n/,"");
+  s=MARK+stamp+"\n"+s;
+  const c=d.CONTACT;
+  s=setBlock(s,"CONTACT",`{\n  whatsapp: ${JSON.stringify(c.whatsapp||"")},   // الرقم بكود الدولة من غير +\n  facebook: ${JSON.stringify(c.facebook||"")},\n  instagram: ${JSON.stringify(c.instagram||"")}\n}`);
+  const pk=[...KEYS,...Object.keys(d.PRICES).filter(k=>!KEYS.includes(k))];
+  s=setBlock(s,"PRICES","{\n"+pk.map(k=>`  ${KEY.test(k)?k:JSON.stringify(k)}: ${JSON.stringify(String(d.PRICES[k]||""))}`).join(",\n")+"\n}");
+  const o=d.ORDER;
+  s=setBlock(s,"ORDER",`{\n  time:    ${lit({ar:o.time.ar||"",en:o.time.en||""})},   // مدة التسليم\n  payment: ${lit({ar:o.payment.ar||"",en:o.payment.en||""})}    // طريقة الدفع\n}`);
+  const names={};for(const k of KEYS){const n=d.SECTION_NAMES[k];if(!n)continue;const x={};if(n.ar&&n.ar!==SECTIONS[k][0])x.ar=n.ar;if(n.en&&n.en!==SECTIONS[k][1])x.en=n.en;if(Object.keys(x).length)names[k]=x}
+  s=setBlock(s,"SECTION_NAMES",Object.keys(names).length?"{\n"+Object.entries(names).map(([k,v])=>`  ${k}: ${lit(v)}`).join(",\n")+"\n}":"{}","// أسماء الأقسام اللي اتغيرت من لوحة التحكم (القسم اللي مش مكتوب هنا بياخد اسمه الأصلي)");
+  const v=Object.entries(d.VERSIONS).filter(([k])=>d.WORKS.some(w=>w.id===k||w.src===k||(w.parts&&Object.values(w.parts).flat().some(n=>typeof n==="string"&&n.split("/")[0]===k))));
+  s=setBlock(s,"VERSIONS",v.length?"{\n"+v.map(([k,x])=>`  ${JSON.stringify(k)}: ${x}`).join(",\n")+"\n}":"{}","// بتتغير لوحدها لما صورة تتبدل من لوحة التحكم، عشان المتصفح يجيب الصورة الجديدة");
+  const groups=[...KEYS,...[...new Set(d.WORKS.map(w=>w.cat))].filter(k=>!KEYS.includes(k))];
+  const blocks=groups.map(k=>{const l=d.WORKS.filter(w=>w.cat===k);return l.length?`  // ── ${(SECTIONS[k]||[k])[0]} ──\n`+l.map(workLine).join(",\n"):null}).filter(Boolean);
+  s=setBlock(s,"WORKS","[\n"+blocks.join(",\n\n")+"\n]");
+  return s;
+}
+
+/* ---------- state ---------- */
+let head="", treeSha="", files=new Map(), srcText="", contentSha="";
+let D=null, tab="works", cat="posters";
+const uploads=new Map();   // path → {blob, url}: files waiting to be published
+const dels=new Set();      // paths to remove on publish
+const log=new Map();       // what changed, in words
+function put(path,blob){const o=uploads.get(path);if(o)URL.revokeObjectURL(o.url);uploads.set(path,{blob,url:URL.createObjectURL(blob)});dels.delete(path)}
+function drop(path){const o=uploads.get(path);if(o){URL.revokeObjectURL(o.url);uploads.delete(path)}if(files.has(path))dels.add(path)}
+function change(key,text){log.set(key,text);bar()}
+const ver=f=>D.VERSIONS[f]?"?v="+D.VERSIONS[f]:"";
+const pathOf=(folder,n)=>`img/work/${folder}/${n}.webp`;
+function ref(w,n){return typeof n==="number"?{folder:w.src||w.id,n,key:n,path:pathOf(w.src||w.id,n)}:{folder:n.split("/")[0],n:+n.split("/")[1],key:n,path:`img/work/${n}.webp`}}
+const listOf=w=>w.parts?Object.values(w.parts).flat():w.use||Array.from({length:w.pages||1},(_,i)=>i+1);
+const refsOf=w=>listOf(w).map(n=>ref(w,n));
+function url(path,folder){const u=uploads.get(path);return u?u.url:SITE+path+(folder?ver(folder):"")}
+function raw(path){return `https://raw.githubusercontent.com/${OWNER}/${REPO}/${head}/${path}`}
+function thumb(w){
+  if(w.video&&!files.has(`img/work/${w.id}/cover.webp`)&&!uploads.has(`img/work/${w.id}/cover.webp`)) return "";
+  const c=`img/work/${w.id}/cover.webp`;
+  if(uploads.has(c)||files.has(c)) return url(c,w.id);
+  const r=refsOf(w)[0]; return r?url(r.path,r.folder):"";
+}
+function imgEl(src,cls){const m=h("img",{alt:"",loading:"lazy",decoding:"async",class:cls});
+  m.onerror=()=>{const p=src.startsWith(SITE)?src.slice(SITE.length).split("?")[0]:"";if(p&&!m.dataset.raw){m.dataset.raw=1;m.src=raw(p)}};
+  if(src)m.src=src;return m}
+
+/* ---------- loading ---------- */
+async function load(){
+  busy("بحمّل الموقع…");
+  try{
+    const r=await gh(`${R}/git/ref/heads/${BRANCH}`); head=r.object.sha;
+    const c=await gh(`${R}/git/commits/${head}`); treeSha=c.tree.sha;
+    const t=await gh(`${R}/git/trees/${treeSha}?recursive=1`); files=new Map(t.tree.filter(x=>x.type==="blob").map(x=>[x.path,x.sha]));
+    contentSha=files.get("content.js"); const b=await gh(`${R}/git/blobs/${contentSha}`); srcText=utf8(b.content);
+    D=readData(srcText);
+    for(const u of uploads.values()) URL.revokeObjectURL(u.url);
+    uploads.clear(); dels.clear(); log.clear();
+    if(!KEYS.includes(cat)) cat="posters";
+    render(); bar();
+  }finally{busy("")}
+}
+
+/* ---------- screens ---------- */
+const TABS=[["works","الأعمال"],["prices","الأسعار والطلب"],["contact","التواصل"],["names","أسماء الأقسام"]];
+function render(){
+  $("tabs").replaceChildren(...TABS.map(([k,n])=>h("button",{type:"button",class:k===tab?"on":"",onclick:()=>{tab=k;render();scrollTo(0,0)}},n)));
+  const m=$("main");
+  m.replaceChildren(...(tab==="works"?worksView():tab==="prices"?pricesView():tab==="contact"?contactView():namesView()));
+}
+function worksView(){
+  const mine=D.WORKS.filter(w=>w.cat===cat);
+  const chips=h("div",{class:"chips"},KEYS.map(k=>h("button",{type:"button",class:k===cat?"on":"",onclick:()=>{cat=k;render()}},h("bdi",{},nameOf(k)),h("small",{},String(D.WORKS.filter(w=>w.cat===k).length)))));
+  const add=h("button",{class:"add",type:"button",onclick:()=>openEd(null)},icon("plus"),"ضيف شغل جديد في "+nameOf(cat));
+  const list=h("ol",{class:"list"},mine.map((w,i)=>{
+    const n=w.video?"فيديو":count(listOf(w).length), extra=w.src||w.parts?" · صوره مشتركة مع شغل تاني":"";
+    const isNew=log.has("new:"+w.id), isEd=log.has("edit:"+w.id);
+    return h("li",{class:"item"},
+      imgEl(thumb(w)),
+      h("div",{},h("b",{dir:"auto"},w.ar||w.en||w.id,isNew?h("span",{class:"tag"},"جديد"):isEd?h("span",{class:"tag"},"اتعدّل"):null),h("small",{},(w.arNote?w.arNote+" · ":"")+n+extra)),
+      h("div",{class:"acts"},
+        ib("up","لفوق",()=>move(w,-1),{disabled:i===0}),
+        ib("down","لتحت",()=>move(w,1),{disabled:i===mine.length-1}),
+        ib("top","خليه الأول",()=>move(w,"top"),{disabled:i===0,text:"الأول"}),
+        ib("edit","تعديل",()=>openEd(w),{text:"تعديل"}),
+        ib("del","شيل",()=>remove(w),{cls:"red"})));
+  }));
+  return [h("h2",{},"الأعمال"),h("p",{class:"lead"},"اختار القسم، وبعدها ضيف أو رتّب أو عدّل. الترتيب هنا هو ترتيب الظهور في الموقع."),chips,add,mine.length?list:h("p",{class:"empty"},"لسه مفيش شغل في القسم ده.")];
+}
+function move(w,d){
+  const same=D.WORKS.filter(x=>x.cat===w.cat), i=same.indexOf(w), j=d==="top"?0:i+d;
+  if(j<0||j>=same.length||i===j) return;
+  const order=same.slice(); order.splice(i,1); order.splice(j,0,w);
+  const slots=D.WORKS.map((x,k)=>x.cat===w.cat?k:-1).filter(k=>k>=0); slots.forEach((k,m)=>D.WORKS[k]=order[m]);
+  change("order:"+w.cat,"ترتيب "+nameOf(w.cat)); render();
+}
+const usedBy=(folder,except)=>D.WORKS.filter(x=>x!==except&&refsOf(x).some(r=>r.folder===folder));
+async function remove(w){
+  const others=usedBy(w.id,w);
+  const msg=`هتشيل «${w.ar||w.en}» من الموقع؟`+(others.length?` صوره هتفضل موجودة لأنها بتظهر كمان في: ${others.map(x=>x.ar).join("، ")}.`:" صوره هتتمسح كمان.");
+  if(!await ask(msg,"أيوه شيله","لأ")) return;
+  D.WORKS.splice(D.WORKS.indexOf(w),1);
+  if(!others.length){
+    for(const p of [...files.keys(),...uploads.keys()]) if(p.startsWith(`img/work/${w.id}/`)) drop(p);
+    if(files.has(`video/${w.id}.mp4`)||uploads.has(`video/${w.id}.mp4`)) drop(`video/${w.id}.mp4`);
+    delete D.VERSIONS[w.id];
+  }else{
+    for(const p of [`img/work/${w.id}/cover.webp`,`img/work/${w.id}/cover.avif`]) if(files.has(p)||uploads.has(p)) drop(p);
+  }
+  log.delete("new:"+w.id); log.delete("edit:"+w.id); change("del:"+w.id,"اتشال: "+(w.ar||w.en)); render(); toast("اتشال. دوس «نشر على الموقع» عشان يتشال من الموقع.");
+}
+function field(label,input,hint){return h("label",{class:"field"},h("span",{},label),input,hint?h("small",{},hint):null)}
+function pricesView(){
+  const rows=KEYS.map(k=>h("div",{class:"price"},h("label",{for:"p-"+k},nameOf(k)),
+    h("input",{type:"text",id:"p-"+k,inputmode:"numeric",dir:"ltr",placeholder:"اعرف السعر",value:String(D.PRICES[k]||""),
+      oninput:e=>{const v=e.target.value.replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[^\d.,]/g,"");e.target.value=v;D.PRICES[k]=v;change("prices","الأسعار")}})));
+  const o=D.ORDER, inp=(obj,key,ph,dir)=>h("input",{type:"text",dir,placeholder:ph,value:obj[key]||"",oninput:e=>{obj[key]=e.target.value;change("order","مدة التسليم وطريقة الدفع")}});
+  return [h("h2",{},"الأسعار والطلب"),h("p",{class:"lead"},"اكتب السعر المبدئي بالجنيه. اللي تسيبه فاضي بيظهر مكانه «اعرف السعر» وبيفتح واتساب."),
+    h("div",{class:"card"},h("h3",{},"يبدأ من (جنيه)"),rows),
+    h("div",{class:"card"},h("h3",{},"تفاصيل الطلب"),h("p",{class:"lead"},"اللي فاضي مش بيظهر في الموقع."),
+      field("مدة التسليم (عربي)",inp(o.time,"ar","مثال: من يوم لتلات أيام","rtl")),field("مدة التسليم (English)",inp(o.time,"en","Example: 1 to 3 days","ltr")),
+      field("طريقة الدفع (عربي)",inp(o.payment,"ar","مثال: فودافون كاش أو إنستاباي","rtl")),field("طريقة الدفع (English)",inp(o.payment,"en","Example: Vodafone Cash or InstaPay","ltr")))];
+}
+function contactView(){
+  const c=D.CONTACT;
+  const wa=h("input",{type:"tel",dir:"ltr",value:c.whatsapp||"",placeholder:"201012345678",oninput:e=>{let v=e.target.value.replace(/[٠-٩]/g,x=>"٠١٢٣٤٥٦٧٨٩".indexOf(x)).replace(/\D/g,"");if(/^01\d{9}$/.test(v))v="2"+v;c.whatsapp=v;change("contact","بيانات التواصل")},onblur:e=>{e.target.value=c.whatsapp||""}});
+  const fb=h("input",{type:"url",dir:"ltr",value:c.facebook||"",placeholder:"https://www.facebook.com/...",oninput:e=>{c.facebook=e.target.value.trim();change("contact","بيانات التواصل")}});
+  const ig=h("input",{type:"url",dir:"ltr",value:c.instagram||"",placeholder:"https://www.instagram.com/...",oninput:e=>{c.instagram=e.target.value.trim();change("contact","بيانات التواصل")}});
+  return [h("h2",{},"التواصل"),h("p",{class:"lead"},"اللي تسيبه فاضي بيختفي زرّاره من الموقع."),
+    h("div",{class:"card"},field("رقم الواتساب",wa,"بكود الدولة، مثال 201021410677. لو كتبته بـ 01 هيتظبط لوحده."),field("لينك فيسبوك",fb),field("لينك انستجرام",ig))];
+}
+function namesView(){
+  const rows=KEYS.map(k=>{const n=D.SECTION_NAMES[k]||(D.SECTION_NAMES[k]={});
+    const set=(key,val)=>{n[key]=val.trim();change("names","أسماء الأقسام")};
+    return h("div",{class:"card"},h("h3",{},SECTIONS[k][0]),h("div",{class:"two"},
+      field("بالعربي",h("input",{type:"text",value:n.ar||SECTIONS[k][0],oninput:e=>set("ar",e.target.value)})),
+      field("English",h("input",{type:"text",dir:"ltr",value:n.en||SECTIONS[k][1],oninput:e=>set("en",e.target.value)}))))});
+  return [h("h2",{},"أسماء الأقسام"),h("p",{class:"lead"},"الاسم بيتغير في القايمة اللي فوق، وفي الصفحة الرئيسية، وفوق القسم نفسه."),...rows];
+}
+
+/* ---------- the publish bar ---------- */
+function bar(){
+  const n=log.size; $("pub").hidden=!n; if(n) $("live").hidden=true;
+  $("pubtxt").replaceChildren((n===1?"تعديل واحد":n===2?"تعديلين":n+" تعديلات")+" مستني النشر",h("small",{},[...log.values()].join("، ")));
+}
+$("undo").onclick=async()=>{if(await ask("هتلغي كل التعديلات اللي لسه متنشرتش؟","أيوه ألغيها","لأ")){try{await load();toast("اتلغت التعديلات.")}catch(e){toast(why(e))}}};
+$("go").onclick=publish;
+addEventListener("beforeunload",e=>{if(log.size){e.preventDefault();e.returnValue=""}});
+
+/* ---------- pictures: files, PDFs and videos turn into page images in the browser ---------- */
+const WEBP=(()=>{try{const c=document.createElement("canvas");c.width=c.height=2;return c.toDataURL("image/webp").startsWith("data:image/webp")}catch(e){return false}})();
+function canvas(w,h){const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
+function enc(c,q){return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error("encode")),WEBP?"image/webp":"image/jpeg",q))}
+async function decode(blob){
+  try{return await createImageBitmap(blob,{imageOrientation:"from-image"})}
+  catch(e){const u=URL.createObjectURL(blob);try{const m=new Image();m.src=u;await m.decode();return m}finally{setTimeout(()=>URL.revokeObjectURL(u),5000)}}
+}
+// big pictures are halved step by step, so text stays sharp
+function shrink(src,w,h){
+  let cur=src,cw=src.width,ch=src.height;
+  while(cw/2>=w*1.1){const c=canvas(cw/2,ch/2);c.getContext("2d").drawImage(cur,0,0,c.width,c.height);cur=c;cw=c.width;ch=c.height}
+  const c=canvas(w,h),x=c.getContext("2d");if(!WEBP){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.imageSmoothingQuality="high";x.drawImage(cur,0,0,c.width,c.height);return c;
+}
+async function toPage(src){const k=Math.min(1,1400/src.width,3400/src.height);return enc(shrink(src,src.width*k,src.height*k),.85)}
+let pdfjs=null;
+async function pdfPages(file,step){
+  if(!pdfjs){pdfjs=await import("./pdfjs/pdf.min.js");pdfjs.GlobalWorkerOptions.workerSrc=new URL("./pdfjs/pdf.worker.min.js",location.href).href}
+  const task=pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}), doc=await task.promise, out=[];
+  for(let i=1;i<=doc.numPages;i++){
+    step&&step(i,doc.numPages);
+    const p=await doc.getPage(i), v=p.getViewport({scale:1}), s=Math.min(1400/v.width,3400/v.height,3), vp=p.getViewport({scale:s}), c=canvas(vp.width,vp.height);
+    await p.render({canvas:c,viewport:vp,background:"#ffffff"}).promise; out.push(c); p.cleanup();
+  }
+  try{await task.destroy()}catch(e){} return out;
+}
+const isPdf=f=>f.type==="application/pdf"||/\.pdf$/i.test(f.name);
+async function filesToPages(list,label){
+  const out=[];
+  for(let i=0;i<list.length;i++){
+    const f=list[i];
+    busy(`${label} ${i+1} من ${list.length}…`);
+    try{
+      if(isPdf(f)){const pages=await pdfPages(f,(a,b)=>busy(`بحوّل الـ PDF لصور: صفحة ${a} من ${b}…`));for(const c of pages)out.push(await toPage(c))}
+      else out.push(await toPage(await decode(f)));
+    }catch(e){busy("");toast(/heic|heif/i.test(f.type+f.name)?"صور HEIC من الآيفون مش بتفتح هنا. صدّرها JPG وجرّب تاني.":"الملف «"+f.name+"» مش صورة ولا PDF ينفع يتفتح.");throw e}
+  }
+  busy(""); return out;
+}
+function pickFiles(accept,multiple){return new Promise(ok=>{const p=$("pick");p.value="";p.accept=accept;p.multiple=!!multiple;p.onchange=()=>ok([...p.files]);p.click()})}
+async function videoFrame(blob){
+  const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";const u=URL.createObjectURL(blob);v.src=u;
+  try{
+    await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(new Error("video"));setTimeout(()=>no(new Error("video")),15000)});
+    v.currentTime=Math.min(1,(v.duration||2)/3); await new Promise(ok=>{v.onseeked=ok;setTimeout(ok,4000)});
+    const c=canvas(v.videoWidth,v.videoHeight);c.getContext("2d").drawImage(v,0,0,c.width,c.height);return c;
+  }finally{URL.revokeObjectURL(u)}
+}
+
+/* ---------- covers ---------- */
+async function imageAt(path){
+  const u=uploads.get(path); if(u) return decode(u.blob);
+  const sha=files.get(path);
+  if(sha){const b=await gh(`${R}/git/blobs/${sha}`);return decode(new Blob([bytes(b.content)]))}
+  const r=await fetch(SITE+path,{cache:"no-store"}); if(!r.ok) throw new Error("missing "+path); return decode(await r.blob());
+}
+function coverCanvas(img,c){
+  const r=RATIO[c]||4/3, W=r>=1?640:420, H=Math.round(W/r), cv=canvas(W,H), x=cv.getContext("2d"), ir=img.width/img.height;
+  x.imageSmoothingQuality="high";
+  if(ir>r*1.3){ // much wider than the card: the whole design on a soft board
+    x.fillStyle="#cfe4ec";x.fillRect(0,0,W,H);const w=W*.92,hh=w/ir;
+    x.shadowColor="rgba(6,32,31,.3)";x.shadowBlur=18;x.shadowOffsetY=8;x.drawImage(shrink(img,w*2,hh*2),(W-w)/2,(H-hh)/2,w,hh);
+  }else{const k=Math.max(W/img.width,H/img.height),w=img.width*k,hh=img.height*k;x.drawImage(shrink(img,w,hh),(W-w)/2,0,w,hh)}
+  return cv;
+}
+async function collage(w){
+  const firsts=Object.values(w.parts).map(l=>l[0]).slice(0,4).map(n=>ref(w,n)), ims=[];
+  for(const r of firsts){try{ims.push(await imageAt(r.path))}catch(e){}}
+  const W=640,H=448,cv=canvas(W,H),x=cv.getContext("2d");x.fillStyle=BOARDS[hash(w.id)%BOARDS.length];x.fillRect(0,0,W,H);
+  if(!ims.length) return cv;
+  let hh=340; const widths=()=>ims.map(m=>hh*m.width/m.height);
+  while(widths().reduce((a,b)=>a+b,0)>W*1.45&&hh>140) hh-=10;
+  const ws=widths(), sum=ws.reduce((a,b)=>a+b,0), n=ims.length, ov=n>1?Math.max(0,(sum-(W-50))/(n-1)):0;
+  let left=(W-(sum-ov*(n-1)))/2;
+  ims.forEach((m,i)=>{
+    const ww=ws[i], cx=left+ww/2, cy=H/2+(n>1?(i%2?12:-10):0), rot=n>1?(i%2?3:-3)*Math.PI/180:0;
+    x.save();x.translate(cx,cy);x.rotate(rot);x.shadowColor="rgba(6,32,31,.35)";x.shadowBlur=22;x.shadowOffsetY=10;x.fillStyle="#fff";x.fillRect(-ww/2,-hh/2,ww,hh);
+    x.shadowColor="transparent";x.drawImage(shrink(m,ww*2,hh*2),-ww/2,-hh/2,ww,hh);x.restore();left+=ww-ov;
+  });
+  return cv;
+}
+async function makeCover(w,frame){
+  let cv;
+  if(w.parts) cv=await collage(w);
+  else if(frame) cv=coverCanvas(frame,w.cat);
+  else{const r=refsOf(w)[0];if(!r||w.video)return;cv=coverCanvas(await imageAt(r.path),w.cat)}
+  put(`img/work/${w.id}/cover.webp`,await enc(cv,.8)); D.VERSIONS[w.id]=Date.now();
+  if(files.has(`img/work/${w.id}/cover.avif`)) dels.add(`img/work/${w.id}/cover.avif`);
+}
+
+/* ---------- the editor ---------- */
+let ed=null;
+function openEd(w){
+  const kind=!w?"plain":w.parts?"team":w.src?"shared":"plain";
+  const items=!w||w.video?[]:w.parts?Object.entries(w.parts).flatMap(([k,l])=>l.map(n=>Object.assign(ref(w,n),{part:k}))):refsOf(w);
+  ed={w,kind,cat:w?w.cat:cat,ar:w?w.ar||"":"",en:w&&w.en!==w.ar?w.en||"":"",arNote:w?w.arNote||"":"",enNote:w?w.enNote||"":"",feature:!!(w&&w.feature),where:"first",
+      items:items.map(it=>Object.assign(it,{rep:null})),isVideo:w?!!w.video:cat==="video",video:null,show:null,noShow:!!(w&&w.show===false),hadShow:!!(w&&w.cat==="slides"&&w.show!==false)};
+  $("edt").textContent=w?"تعديل: "+(w.ar||w.en):"شغل جديد";
+  renderEd(); $("ed").showModal(); $("edb").scrollTop=0;
+}
+function renderEd(){
+  const e=ed, b=$("edb");
+  const sel=h("select",{onchange:x=>{e.cat=x.target.value;if(!e.w)e.isVideo=e.cat==="video";renderEd()}},KEYS.map(k=>h("option",{value:k,selected:k===e.cat},nameOf(k))));
+  const t=(key,ph,dir)=>h("input",{type:"text",dir,placeholder:ph,value:e[key],oninput:x=>e[key]=x.target.value});
+  const parts=[
+    field("القسم",sel),
+    field("الاسم بالعربي",t("ar","مثال: Hepatitis B أو كروت شكر","auto"),"ده اللي بيظهر تحت الكارت."),
+    field("الاسم بالإنجليزي (اختياري)",t("en","لو فاضي بيتكتب نفس الاسم","ltr")),
+    h("div",{class:"two"},field("سطر الوصف بالعربي (اختياري)",t("arNote","مثال: بوستر وفلاير","auto")),field("Description (optional)",t("enNote","Example: poster and flyer","ltr"))),
+    h("label",{class:"check"},h("input",{type:"checkbox",checked:e.feature,onchange:x=>e.feature=x.target.checked}),"كارت كبير (ياخد مكان كارتين)")
+  ];
+  if(!e.w) parts.push(field("مكانه في القسم",h("select",{onchange:x=>e.where=x.target.value},h("option",{value:"first",selected:e.where==="first"},"في الأول"),h("option",{value:"last",selected:e.where==="last"},"في الآخر"))));
+  if(e.isVideo){
+    const has=e.video||(e.w&&(files.has(`video/${e.w.id}.mp4`)||uploads.has(`video/${e.w.id}.mp4`)));
+    parts.push(h("h3",{class:"part"},"الفيديو"),h("div",{class:"media"},icon("film"),h("p",{},e.video?"فيديو جديد: "+e.video.name+" ("+mb(e.video.size)+")":has?"الفيديو الحالي هيفضل زي ما هو.":"لسه مفيش فيديو."),
+      h("button",{class:"ib gold",type:"button",onclick:chooseVideo},icon("swap"),has?"بدّل الفيديو":"اختار فيديو")),h("p",{class:"lead"},"MP4 من موبايلك أو الكمبيوتر. صورة الكارت بتتعمل لوحدها من الفيديو."));
+  }else{
+    parts.push(h("h3",{class:"part"},e.kind==="team"?"قطع الباكدج":"الصور"));
+    if(e.kind!=="plain"){const from=[...new Set(e.items.map(i=>i.folder))].flatMap(f=>D.WORKS.filter(x=>x.id===f).map(x=>x.ar));
+      parts.push(h("p",{class:"note"},"الصور دي متشاركة مع شغل تاني"+(from.length?" ("+from.join("، ")+")":"")+". لو بدّلت صورة هنا هتتبدّل في كل مكان بتظهر فيه."))}
+    const grid=h("div",{class:"pages"});
+    let lastPart=null;
+    e.items.forEach((it,i)=>{
+      if(e.kind==="team"&&it.part!==lastPart){lastPart=it.part;grid.append(h("div",{class:"part",style:"grid-column:1/-1"},PARTS[it.part]||it.part))}
+      const src=it.fresh?it.fresh.url:it.rep?it.rep.url:url(it.path,it.folder);
+      const row=e.kind==="plain"?[ib("before","قبل",()=>{swap(i,i-1)},{disabled:i===0}),ib("swap","بدّل",()=>replace(it)),ib("x","شيل",()=>{e.items.splice(i,1);renderEd()},{cls:"red"}),ib("after","بعد",()=>{swap(i,i+1)},{disabled:i===e.items.length-1})]
+        :[ib("swap","بدّل الصورة",()=>replace(it),{text:"بدّل"})];
+      grid.append(h("div",{class:"pg"+(it.fresh||it.rep?" fresh":"")},imgEl(src),h("span",{class:"n"},String(i+1)),h("div",{class:"row"},row)));
+    });
+    parts.push(e.items.length?grid:h("p",{class:"empty"},"لسه مفيش صور."));
+    if(e.kind==="plain"){
+      const dz=h("div",{class:"drop",role:"button",tabindex:"0",onclick:addImages,onkeydown:x=>{if(x.key==="Enter"||x.key===" "){x.preventDefault();addImages()}}},icon("plus"),"ضيف صور أو PDF",h("small",{},"تقدر تختار كذا صورة مرة واحدة. الـ PDF كل صفحة فيه بتبقى صورة."));
+      dz.ondragover=x=>{x.preventDefault();dz.classList.add("over")};dz.ondragleave=()=>dz.classList.remove("over");
+      dz.ondrop=x=>{x.preventDefault();dz.classList.remove("over");addFiles([...x.dataTransfer.files])};
+      parts.push(dz);
+    }
+    if(e.cat==="slides"){
+      const has=e.show||(!e.noShow&&e.w&&(files.has(`video/${e.w.id}.mp4`)||uploads.has(`video/${e.w.id}.mp4`)));
+      parts.push(h("h3",{class:"part"},"فيديو العرض (اختياري)"),h("div",{class:"media"},icon("film"),
+        h("p",{},e.show?"فيديو جديد: "+e.show.name+" ("+mb(e.show.size)+")":has?"فيه فيديو عرض، وبيظهر فوق الشرايح.":"مفيش فيديو عرض. الشرايح بس اللي هتظهر."),
+        h("button",{class:"ib gold",type:"button",onclick:chooseShow},icon("swap"),has?"بدّل":"ضيف فيديو"),
+        has?h("button",{class:"ib red",type:"button",onclick:()=>{e.show=null;e.noShow=true;renderEd()}},icon("x"),"شيله"):null));
+    }
+  }
+  b.replaceChildren(...parts);
+}
+const mb=n=>(n/1048576).toFixed(n<10485760?1:0)+" ميجا";
+function swap(i,j){const a=ed.items;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];renderEd()}
+async function addFiles(list){
+  list=list.filter(f=>f.type.startsWith("image/")||isPdf(f)||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+  if(!list.length) return toast("اختار صور أو ملف PDF.");
+  try{const pages=await filesToPages(list,"بجهز الصور");for(const blob of pages) ed.items.push({fresh:{blob,url:URL.createObjectURL(blob)}});renderEd()}catch(e){console.error(e)}
+}
+async function addImages(){addFiles(await pickFiles("image/*,application/pdf,.pdf",true))}
+async function replace(it){
+  const f=await pickFiles("image/*,application/pdf,.pdf",false); if(!f.length) return;
+  try{const [blob]=await filesToPages([f[0]],"بجهز الصورة");if(!blob)return;
+    if(isPdf(f[0])) toast("خدت أول صفحة من الـ PDF.");
+    if(it.fresh){URL.revokeObjectURL(it.fresh.url);it.fresh={blob,url:URL.createObjectURL(blob)}}else{if(it.rep)URL.revokeObjectURL(it.rep.url);it.rep={blob,url:URL.createObjectURL(blob)}}
+    renderEd()}catch(e){console.error(e)}
+}
+async function chooseVideo(){const [f]=await pickFiles("video/mp4,video/*",false);if(!f)return;if(!okVideo(f))return;ed.video=f;renderEd()}
+async function chooseShow(){const [f]=await pickFiles("video/mp4,video/*",false);if(!f)return;if(!okVideo(f))return;ed.show=f;ed.noShow=false;renderEd()}
+function okVideo(f){
+  if(f.size>95*1048576){toast("الفيديو أكبر من 95 ميجا، وGitHub مش هيقبله. صغّره وجرّب تاني.");return false}
+  if(f.size>30*1048576) toast("الفيديو كبير ("+mb(f.size)+")، فهيتقل على الموقع. لو تقدر صغّره.");
+  return true;
+}
+const slug=s=>(s||"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40);
+function newId(text){
+  const b=slug(text)||"work"; let id=b,i=2;
+  const taken=x=>D.WORKS.some(w=>w.id===x)||[...files.keys(),...uploads.keys()].some(p=>p.startsWith(`img/work/${x}/`)||p===`video/${x}.mp4`);
+  while(taken(id)) id=b+"-"+i++;
+  return id;
+}
+function nextNumber(folder){let m=0;for(const p of [...files.keys(),...uploads.keys()]){const r=p.match(new RegExp(`^img/work/${folder.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}/(\\d+)\\.webp$`));if(r)m=Math.max(m,+r[1])}return m+1}
+$("edx").onclick=$("edc").onclick=()=>$("ed").close();
+$("ed").addEventListener("close",()=>{ed=null});
+$("eds").onclick=async()=>{
+  const e=ed; if(!e) return;
+  if(!e.ar.trim()&&!e.en.trim()) return toast("اكتب اسم للشغل.");
+  if(e.isVideo&&!e.w&&!e.video) return toast("اختار الفيديو.");
+  if(!e.isVideo&&e.kind==="plain"&&!e.items.length) return toast("ضيف صورة واحدة على الأقل.");
+  busy("بحفظ…");
+  try{
+    const isNew=!e.w, w=e.w||{id:newId(e.en||e.ar),cat:e.cat};
+    const firstBefore=isNew?null:JSON.stringify(refsOf(w)[0]||null);
+    w.cat=e.cat; w.ar=e.ar.trim()||e.en.trim(); w.en=e.en.trim()||w.ar;
+    for(const k of ["arNote","enNote"]){if(e[k].trim())w[k]=e[k].trim();else delete w[k]}
+    if(e.feature)w.feature=true;else delete w.feature;
+    const touched=new Set(); let ownFirst=false;
+    if(e.isVideo){
+      w.video=true; if(!w.pages&&!w.use) w.pages=1;
+      if(e.video){put(`video/${w.id}.mp4`,e.video);D.VERSIONS[w.id]=Date.now();
+        try{await makeCover(w,await videoFrame(e.video))}catch(x){toast("الفيديو اترفع، بس معرفتش أعمل منه صورة للكارت.")}}
+    }else if(e.kind==="plain"){
+      const folder=w.id, before=isNew?[]:listOf(w).filter(n=>typeof n==="number");
+      let next=nextNumber(folder); const L=[];
+      for(const it of e.items){
+        if(it.fresh){const n=next++;put(pathOf(folder,n),it.fresh.blob);L.push(n)}
+        else{if(it.rep){put(it.path,it.rep.blob);touched.add(it.path)}L.push(it.n)}
+      }
+      for(const n of before) if(!L.includes(n)&&!usedBy(folder,w).some(x=>refsOf(x).some(r=>r.folder===folder&&r.n===n))) drop(pathOf(folder,n));
+      if(L.every((n,i)=>n===i+1)){w.pages=L.length;delete w.use}else{w.use=L;delete w.pages}
+      if(e.items.some(it=>it.fresh||it.rep)||isNew) D.VERSIONS[folder]=Date.now();
+      ownFirst=isNew||JSON.stringify(refsOf(w)[0])!==firstBefore||touched.has(refsOf(w)[0].path);
+    }else{
+      for(const it of e.items) if(it.rep){put(it.path,it.rep.blob);D.VERSIONS[it.folder]=Date.now();touched.add(it.path)}
+    }
+    if(e.cat==="slides"){
+      if(e.show){put(`video/${w.id}.mp4`,e.show);delete w.show;D.VERSIONS[w.id]=Date.now()}
+      else if(e.noShow||isNew&&!e.show){w.show=false;if(!isNew&&(files.has(`video/${w.id}.mp4`)||uploads.has(`video/${w.id}.mp4`))&&!usedBy(w.id,w).length)drop(`video/${w.id}.mp4`)}
+    }else delete w.show;
+    if(isNew){
+      const same=D.WORKS.filter(x=>x.cat===w.cat);
+      if(!same.length) D.WORKS.push(w);
+      else if(e.where==="last") D.WORKS.splice(D.WORKS.indexOf(same[same.length-1])+1,0,w);
+      else D.WORKS.splice(D.WORKS.indexOf(same[0]),0,w);
+    }
+    // covers: this design, and every other design whose picture just changed
+    const needs=x=>x.parts?Object.values(x.parts).map(l=>ref(x,l[0]).path).some(p=>touched.has(p)):!!(refsOf(x)[0]&&touched.has(refsOf(x)[0].path));
+    if(!e.isVideo&&ownFirst) await makeCover(w);
+    for(const x of D.WORKS){ if(x.video||(x===w&&ownFirst)) continue; if(needs(x)) await makeCover(x) }
+    change((isNew?"new:":"edit:")+w.id,(isNew?"اتضاف: ":"اتعدّل: ")+w.ar);
+    cat=w.cat; $("ed").close(); render(); toast("اتحفظ. دوس «نشر على الموقع» عشان يظهر للناس.");
+  }catch(x){console.error(x);toast(x.status!=null?why(x):"معرفتش أحفظ: "+x.message)}
+  finally{busy("")}
+};
+
+/* ---------- publishing: one commit with everything ---------- */
+async function publish(){
+  if(!log.size) return;
+  const parts=[...log.values()];
+  try{
+    busy("بجهز التعديلات…");
+    const r=await gh(`${R}/git/ref/heads/${BRANCH}`);
+    if(r.object.sha!==head){
+      // someone else changed the site meanwhile: fine, unless it was the work list itself
+      const c=await gh(`${R}/git/commits/${r.object.sha}`), t=await gh(`${R}/git/trees/${c.tree.sha}?recursive=1`);
+      const now=new Map(t.tree.filter(x=>x.type==="blob").map(x=>[x.path,x.sha]));
+      if(now.get("content.js")!==contentSha) throw Object.assign(new Error("conflict"),{conflict:true});
+      head=r.object.sha; treeSha=c.tree.sha; files=now;
+    }
+    const stamp=new Date().toISOString(), text=writeData(srcText,D,stamp);
+    readData(text); // the new file has to read back cleanly before it goes anywhere
+    const entries=[]; let i=0; const total=uploads.size;
+    for(const [path,u] of uploads){
+      busy(`برفع الملفات: ${++i} من ${total}…`);
+      const b=await gh(`${R}/git/blobs`,{method:"POST",body:{content:await base64(u.blob),encoding:"base64"}});
+      entries.push({path,mode:"100644",type:"blob",sha:b.sha});
+    }
+    busy("بحفظ قايمة الشغل…");
+    const cb=await gh(`${R}/git/blobs`,{method:"POST",body:{content:text,encoding:"utf-8"}});
+    entries.push({path:"content.js",mode:"100644",type:"blob",sha:cb.sha});
+    for(const p of dels) if(files.has(p)&&!uploads.has(p)) entries.push({path:p,mode:"100644",type:"blob",sha:null});
+    const tree=await gh(`${R}/git/trees`,{method:"POST",body:{base_tree:treeSha,tree:entries}});
+    const msg="لوحة التحكم: "+parts.slice(0,5).join("، ")+(parts.length>5?" و"+(parts.length-5)+" تعديلات تانية":"");
+    const commit=await gh(`${R}/git/commits`,{method:"POST",body:{message:msg,tree:tree.sha,parents:[head]}});
+    busy("بنشر…");
+    await gh(`${R}/git/refs/heads/${BRANCH}`,{method:"PATCH",body:{sha:commit.sha,force:false}});
+    await load();
+    watch(stamp);
+  }catch(e){console.error(e);busy("");toast(why(e))}
+}
+let watching=0;
+function watch(stamp){
+  const box=$("live"),t0=Date.now(),id=++watching;
+  box.hidden=false; box.textContent="اتحفظ ✓ الموقع بيتحدّث دلوقتي، وعادةً بياخد دقيقة أو اتنين.";
+  (async function poll(){
+    if(id!==watching||log.size) return;
+    try{const r=await fetch(SITE+"content.js?live="+Date.now(),{cache:"no-store"});if(r.ok&&(await r.text()).includes(stamp)){
+      box.replaceChildren("اتنشر على الموقع ✓ ",h("a",{href:SITE,target:"_blank",rel:"noopener"},"افتح الموقع"));setTimeout(()=>{if(id===watching)box.hidden=true},12000);return}}catch(e){}
+    if(Date.now()-t0>6*60000){box.textContent="التعديلات اتحفظت، بس الموقع لسه بيتحدّث. افتحه بعد شوية.";return}
+    setTimeout(poll,6000);
+  })();
+}
+
+/* ---------- sign in and out ---------- */
+$("mk").href=TOKEN_URL;
+async function enter(t,remember,quiet){
+  token=t.trim(); $("inerr").textContent="";
+  try{
+    busy("بدخل…");
+    await gh(R);
+    keep(token,remember);
+    $("login").hidden=true; $("app").hidden=false; $("out").hidden=false;
+    await load();
+  }catch(e){
+    busy(""); if(e.status===401) forget();
+    $("login").hidden=false; $("app").hidden=true; $("out").hidden=true;
+    if(!quiet||e.status!==401) $("inerr").textContent=why(e);
+  }
+}
+$("in").onsubmit=e=>{e.preventDefault();const v=$("key").value.trim();if(!v)return;if(!/^(github_pat_|ghp_)/.test(v)){$("inerr").textContent="ده مش شكل مفتاح GitHub. المفتاح بيبدأ بـ github_pat_";return}enter(v,$("remember").checked)};
+$("out").onclick=async()=>{if(log.size&&!await ask("فيه تعديلات لسه متنشرتش وهتضيع. تخرج برضه؟","أيوه اخرج","لأ"))return;forget();log.clear();location.reload()};
+{const t=saved(); let mem=false; try{mem=!!localStorage.getItem("sd-admin")}catch(e){} if(t) enter(t,mem,true); else $("login").hidden=false}
+</script>
+</body>
+</html>

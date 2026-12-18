@@ -16,7 +16,13 @@ const CATS={
   video:    ["فيديوهات","Videos","اطلب فيديو","Order a video",["فيديو","فيديوهين","فيديوهات","فيديو","videos"],2,1],
   logos:    ["لوجوهات","Logos","اطلب لوجو","Order a logo",D,3,1]
 };
-const PARTS={poster:["البوستر","Poster"],rollup:["الرول أب","Roll-up"],flyer:["الفلاير A4","A4 flyer"],brochure:["البروشور","Brochure"],cards:["الكروت","Cards"],stickers:["الستيكرات","Stickers"]};
+// names changed from the control panel (content.js → SECTION_NAMES)
+if(typeof SECTION_NAMES!=="undefined") for(const k in SECTION_NAMES){
+  const c=CATS[k], n=SECTION_NAMES[k]; if(!c||!n) continue;
+  if(n.ar) c[0]=n.ar; if(n.en) c[1]=n.en; if(n.orderAr) c[2]=n.orderAr; if(n.orderEn) c[3]=n.orderEn;
+  document.querySelectorAll(`#links a[href="#${k}"],.tile[href="#${k}"] b`).forEach(e=>{e.dataset.ar=c[0];e.dataset.en=c[1];e.textContent=c[0]});
+}
+const PARTS={poster:["البوستر 80×200","Poster 80×200"],flyer:["الفلاير A4","A4 flyer"],brochure:["البروشور","Brochure"],cards:["الكروت","Cards"],photopoint:["الفوتو بوينت","Photo point"],stickers:["الستيكرات","Stickers"]};
 const IDS=Object.keys(CATS), worksOf=k=>WORKS.filter(w=>w.cat===k);
 
 /* ---------- helpers ---------- */
@@ -29,10 +35,14 @@ const order=c=>wa(t("السلام عليكم، عايز "+c[2].replace("اطلب
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const link=(cls,text,href)=>{const a=el("a",cls,text);a.href=href;if(href[0]!=="#"){a.target="_blank";a.rel="noopener"}return a};
 const dirOf=s=>/[\u0600-\u06ff]/.test(s)?"rtl":"ltr";
-const file=(w,n)=>`img/work/${w.id}/${n}`;
+// a folder whose pictures were replaced from the control panel gets a new number, so browsers fetch the new ones
+const VER=typeof VERSIONS!=="undefined"?VERSIONS:{}, ver=f=>VER[f]?"?v="+VER[f]:"";
+const file=(w,n)=>`img/work/${w.id}/${n}${ver(w.id)}`;
 // a page is a number in the project's own folder (or in src), or "folder/number"
 const pagesOf=w=>w.parts?Object.values(w.parts).flat():w.use||Array.from({length:w.pages||1},(_,i)=>i+1);
-const pageFile=(w,n)=>typeof n==="number"?`img/work/${w.src||w.id}/${n}.webp`:`img/work/${n}.webp`;
+const pageFile=(w,n)=>typeof n==="number"?`img/work/${w.src||w.id}/${n}.webp${ver(w.src||w.id)}`:`img/work/${n}.webp${ver(n.split("/")[0])}`;
+// a presentation shows its show video unless the panel says it has none
+const hasShow=w=>w.cat==="slides"&&w.show!==false;
 const count=n=>lang==="en"?n+(n===1?" project":" projects"):n===1?"عمل واحد":n===2?"عملين":n<11?n+" أعمال":n+" عمل";
 const price=k=>{const p=String(PRICES[k]||"").trim();return p&&t(`يبدأ من ${p} جنيه`,`From EGP ${p}`)};
 function note(w,u){
@@ -42,7 +52,7 @@ function note(w,u){
   return lang==="en"?(n===1?"1 "+u[4].slice(0,-1):n+" "+u[4]):n===1?u[0]:n===2?u[1]:n+" "+(n<11?u[2]:u[3]);
 }
 // cover.avif is the light one; cover.webp, then the first page, stand in when it is missing
-const coversOf=w=>[file(w,"cover.avif"),file(w,"cover.webp"),pageFile(w,pagesOf(w)[0])];
+const coversOf=w=>(VER[w.id]?[]:[file(w,"cover.avif")]).concat(file(w,"cover.webp"),pageFile(w,pagesOf(w)[0]));
 
 /* ---------- a section: built once, then kept ---------- */
 const built=new Map();
@@ -53,9 +63,9 @@ function card(w,u,i,first,list){
   m.onerror=()=>{src.shift();if(src.length>1||src[0]) m.src=src[0];else m.onerror=null};
   m.src=src[0]; p.append(m);
   if(w.video) p.insertAdjacentHTML("beforeend",'<svg class="play" viewBox="0 0 68 68" aria-hidden="true"><path d="M27 21v26l21-13z" fill="currentColor"/></svg>');
-  const chip=el("span","chip"+(w.cat==="slides"||w.video?" play-chip":""));
-  chip.innerHTML=w.cat==="slides"||w.video?'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M10.5 7.5v6M7.5 10.5h6"/></svg>';
-  chip.append(el("span","",w.cat==="slides"?t("شوف العرض","Watch the show"):w.video?t("شغّل الفيديو","Play the video"):t("اضغط للتكبير","Tap to enlarge"))); p.append(chip);
+  const chip=el("span","chip"+(hasShow(w)||w.video?" play-chip":""));
+  chip.innerHTML=hasShow(w)||w.video?'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M10.5 7.5v6M7.5 10.5h6"/></svg>';
+  chip.append(el("span","",hasShow(w)?t("شوف العرض","Watch the show"):w.video?t("شغّل الفيديو","Play the video"):t("اضغط للتكبير","Tap to enlarge"))); p.append(chip);
   b.append(p,h,el("small","",note(w,u))); b.onclick=()=>show(w,m.currentSrc,list); return b;
 }
 function section(k){
@@ -90,7 +100,7 @@ function show(w,cover,list,d){
   if(!box.open){ box.showModal(); history.pushState({view:1},""); document.documentElement.style.overflow="hidden" }
   see.disconnect(); view.classList.toggle("side",!!d); if(d) view.style.setProperty("--sx",d*(lang==="ar"?-70:70)+"px");
   view.classList.remove("zoom");
-  const film=()=>{const f=el("video");f.controls=f.playsInline=true;f.muted=w.cat==="slides";f.preload="metadata";f.poster=file(w,"cover.webp");f.src="video/"+w.id+".mp4";f.play().catch(()=>{});return f};
+  const film=()=>{const f=el("video");f.controls=f.playsInline=true;f.muted=w.cat==="slides";f.preload="metadata";f.poster=file(w,"cover.webp");f.src="video/"+w.id+".mp4"+ver(w.id);f.play().catch(()=>{});return f};
   $("tip").textContent=w.video?"":t("اضغط على أي صورة عشان تكبّرها أكتر","Tap any image to zoom in further");
   if(w.video) view.replaceChildren(film());
   else{
@@ -104,7 +114,7 @@ function show(w,cover,list,d){
       m.dataset.src=pageFile(w,n); see.observe(m); return m;
     };
     // a team package names each piece
-    const head=w.cat==="slides"?[el("h3","",t("العرض بالانتقالات","The show with its transitions")),film(),el("h3","",t("الشرايح","The slides"))]:[];
+    const head=hasShow(w)?[el("h3","",t("العرض بالانتقالات","The show with its transitions")),film(),el("h3","",t("الشرايح","The slides"))]:[];
     view.replaceChildren(...head,...(w.parts?Object.entries(w.parts).flatMap(([k,l],i)=>[el("h3","",t(PARTS[k][0],PARTS[k][1])),...l.map((n,x)=>one(n,i+x+1))]):pagesOf(w).map(one)));
   }
   view.scrollTop=0; view.focus({preventScroll:true});
