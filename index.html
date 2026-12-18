@@ -339,8 +339,9 @@ html[dir=ltr] .bar .ic svg{transform:scaleX(-1)}
  .stats{padding-top:24px}.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nums div{padding:14px 10px 12px}.nums span{font-size:14.5px}
  .hero .rot{font-size:15.5px;margin-top:2px}
  #up{width:50px;height:50px;inset-block-end:18px;inset-inline-start:16px}
- #count{display:none}.bar .ic{width:42px;height:42px}
- .bar p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .bar{flex-wrap:wrap;row-gap:6px}.bar .ic{width:42px;height:42px}
+ .bar p{flex:1 0 100%;font-size:15px;line-height:1.35}
+ #count{flex:1;font-size:14px}
  .sheet-g{gap:10px}.sheet-g b{font-size:15px;padding-inline:10px}.sheet-g small{padding-inline:10px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce) and (min-width:99999px){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}.reveal>*{opacity:1;transform:none}.net path{stroke-dashoffset:0}}
