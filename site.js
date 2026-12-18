@@ -441,29 +441,15 @@ addEventListener("pointerdown",e=>{
   s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-b.left-d/2}px;top:${e.clientY-b.top-d/2}px`;
   c.append(s); setTimeout(()=>s.remove(),700);
 },{passive:true});
-/* ---------- life: pointer tilt, count-up, scroll bar, reveals, the moving strip ---------- */
-if(matchMedia("(hover:hover) and (pointer:fine)").matches){
-  const glow=el("i","glow");document.body.append(glow);let gx=0,gf=0;
-  addEventListener("pointermove",e=>{if(gf)return;gf=requestAnimationFrame(()=>{gf=0;glow.style.transform=`translate3d(${e.clientX-200}px,${e.clientY-200}px,0)`})},{passive:true});
-  let f=0;
-  addEventListener("pointermove",e=>{
-    const c=e.target.closest&&e.target.closest(".tile,.card"); if(!c||f) return;
-    f=requestAnimationFrame(()=>{f=0;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
-      c.style.setProperty("--ry",(x*8).toFixed(2)+"deg");c.style.setProperty("--rx",(-y*8).toFixed(2)+"deg");
-      c.style.setProperty("--mx",(e.clientX-b.left).toFixed(0)+"px");c.style.setProperty("--my",(e.clientY-b.top).toFixed(0)+"px")});
-  },{passive:true});
-  // buttons lean a little toward the pointer
-  all(".acts .btn,.ways .way").forEach(b=>{
-    b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.setProperty("--tx",(((e.clientX-r.left)/r.width-.5)*12).toFixed(1)+"px");b.style.setProperty("--ty",(((e.clientY-r.top)/r.height-.5)*8).toFixed(1)+"px")},{passive:true});
-    b.addEventListener("pointerleave",()=>{b.style.removeProperty("--tx");b.style.removeProperty("--ty")});
-  });
-  const net=document.querySelector(".net"), hero=document.querySelector(".hero");
-  hero.addEventListener("pointermove",e=>{net.style.setProperty("--px",((e.clientX/innerWidth-.5)*-26).toFixed(1)+"px");net.style.setProperty("--py",((e.clientY/220-.5)*-10).toFixed(1)+"px")},{passive:true});
-}
+/* ---------- life: count-up, scroll bar, reveals, the moving strip ---------- */
 {
-  let f=0; const root=document.documentElement, nav=document.querySelector(".nav"), up=$("up"), ring2=up.querySelector(".prg");
-  const tick=()=>{f=0;const h=root.scrollHeight-innerHeight,p=h>0?Math.min(1,scrollY/h):0;root.style.setProperty("--p",p.toFixed(3));
-    nav.classList.toggle("up",scrollY>8); up.classList.toggle("show",scrollY>innerHeight*.8); ring2.style.strokeDashoffset=(125.7*(1-p)).toFixed(1)};
+  // only the bar and the ring change while scrolling, so the rest of the page is not restyled on every frame
+  let f=0, upOn=null, navOn=null, H=0; const root=document.documentElement, nav=document.querySelector(".nav"), bar=nav.querySelector(".bar-p"), up=$("up"), ring2=up.querySelector(".prg");
+  const size=()=>{H=root.scrollHeight-innerHeight};
+  const tick=()=>{f=0;if(!H)size();const p=H>0?Math.min(1,scrollY/H):0;bar.style.transform="scaleX("+p.toFixed(4)+")";
+    const n=scrollY>8,u=scrollY>innerHeight*.8; if(n!==navOn){navOn=n;nav.classList.toggle("up",n)} if(u!==upOn){upOn=u;up.classList.toggle("show",u)}
+    ring2.style.strokeDashoffset=(125.7*(1-p)).toFixed(1)};
+  addEventListener("resize",()=>{H=0},{passive:true}); if("ResizeObserver" in window) new ResizeObserver(()=>{H=0}).observe(document.body);
   addEventListener("scroll",()=>{if(!f)f=requestAnimationFrame(tick)},{passive:true}); tick();
   up.onclick=()=>scrollTo({top:0,behavior:calm.matches?"auto":"smooth"});
   if("IntersectionObserver" in window){const fl=document.querySelector(".float"),seen=new Set();
@@ -475,7 +461,7 @@ const watch=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)ret
   if(x.classList.contains("reveal")) x.classList.add("in");
   else if(x.dataset.num){ x.dataset.go=1; if(calm.matches){x.textContent=x.dataset.n;return} const n=+x.dataset.n,t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/1500);x.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0) }
   else if(x.dataset.count&&!calm.matches){const n=worksOf(x.dataset.count).length,t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/900),v=Math.max(1,Math.round(n*(1-Math.pow(1-k,3))));x.textContent=count(v);if(k<1)requestAnimationFrame(step)})(t0)}
-}),{threshold:.25});
+}),{rootMargin:"0px 0px -12% 0px"});  // a tall box (the order form) shows as soon as its top comes in
 all(".reveal,[data-count],[data-num]").forEach(e=>watch.observe(e));
 rise(all(".tile")); window.SD_OK=1;
 function belt(){
