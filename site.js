@@ -142,7 +142,7 @@ history.scrollRestoration="manual";
 addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a) fresh=!a.classList.contains("back")},true);
 addEventListener("popstate",()=>{if(box.open) shut()});
 addEventListener("hashchange",()=>{spots[now]=scrollY;go()});
-phone.onchange=()=>go(true);
+phone.onchange=()=>{go(true);if(typeof langLabel==="function")langLabel()};
 const calm={matches:false}; // the owner wants the motion on every device
 function go(keep){
   const id=location.hash.slice(1), stay=!CATS[id]&&!$("home").hidden;
@@ -190,51 +190,142 @@ if(!calm.matches) setInterval(()=>{
   wi=(wi+1)%b.length; b[wi].className="on";
 },2400);
 
-/* ---------- language, links, prices ---------- */
-function paint(first){
-  if(!first||lang==="en"){
-    document.documentElement.lang=lang; document.documentElement.dir=t("rtl","ltr");
-    all("[data-ar]").forEach(e=>e.textContent=e.dataset[lang]);
-    $("lang").textContent=t("English","العربية"); $("lang").lang=t("en","ar");
-  }
-  const links={whatsapp:wa(t("السلام عليكم، عايز أطلب تصميم","Hello, I would like to order a design")),facebook:CONTACT.facebook,instagram:CONTACT.instagram};
-  all("[data-link]").forEach(a=>{const u=links[a.dataset.link];a.hidden=!u;if(u)a.href=u});
-  $("tel").textContent="+"+num; $("insta").textContent=(CONTACT.instagram.match(/instagram\.com\/([^/?]+)/)||[])[1]||"";
-  all("[data-count]").forEach(e=>e.textContent=count(worksOf(e.dataset.count).length));
-  $("flinks").replaceChildren(...IDS.map(k=>link("",t(CATS[k][0],CATS[k][1]),"#"+k)));
-  $("otype").replaceChildren(...IDS.map(k=>{const b=el("button","ochip",t(CATS[k][0],CATS[k][1]));b.type="button";b.dataset.k=k;b.setAttribute("role","radio");b.setAttribute("aria-checked",String(k===pick));return b}));
-  all("[data-ph-ar]").forEach(e=>e.placeholder=e.dataset[lang==="ar"?"phAr":"phEn"]);
-  words();
-  $("sheet-g").replaceChildren(...IDS.map((k,i)=>{const a=link("","","#"+k),m=new Image();m.alt="";m.width=600;m.height=420;m.decoding="async";m.dataset.src=`img/home/${k}.webp`;
-    a.style.setProperty("--i",i);a.classList.toggle("on",k===now);a.append(m,el("b","",t(CATS[k][0],CATS[k][1])),el("small","",count(worksOf(k).length)));return a}));
-  if(!sheet.hidden) sheet.querySelectorAll("img[data-src]").forEach(m=>{m.src=m.dataset.src;m.removeAttribute("data-src")});
-  const made=WORKS.filter(w=>w.cat!=="team"), nums={designs:made.length,pages:made.filter(w=>!w.src).reduce((s,w)=>s+pagesOf(w).length,0),team:worksOf("team").length,cats:IDS.length};
-  all("[data-num]").forEach(e=>{e.dataset.n=nums[e.dataset.num];e.textContent=e.dataset.go||calm.matches||!pop?e.dataset.n:"0"});
-  for(const k of ["time","payment"]){const v=ORDER[k][lang]||ORDER[k].ar;$(k).textContent=v;$(k).parentNode.hidden=!v}
-  go(true);
+/* ---------- the order form: its boxes change with what they order, and it all goes in one WhatsApp message ---------- */
+// each type asks only what matters for it: pages for a paper, slides for a presentation, a size for a poster…
+const AR_EN=(a,e)=>[a,e];
+const SPEC={
+  team:[{id:"pieces",type:"multi",l:AR_EN("عايز إيه في الباكدج؟","What goes in the package?"),opts:[AR_EN("بوستر 80×200","Poster 80×200"),AR_EN("فلاير A4","A4 flyer"),AR_EN("بروشور","Brochure"),AR_EN("كارت شكر","Thank-you card"),AR_EN("فوتو بوينت","Photo point"),AR_EN("ستيكرات","Stickers"),AR_EN("علبة دوا","Medicine box"),AR_EN("بريزنتيشن","Presentation")],def:[0,1,2,3]}],
+  posters:[{id:"size",type:"choice",l:AR_EN("مقاس البوستر","Poster size"),opts:[AR_EN("80×200 سم","80×200 cm"),AR_EN("60×160 سم","60×160 cm"),AR_EN("100×200 سم","100×200 cm"),AR_EN("A1","A1"),AR_EN("A2","A2")],other:1,def:0},
+           {id:"count",type:"num",l:AR_EN("عدد البوسترات","How many posters"),def:1,min:1,max:20}],
+  flyers:[{id:"size",type:"choice",l:AR_EN("المقاس","Size"),opts:[AR_EN("A4","A4"),AR_EN("A5","A5")],other:1,def:0},
+          {id:"sides",type:"choice",l:AR_EN("الوشوش","Sides"),opts:[AR_EN("وش واحد","One side"),AR_EN("وش وضهر","Both sides")],def:0},
+          {id:"count",type:"num",l:AR_EN("عدد التصميمات","How many designs"),def:1,min:1,max:20}],
+  brochures:[{id:"fold",type:"choice",l:AR_EN("شكل البروشور","Brochure type"),opts:[AR_EN("ثلاثي (3 طيات)","Tri-fold"),AR_EN("ثنائي (طيتين)","Bi-fold")],other:1,def:0},
+             {id:"size",type:"choice",l:AR_EN("المقاس","Size"),opts:[AR_EN("A4","A4"),AR_EN("A3","A3")],def:0}],
+  cards:[{id:"kind",type:"choice",l:AR_EN("نوع الكروت","Card type"),opts:[AR_EN("كارت شكر","Thank-you card"),AR_EN("كارت شخصي","Business card"),AR_EN("ليبل","Label"),AR_EN("ستيكرات","Stickers"),AR_EN("كروت لعبة","Game cards")],other:1,def:0},
+         {id:"size",type:"choice",l:AR_EN("المقاس","Size"),opts:[AR_EN("A6","A6"),AR_EN("9×5 سم","9×5 cm"),AR_EN("A5","A5")],other:1,def:0},
+         {id:"count",type:"num",l:AR_EN("عدد التصميمات","How many designs"),def:1,min:1,max:50}],
+  boxes:[{id:"dims",type:"dims",l:AR_EN("مقاس العلبة بالسنتي (لو تعرفه)","Box size in cm (if you know it)"),ph:[AR_EN("الطول","Length"),AR_EN("العرض","Width"),AR_EN("الارتفاع","Height")]},
+         {id:"count",type:"num",l:AR_EN("عدد العلب","How many boxes"),def:1,min:1,max:20}],
+  slides:[{id:"count",type:"num",l:AR_EN("عدد السلايدات","Number of slides"),def:12,min:3,max:80,quick:[8,12,15,20]},
+          {id:"move",type:"choice",l:AR_EN("الانتقالات بين السلايدات","Slide transitions"),opts:[AR_EN("تحويل (Morph)","Morph"),AR_EN("عادية","Simple")],def:0},
+          {id:"lang",type:"choice",l:AR_EN("لغة البريزنتيشن","Language"),opts:[AR_EN("إنجليزي","English"),AR_EN("عربي","Arabic")],def:0}],
+  research:[{id:"count",type:"num",l:AR_EN("عدد الصفحات","Number of pages"),def:10,min:1,max:100,quick:[5,10,15,20]},
+            {id:"lang",type:"choice",l:AR_EN("لغة البحث","Language"),opts:[AR_EN("إنجليزي","English"),AR_EN("عربي","Arabic")],def:0},
+            {id:"cover",type:"choice",l:AR_EN("الغلاف","Cover"),opts:[AR_EN("غلاف باللوجوهات","Cover with logos"),AR_EN("من غير غلاف","No cover")],def:0}],
+  video:[{id:"len",type:"choice",l:AR_EN("مدة الفيديو","Length"),opts:[AR_EN("30 ثانية","30 seconds"),AR_EN("دقيقة","1 minute"),AR_EN("دقيقتين","2 minutes")],other:1,def:1},
+         {id:"shape",type:"choice",l:AR_EN("شكل الفيديو","Format"),opts:[AR_EN("عرضي 16:9","Landscape 16:9"),AR_EN("طولي (ريلز)","Vertical (reels)"),AR_EN("مربع","Square")],def:0}],
+  logos:[{id:"style",type:"choice",l:AR_EN("ستايل اللوجو","Logo style"),opts:[AR_EN("بسيط","Simple"),AR_EN("فخم","Elegant"),AR_EN("مرح","Playful")],def:0},
+         {id:"count",type:"num",l:AR_EN("عدد الأفكار","How many ideas"),def:2,min:1,max:6}]
+};
+// what the topic box asks for each type
+const TOPIC={logos:AR_EN("اسم البراند أو المشروع","Brand or project name")};
+const PH={team:"Hepatitis B",posters:AR_EN("التوعية بمرض السكر","Diabetes awareness"),flyers:"Dengue Fever",brochures:"Fosfomycin",cards:AR_EN("كارت شكر لدكتور المادة","A thank-you card for the lecturer"),boxes:AR_EN("علبة Januvia","A Januvia box"),slides:"Ion Chromatography",research:"Proteins",video:AR_EN("Ozempic في دقيقة","Ozempic in one minute"),logos:"KhodraLab"};
+const WHEN=[AR_EN("في أسرع وقت","As soon as possible"),AR_EN("خلال 3 أيام","Within 3 days"),AR_EN("خلال أسبوع","Within a week"),AR_EN("يوم معين","A set day")];
+const ICON={team:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',posters:'<rect x="7" y="2.5" width="10" height="19" rx="1.5"/><path d="M10 7h4M10 10.5h4"/>',flyers:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/>',
+  brochures:'<path d="M3 5.5 9 3l6 2.5L21 3v15.5L15 21l-6-2.5L3 21z"/><path d="M9 3v15.5M15 5.5V21"/>',cards:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10.5h6M7 14h4"/>',boxes:'<path d="m12 3 8 4v10l-8 4-8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/>',
+  slides:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/>',research:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',video:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z"/>',
+  logos:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6-4.5-4.1 6-.7z"/>'};
+const tt=p=>Array.isArray(p)?t(p[0],p[1]):p;
+const CHIP={team:AR_EN("شغل تيم كامل","Team package"),posters:AR_EN("بوستر","Poster"),flyers:AR_EN("فلاير","Flyer"),brochures:AR_EN("بروشور","Brochure"),cards:AR_EN("كروت أو ليبل","Cards"),boxes:AR_EN("علبة دوا","Box"),slides:AR_EN("بريزنتيشن","Slides"),research:AR_EN("بحث أو تقرير","Paper"),video:AR_EN("فيديو","Video"),logos:AR_EN("لوجو","Logo")};
+const DV={}; let when=-1;
+const valOf=(k,f)=>{const st=DV[k]||(DV[k]={});if(!(f.id in st))st[f.id]=f.type==="multi"?new Set(f.def):f.type==="dims"?["","",""]:f.def;return st[f.id]};
+function chipRow(opts,isOn,onPick,multi,small){
+  const row=el("div","ochips"+(small?" small":"")); row.setAttribute("role",multi?"group":"radiogroup");
+  opts.forEach((o,i)=>{const b=el("button","ochip",tt(o));b.type="button";b.setAttribute(multi?"aria-pressed":"aria-checked",String(isOn(i)));if(!multi)b.setAttribute("role","radio");b.onclick=()=>onPick(i);row.append(b)});
+  return row;
 }
-$("lang").onclick=()=>{lang=t("en","ar");try{localStorage.setItem("sd-lang",lang)}catch(e){}paint();fitName();navMore()};
-paint(true); if(location.hash.length>1&&!now) go();
-
-/* ---------- the order form: what they need, in one WhatsApp message ---------- */
-function setPick(k){pick=CATS[k]?k:"";all("#otype .ochip").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.k===pick)));$("otype").classList.remove("bad")}
-$("otype").addEventListener("click",e=>{const b=e.target.closest(".ochip");if(b)setPick(b.dataset.k===pick?"":b.dataset.k)});
+function fieldOf(k,f){
+  const box=el("div","ofield odf"), lab=el("span","olabel",tt(f.l)); box.append(lab); const st=DV[k]||(DV[k]={});
+  if(f.type==="num"){
+    const wrap=el("div","ostep"), dec=el("button","sb","−"), inc=el("button","sb","+"), inp=el("input");
+    dec.type=inc.type="button"; dec.setAttribute("aria-label",t("أقل","Fewer")); inc.setAttribute("aria-label",t("أكتر","More"));
+    inp.type="number"; inp.inputMode="numeric"; inp.min=f.min; inp.max=f.max; inp.value=valOf(k,f); inp.setAttribute("aria-label",tt(f.l));
+    const set=v=>{v=Math.max(f.min,Math.min(f.max,Math.round(+v||f.def)));st[f.id]=v;inp.value=v;wrap.classList.remove("bump");void wrap.offsetWidth;wrap.classList.add("bump");
+      box.querySelectorAll(".oq").forEach(q=>q.setAttribute("aria-pressed",String(+q.textContent===v)));summary()};
+    dec.onclick=()=>set(st[f.id]-1); inc.onclick=()=>set(st[f.id]+1); inp.onchange=()=>set(inp.value); inp.oninput=()=>{if(inp.value)st[f.id]=Math.max(f.min,Math.min(f.max,+inp.value));summary()};
+    wrap.append(dec,inp,inc); box.append(wrap);
+    if(f.quick){const q=el("div","oquick");f.quick.forEach(n=>{const b=el("button","oq",String(n));b.type="button";b.setAttribute("aria-pressed",String(n===valOf(k,f)));b.onclick=()=>set(n);q.append(b)});box.append(q)}
+  } else if(f.type==="choice"){
+    const opts=f.other?f.opts.concat([f.id==="size"?AR_EN("مقاس تاني","Another size"):AR_EN("حاجة تانية","Something else")]):f.opts;
+    const other=el("input","oother"); other.hidden=valOf(k,f)!=="other"; other.value=st[f.id+"_o"]||""; other.placeholder=t("اكتبه هنا","Write it here");
+    other.oninput=()=>{st[f.id+"_o"]=other.value;summary()};
+    const row=chipRow(opts,i=>(i===f.opts.length?"other":i)===valOf(k,f),i=>{st[f.id]=i===f.opts.length?"other":i;
+      row.querySelectorAll(".ochip").forEach((b,j)=>b.setAttribute("aria-checked",String(j===i)));other.hidden=st[f.id]!=="other";if(!other.hidden)other.focus();summary()});
+    box.append(row,other);
+  } else if(f.type==="multi"){
+    const set=valOf(k,f), row=chipRow(f.opts,i=>set.has(i),i=>{set.has(i)?set.delete(i):set.add(i);row.children[i].setAttribute("aria-pressed",String(set.has(i)));summary()},true);
+    box.append(row);
+  } else if(f.type==="dims"){
+    const v=valOf(k,f), wrap=el("div","odims");
+    f.ph.forEach((p,i)=>{const inp=el("input");inp.type="number";inp.inputMode="decimal";inp.min=0;inp.placeholder=tt(p);inp.setAttribute("aria-label",tt(p));inp.value=v[i];inp.oninput=()=>{v[i]=inp.value;summary()};
+      if(i)wrap.append(el("span","x","×"));wrap.append(inp)});
+    box.append(wrap);
+  }
+  return box;
+}
+function details(anim){
+  const box=$("odet");
+  if(!pick){box.replaceChildren(el("p","onone",t("👆 اختار نوع التصميم الأول، وهتظهرلك هنا الخانات اللي تخصه.","👆 Pick the design type first and its own boxes will show up here.")));box.classList.remove("on")}
+  else{box.replaceChildren(...SPEC[pick].map(f=>fieldOf(pick,f)));box.classList.add("on")}
+  if(anim){box.classList.remove("swap");void box.offsetWidth;box.classList.add("swap")}
+  $("otopic-l").textContent=pick&&TOPIC[pick]?tt(TOPIC[pick]):t("الموضوع","Topic");
+  $("otopic").placeholder=t("مثال: ","e.g. ")+tt(PH[pick]||"Hepatitis B");
+  summary();
+}
+function detLines(){
+  if(!pick) return [];
+  return SPEC[pick].flatMap(f=>{
+    const v=valOf(pick,f), lab="• "+tt(f.l).replace(/\s*\(.*\)$/,"")+": ";
+    if(f.type==="num") return [lab+v];
+    if(f.type==="choice"){ if(v==="other"){const o=(DV[pick][f.id+"_o"]||"").trim();return o?[lab+o]:[]} return [lab+tt(f.opts[v])] }
+    if(f.type==="multi") return v.size?[lab+[...v].sort((a,b)=>a-b).map(i=>tt(f.opts[i])).join(t("، ",", "))]:[];
+    if(f.type==="dims"){const d=v.map(x=>String(x).trim()).filter(Boolean);return d.length?[lab+v.map(x=>String(x).trim()||"?").join(" × ")+t(" سم"," cm")]:[]}
+    return [];
+  });
+}
+function whenText(){
+  if(when<0) return "";
+  if(when<3) return tt(WHEN[when]);
+  const d=$("odate").value; return d?new Date(d+"T12:00").toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{weekday:"long",day:"numeric",month:"long"}):"";
+}
+function message(name,topic){
+  const L=[t("السلام عليكم، عايز أطلب تصميم:","Hello, I would like to order a design:")];
+  if(name) L.push(t("• الاسم: ","• Name: ")+name);
+  if(pick) L.push(t("• النوع: ","• Type: ")+t(pick==="team"?CATS[pick][0]:CATS[pick][2].replace(/^اطلب\s+/,""),CATS[pick][1]));
+  if(topic) L.push("• "+(pick&&TOPIC[pick]?tt(TOPIC[pick]):t("الموضوع","Topic"))+": "+topic);
+  L.push(...detLines());
+  const w=whenText(); if(w) L.push(t("• ميعاد التسليم: ","• Deadline: ")+w);
+  const n=$("onote").value.trim(); if(n) L.push(t("• تفاصيل: ","• Details: ")+n);
+  return L.join("\n");
+}
+function summary(){
+  const v=id=>$(id).value.trim(), m=message(v("oname"),v("otopic"));$("osum").hidden=!pick;$("osum-t").textContent=m;
+  if(!$("oerr").hidden){const miss=[];if(!pick)miss.push(t("نوع التصميم","the design type"));if(!v("otopic"))miss.push(pick&&TOPIC[pick]?tt(TOPIC[pick]):t("الموضوع","the topic"));if(!v("oname"))miss.push(t("اسمك","your name"));
+    if(pick)$("otype").classList.remove("bad");
+    if(miss.length)$("oerr").textContent=t("ناقص: ","Please add: ")+miss.join(t("، ",", "));else $("oerr").hidden=true}
+}
+function setPick(k){
+  const was=pick; pick=CATS[k]?k:"";
+  all("#otype .ochip").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.k===pick)));$("otype").classList.remove("bad");
+  details(was!==pick);
+}
+function whenChips(){
+  $("owhen").replaceChildren(...chipRow(WHEN,i=>i===when,i=>{when=when===i?-1:i;whenChips();$("odate").hidden=when!==3;if(when===3)$("odate").focus();summary()},false,true).children);
+  $("odate").hidden=when!==3;
+}
+$("otype").addEventListener("click",e=>{const b=e.target.closest(".ochip");if(b&&b.dataset.k!==pick)setPick(b.dataset.k)});
 // "order" buttons in a section open the form with that section picked
 addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-pick]");if(!a)return;setPick(a.dataset.pick);const f=$("orderbox");f.classList.remove("flash");setTimeout(()=>f.classList.add("flash"),450)});
 function orderText(){
   const v=id=>$(id).value.trim(), name=v("oname"), topic=v("otopic"), miss=[];
   all("#oform .bad").forEach(x=>x.classList.remove("bad"));
   if(!pick){miss.push(t("نوع التصميم","the design type"));$("otype").classList.add("bad")}
+  if(!topic){miss.push(pick&&TOPIC[pick]?tt(TOPIC[pick]):t("الموضوع","the topic"));$("otopic").classList.add("bad")}
   if(!name){miss.push(t("اسمك","your name"));$("oname").classList.add("bad")}
-  if(!topic){miss.push(t("الموضوع","the topic"));$("otopic").classList.add("bad")}
   if(miss.length){$("oerr").textContent=t("ناقص: ","Please add: ")+miss.join(t("، ",", "));$("oerr").hidden=false;const first=$("oform").querySelector(".bad");if(first&&first.focus)first.focus({preventScroll:true});first&&first.scrollIntoView({block:"center",behavior:"smooth"});return ""}
   $("oerr").hidden=true;
-  const d=v("odate"), date=d?new Date(d+"T12:00").toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{weekday:"long",day:"numeric",month:"long"}):"";
-  const L=[t("السلام عليكم، عايز أطلب تصميم:","Hello, I would like to order a design:"),t("• الاسم: ","• Name: ")+name,t("• النوع: ","• Type: ")+t(pick==="team"?CATS[pick][0]:CATS[pick][2].replace(/^اطلب\s+/,""),CATS[pick][1]),t("• الموضوع: ","• Topic: ")+topic];
-  if(v("osize"))L.push(t("• المقاس أو العدد: ","• Size or count: ")+v("osize"));
-  if(date)L.push(t("• ميعاد التسليم: ","• Deadline: ")+date);
-  if(v("onote"))L.push(t("• تفاصيل: ","• Details: ")+v("onote"));
-  return L.join("\n");
+  return message(name,topic);
 }
 function hint(msg,withLinks){
   const h=$("ohint");h.replaceChildren(msg);
@@ -252,7 +343,36 @@ function copyOrder(m){
   else prompt(t("انسخ الطلب:","Copy the order:"),m);
 }
 $("ocopy").addEventListener("click",()=>{const m=orderText();if(m)copyOrder(m)});
-$("oform").addEventListener("input",e=>{if(e.target.classList.contains("bad")&&e.target.value.trim())e.target.classList.remove("bad")});
+$("oform").addEventListener("input",e=>{if(e.target.classList.contains("bad")&&e.target.value.trim())e.target.classList.remove("bad");summary()});
+/* ---------- language, links, prices ---------- */
+function langLabel(){$("lang").textContent=phone.matches?t("EN","عربي"):t("English","العربية");$("lang").setAttribute("aria-label",t("English","العربية"))}
+function paint(first){
+  if(!first||lang==="en"){
+    document.documentElement.lang=lang; document.documentElement.dir=t("rtl","ltr");
+    all("[data-ar]").forEach(e=>e.textContent=e.dataset[lang]);
+    $("lang").lang=t("en","ar");
+  }
+  langLabel();
+  const links={whatsapp:wa(t("السلام عليكم، عايز أطلب تصميم","Hello, I would like to order a design")),facebook:CONTACT.facebook,instagram:CONTACT.instagram};
+  all("[data-link]").forEach(a=>{const u=links[a.dataset.link];a.hidden=!u;if(u)a.href=u});
+  $("tel").textContent="+"+num; $("insta").textContent=(CONTACT.instagram.match(/instagram\.com\/([^/?]+)/)||[])[1]||"";
+  all("[data-count]").forEach(e=>e.textContent=count(worksOf(e.dataset.count).length));
+  $("flinks").replaceChildren(...IDS.map(k=>link("",t(CATS[k][0],CATS[k][1]),"#"+k)));
+  $("otype").replaceChildren(...IDS.map(k=>{const b=el("button","ochip");b.type="button";b.dataset.k=k;b.setAttribute("role","radio");b.setAttribute("aria-checked",String(k===pick));
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+'</svg>';b.append(el("span","",tt(CHIP[k])));return b}));
+  details(false); whenChips();
+  all("[data-ph-ar]").forEach(e=>e.placeholder=e.dataset[lang==="ar"?"phAr":"phEn"]);
+  words();
+  $("sheet-g").replaceChildren(...IDS.map((k,i)=>{const a=link("","","#"+k),m=new Image();m.alt="";m.width=600;m.height=420;m.decoding="async";m.dataset.src=`img/home/${k}.webp`;
+    a.style.setProperty("--i",i);a.classList.toggle("on",k===now);a.append(m,el("b","",t(CATS[k][0],CATS[k][1])),el("small","",count(worksOf(k).length)));return a}));
+  if(!sheet.hidden) sheet.querySelectorAll("img[data-src]").forEach(m=>{m.src=m.dataset.src;m.removeAttribute("data-src")});
+  const made=WORKS.filter(w=>w.cat!=="team"), nums={designs:made.length,pages:made.filter(w=>!w.src).reduce((s,w)=>s+pagesOf(w).length,0),team:worksOf("team").length,cats:IDS.length};
+  all("[data-num]").forEach(e=>{e.dataset.n=nums[e.dataset.num];e.textContent=e.dataset.go||calm.matches||!pop?e.dataset.n:"0"});
+  for(const k of ["time","payment"]){const v=ORDER[k][lang]||ORDER[k].ar;$(k).textContent=v;$(k).parentNode.hidden=!v}
+  go(true);
+}
+$("lang").onclick=()=>{lang=t("en","ar");try{localStorage.setItem("sd-lang",lang)}catch(e){}paint();fitName();navMore()};
+paint(true); if(location.hash.length>1&&!now) go();
 
 /* ---------- the name in the header always fits next to the logo ---------- */
 function fitName(){
@@ -262,12 +382,18 @@ function fitName(){
 }
 // the top bar fades at its end when some sections are out of sight, so it reads as a row you can slide
 function navMore(){const L=$("links");if(L)L.classList.toggle("more",L.scrollWidth>L.clientWidth+2&&L.scrollLeft===0)}
-fitName(); navMore(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{fitName();navMore()});
+function peek(){
+  const L=$("links"); if(!L||!phone.matches||L.scrollWidth<=L.clientWidth+2) return;
+  try{if(sessionStorage.getItem("sd-peek"))return;sessionStorage.setItem("sd-peek","1")}catch(e){}
+  const d=lang==="ar"?-1:1; let touched=false; L.addEventListener("pointerdown",()=>touched=true,{once:true});
+  setTimeout(()=>{if(touched)return;L.scrollBy({left:d*90,behavior:"smooth"});setTimeout(()=>{if(!touched)L.scrollBy({left:-d*90,behavior:"smooth"})},900)},1600);
+}
+fitName(); navMore(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{fitName();navMore();peek()}); else peek();
 addEventListener("resize",()=>{clearTimeout(fitName.t);fitName.t=setTimeout(()=>{fitName();navMore()},150)});
 $("links").addEventListener("scroll",()=>{const L=$("links");L.classList.toggle("more",L.scrollWidth-L.clientWidth-Math.abs(L.scrollLeft)>4)},{passive:true});
 
 addEventListener("pointerdown",e=>{
-  const c=e.target.closest&&e.target.closest(".btn,.tile,.card,.ask,.next,.ochip,.track button,.float"); if(!c) return;
+  const c=e.target.closest&&e.target.closest(".btn,.tile,.card,.ask,.next,.ochip,.track button,.float,.way,.sb,.oq"); if(!c) return;
   const b=c.getBoundingClientRect(), s=el("i","ripple"), d=Math.max(b.width,b.height)*2.2;
   s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-b.left-d/2}px;top:${e.clientY-b.top-d/2}px`;
   c.append(s); setTimeout(()=>s.remove(),700);
@@ -284,7 +410,7 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
       c.style.setProperty("--mx",(e.clientX-b.left).toFixed(0)+"px");c.style.setProperty("--my",(e.clientY-b.top).toFixed(0)+"px")});
   },{passive:true});
   // buttons lean a little toward the pointer
-  all(".acts .btn,.ways .btn").forEach(b=>{
+  all(".acts .btn,.ways .way").forEach(b=>{
     b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.setProperty("--tx",(((e.clientX-r.left)/r.width-.5)*12).toFixed(1)+"px");b.style.setProperty("--ty",(((e.clientY-r.top)/r.height-.5)*8).toFixed(1)+"px")},{passive:true});
     b.addEventListener("pointerleave",()=>{b.style.removeProperty("--tx");b.style.removeProperty("--ty")});
   });
@@ -297,6 +423,9 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
     nav.classList.toggle("up",scrollY>8); up.classList.toggle("show",scrollY>innerHeight*.8); ring2.style.strokeDashoffset=(125.7*(1-p)).toFixed(1)};
   addEventListener("scroll",()=>{if(!f)f=requestAnimationFrame(tick)},{passive:true}); tick();
   up.onclick=()=>scrollTo({top:0,behavior:calm.matches?"auto":"smooth"});
+  if("IntersectionObserver" in window){const fl=document.querySelector(".float"),seen=new Set();
+    const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));fl.classList.toggle("away",seen.size>0)},{threshold:.15});
+    document.querySelectorAll(".hero .acts,.talk,.foot,#orderbox").forEach(x=>io.observe(x))}
   up.setAttribute("aria-label",t("لأول الصفحة","Back to top"));
 }
 const watch=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const x=e.target;watch.unobserve(x);
