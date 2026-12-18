@@ -259,6 +259,8 @@ function belt(){
   fill("track",pick.filter((_,i)=>i%2===0)); fill("track2",pick.filter((_,i)=>i%2===1));
   // the strip only moves while it is on screen
   new IntersectionObserver(([e])=>document.querySelector(".reel").classList.toggle("off",!e.isIntersecting)).observe(document.querySelector(".reel"));
+  // the same for the header, the steps and the contact band: their loops rest off screen
+  if("IntersectionObserver" in window){const rest=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off",!e.isIntersecting)),{rootMargin:"80px 0px"});document.querySelectorAll(".hero,.how,.talk").forEach(x=>rest.observe(x))}
 }
 
 /* ---------- after the page is up: fetch the first covers of each section, so it opens at once ---------- */

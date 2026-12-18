@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <script>document.documentElement.className="js";setTimeout(function(){if(!window.SD_OK)document.documentElement.className=""},4000)</script>
 <link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
-<script src="content.js?v=1218130000" defer></script>
-<script src="site.js?v=1218130000" defer></script>
+<script src="content.js?v=1218150000" defer></script>
+<script src="site.js?v=1218150000" defer></script>
 <style>
 :root{--deep:#0d3437;--deep2:#14474a;--teal:#17706c;--gold:#d9a94f;--ink:#10292b;--soft:#4a6467;--page:#f1f6f5;--mist:#e2eeeb;--line:#d3e0de;color-scheme:light}
 @font-face{font-family:Alexandria;src:url(fonts/alexandria.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -395,6 +395,63 @@ html[dir=ltr] .bar .ic svg{transform:scaleX(-1)}
 #view img{cursor:zoom-in}
 #view video{width:min(1060px,100%);border-radius:10px;box-shadow:0 18px 40px -18px #000}
 @media(max-width:700px){.b1{width:420px;height:420px}.b2{width:380px;height:380px}.b3{display:none}.fi{transform:scale(.8)}#tip{display:none}.chip{font-size:12.5px;padding:5px 10px 5px 8px;bottom:8px;inset-inline-start:8px}}
+
+/* ===== round 3: lighter, smoother, more colour and shine ===== */
+:root{--ease:cubic-bezier(.22,.8,.24,1);--spring:cubic-bezier(.3,1.35,.5,1)}
+/* one easing everywhere */
+.reveal>*{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.ask,.next{transition:transform .35s var(--ease),background .35s var(--ease),color .3s,scale .2s var(--ease)}
+.steps li{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.chip{transition:transform .3s var(--ease),background .3s}
+.track button{transition:transform .4s var(--ease),scale .2s var(--ease)}
+.tile{transition:transform .4s var(--ease),box-shadow .35s var(--ease),scale .2s var(--ease)}
+.card{transition:transform .35s var(--ease),box-shadow .35s var(--ease),scale .2s var(--ease)}
+.btn{transition:transform .3s var(--ease),background .25s,border-color .25s,scale .2s var(--ease)}
+.tile img,.card .pic img{transition:transform .8s var(--ease)}
+/* a soft press on every tap */
+.tile:active,.card:active,.btn:active,.ask:active,.next:active,.track button:active,#prices a:active,.nums div:active,.steps li:active{scale:.97}
+/* loops rest while their part is off screen */
+.hero.off *,.hero.off::after,.reel.off *,.how.off *,.talk.off::before,.talk.off *{animation-play-state:paused!important}
+/* paint-free pulses (no shadow redraw each frame) */
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.top .btn.gold{animation:rise .6s both .15s}
+
+/* page tint behind everything, drawn once */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70vmax 45vmax at 100% 0,#d9ece8,#d9ece800 70%),radial-gradient(60vmax 45vmax at 0 100%,#f3e6c9,#f3e6c900 70%)}
+
+/* hero: colours that drift and blend where they meet */
+.hero{isolation:isolate;background:linear-gradient(160deg,#0d3437,#0f3d44 55%,#13304a)}
+.blob{mix-blend-mode:screen;opacity:.9}
+.hero::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,#1f8f8800,#1f8f8838 12%,#d9a94f2e 28%,#2b5c8f00 40%,#4fc0b633 58%,#2b5c8f30 72%,#1f8f8800);mix-blend-mode:screen;animation:spin 46s linear infinite;will-change:transform}
+.blob{z-index:-1}
+@media(max-width:700px){.b1{width:380px;height:380px;left:-120px;top:-150px}.b2{width:340px;height:340px;right:-110px;top:-90px}.b3{width:260px;height:260px;top:40%}}
+
+/* a light glint passes over each picture as it arrives, and again on hover */
+.tile picture::after,.pic::after,.nums div::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#fff0 35%,#ffffff70 48%,#fff6dd66 52%,#fff0 65%);transform:translateX(-130%)}
+.tile.in picture::after,.card.in .pic::after{animation:glint 1.3s var(--ease) calc(var(--d,0s) + .55s) both}
+.tile:hover picture::after,.card:hover .pic::after{animation:glint .9s var(--ease) both}
+.nums.in div::after{background:linear-gradient(105deg,#fff0 35%,#e3b55c55 50%,#fff0 65%);animation:glint 1.4s var(--ease) .5s both}
+.nums.in div:nth-child(2)::after{animation-delay:.65s}.nums.in div:nth-child(3)::after{animation-delay:.8s}.nums.in div:nth-child(4)::after{animation-delay:.95s}
+@keyframes glint{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+
+/* richer, brand-matched colour */
+.gold{background:linear-gradient(135deg,#ecca7c,#d9a94f 50%,#c4903a)}
+.gold:hover{background:linear-gradient(135deg,#f3d692,#e3b55c 50%,#cf9a44)}
+.line:hover{background:linear-gradient(135deg,#17706c55,#2b5c8f44)}
+.nums div{background:linear-gradient(145deg,#0d3437,#17706c 62%,#1d4a6e)}
+.nums div::before{background:radial-gradient(closest-side,#e3b55c40,#e3b55c00)}
+.steps li::before{background:linear-gradient(140deg,#0d3437,#17706c);box-shadow:0 0 0 4px #d9a94f33}
+.steps li{background:linear-gradient(160deg,#fff,#f6faf9 60%,#fbf5e8)}
+.how h2::after,.reel h2::after,.talk h2::after,.top h1::after{background:linear-gradient(90deg,#d9a94f,#f3d38c,#4fc0b6)}
+.bar-p{background:linear-gradient(90deg,#4fc0b6,#d9a94f,#f3d38c)}
+.ask{background:linear-gradient(140deg,#e2eeeb,#eef3e6 55%,#f4ead3)}
+.ask:hover span{background:linear-gradient(135deg,#17706c,#2b5c8f)}
+.next:hover{background:linear-gradient(120deg,#0d3437,#17706c 70%,#1d4a6e)}
+footer span{background:linear-gradient(100deg,#c98f2c,#f3d38c 45%,#e3b55c);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer span+span{background-image:linear-gradient(100deg,#2fa69c,#9ff0e6 45%,#4fc0b6)}
+.talk::before{background:linear-gradient(100deg,#0d3437,#17706c 25%,#1d4a6e 50%,#15585e 75%,#0d3437)}
+.talk::after{content:"";position:absolute;z-index:-1;width:420px;height:420px;inset-block-start:-160px;inset-inline-end:-120px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#d9a94f55,#d9a94f00);mix-blend-mode:screen;animation:wander 15s ease-in-out infinite alternate}
+.talk.off::after{animation-play-state:paused}
 </style>
 </head>
 <body>
