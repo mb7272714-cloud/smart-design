@@ -201,6 +201,7 @@ function paint(first){
   all("[data-link]").forEach(a=>{const u=links[a.dataset.link];a.hidden=!u;if(u)a.href=u});
   $("tel").textContent="+"+num; $("insta").textContent=(CONTACT.instagram.match(/instagram\.com\/([^/?]+)/)||[])[1]||"";
   all("[data-count]").forEach(e=>e.textContent=count(worksOf(e.dataset.count).length));
+  $("flinks").replaceChildren(...IDS.map(k=>link("",t(CATS[k][0],CATS[k][1]),"#"+k)));
   $("otype").replaceChildren(...IDS.map(k=>{const b=el("button","ochip",t(CATS[k][0],CATS[k][1]));b.type="button";b.dataset.k=k;b.setAttribute("role","radio");b.setAttribute("aria-checked",String(k===pick));return b}));
   all("[data-ph-ar]").forEach(e=>e.placeholder=e.dataset[lang==="ar"?"phAr":"phEn"]);
   words();
@@ -212,7 +213,7 @@ function paint(first){
   for(const k of ["time","payment"]){const v=ORDER[k][lang]||ORDER[k].ar;$(k).textContent=v;$(k).parentNode.hidden=!v}
   go(true);
 }
-$("lang").onclick=()=>{lang=t("en","ar");try{localStorage.setItem("sd-lang",lang)}catch(e){}paint();fitName()};
+$("lang").onclick=()=>{lang=t("en","ar");try{localStorage.setItem("sd-lang",lang)}catch(e){}paint();fitName();navMore()};
 paint(true); if(location.hash.length>1&&!now) go();
 
 /* ---------- the order form: what they need, in one WhatsApp message ---------- */
@@ -259,8 +260,11 @@ function fitName(){
   h.style.fontSize=""; const fs=parseFloat(getComputedStyle(h).fontSize), cw=h.clientWidth, sw=h.scrollWidth;
   if(cw&&sw>cw+1) h.style.fontSize=(fs*cw/sw*.98).toFixed(2)+"px";
 }
-fitName(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitName);
-addEventListener("resize",()=>{clearTimeout(fitName.t);fitName.t=setTimeout(fitName,150)});
+// the top bar fades at its end when some sections are out of sight, so it reads as a row you can slide
+function navMore(){const L=$("links");if(L)L.classList.toggle("more",L.scrollWidth>L.clientWidth+2&&L.scrollLeft===0)}
+fitName(); navMore(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{fitName();navMore()});
+addEventListener("resize",()=>{clearTimeout(fitName.t);fitName.t=setTimeout(()=>{fitName();navMore()},150)});
+$("links").addEventListener("scroll",()=>{const L=$("links");L.classList.toggle("more",L.scrollWidth-L.clientWidth-Math.abs(L.scrollLeft)>4)},{passive:true});
 
 addEventListener("pointerdown",e=>{
   const c=e.target.closest&&e.target.closest(".btn,.tile,.card,.ask,.next,.ochip,.track button,.float"); if(!c) return;

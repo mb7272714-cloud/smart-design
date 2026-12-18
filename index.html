@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <script>document.documentElement.className="js";setTimeout(function(){if(!window.SD_OK)document.documentElement.className=""},4000)</script>
 <link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
-<script src="content.js?v=1218200000" defer></script>
-<script src="site.js?v=1218200000" defer></script>
+<script src="content.js?v=1218210000" defer></script>
+<script src="site.js?v=1218210000" defer></script>
 <style>
 :root{--deep:#0d3437;--deep2:#14474a;--teal:#17706c;--gold:#d9a94f;--ink:#10292b;--soft:#4a6467;--page:#f1f6f5;--mist:#e2eeeb;--line:#d3e0de;color-scheme:light}
 @font-face{font-family:Alexandria;src:url(fonts/alexandria.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -551,6 +551,76 @@ footer{background:linear-gradient(90deg,#0a2a2d,#0e3a40 50%,#122f47);border-top:
   .acts{width:100%;margin-top:4px}
 }
 @media(min-width:701px) and (max-width:1180px){.hero h1{font-size:min(clamp(42px,5.2vw,74px),calc(3.5vw + 12px))}}
+
+/* ===== professional finish: one calm rhythm, centred header, quieter loops ===== */
+/* header: logo, name, line and buttons stacked in the middle on every screen */
+.hero .wrap{flex-direction:column;align-items:center;text-align:center;gap:10px;padding-block:28px 34px}
+.hero .ring{margin-inline:auto}
+.hero .mark{width:clamp(96px,11vw,148px)}
+.name{flex:none;width:100%;max-width:980px}
+.hero h1,[dir=rtl] .hero h1{text-align:center}
+.hero .name p{text-align:center}
+.hero .name>p:first-of-type{font-size:clamp(17px,1.7vw,22px)}
+.acts{flex-direction:row;justify-content:center;width:auto;margin:10px 0 0;gap:12px}
+.acts .btn{min-width:200px}
+.fi{opacity:.22;animation-duration:10s,1s}
+.ring::before{animation-duration:5s}
+.orbit{animation-duration:16s}
+@media(max-width:700px){.hero .wrap{gap:8px;padding-block:16px 18px}.acts{width:100%;margin-top:6px}.acts .btn{min-width:0}}
+/* top bar: a clear way to order on wide screens */
+.navcta{display:none}
+@media(min-width:1001px){#links a{padding-inline:8px;font-size:14.5px}}
+@media(min-width:1001px) and (max-width:1279px){#links a{padding-inline:6px;font-size:14px}}
+@media(min-width:1280px){.navcta{display:inline-flex;align-items:center;flex:none;min-height:40px;padding:4px 18px;margin-inline-start:8px;border-radius:999px;background:linear-gradient(135deg,#e3b55c,#c98f2c);color:#10292b;font-weight:700;font-size:15px;text-decoration:none;transition:filter .2s,transform .3s var(--ease)}.navcta:hover{filter:brightness(1.08);transform:translateY(-1px)}}
+/* numbers: one clean panel instead of four boxes */
+.stats{padding-top:44px}
+.nums{gap:0;border-radius:20px;background:#fff;box-shadow:0 1px 0 #d9a94f40,0 18px 36px -26px #0d3437;overflow:hidden}
+.nums div,.nums div:hover{background:none;transform:none;border-radius:0;padding:24px 14px 22px;color:var(--ink)}
+.nums div::before,.nums div::after,.nums.in div::after{display:none}
+.nums div+div{border-inline-start:1px solid var(--line)}
+.nums b{background:linear-gradient(135deg,#0d3437,#17706c 60%,#c98f2c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nums span{color:var(--soft);font-size:15.5px}
+@media(max-width:700px){.nums div+div{border-inline-start:0}.nums div:nth-child(2n){border-inline-start:1px solid var(--line)}.nums div:nth-child(n+3){border-top:1px solid var(--line)}.nums div{padding:18px 10px 16px}}
+/* pictures shine only when you point at them */
+.tile picture::after,.pic::after{animation:none}
+/* steps rest once they have appeared */
+.steps.in li::before{animation:none}
+/* how to order: the steps beside the form on wide screens */
+.howgrid{margin-top:22px}
+.howside .steps{margin-top:0}
+@media(min-width:1001px){
+  .howgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+  .howside .steps{grid-template-columns:minmax(0,1fr);gap:14px;position:relative}
+  .howside .steps::before{content:"";position:absolute;inset-inline-start:44px;top:40px;bottom:40px;width:2px;background:linear-gradient(#17706c,#d9a94f);opacity:.35}
+  .howside .steps li{position:relative}
+  .orderbox{margin-top:0;position:sticky;top:76px}
+}
+/* one rhythm for the big bands */
+.how{padding-block:72px 76px}
+.reel{padding-block:64px 60px}
+@media(max-width:700px){.how{padding-block:44px 48px}.reel{padding-block:40px 36px}}
+/* footer */
+footer.foot{padding:44px 0 28px;text-align:start;font:inherit;color:#cfe2df;background:linear-gradient(160deg,#0a2a2d,#0e3a40 55%,#122f47);border-top:1px solid #d9a94f55}
+.foot .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px 40px;align-items:center}
+.fbrand{display:flex;align-items:center;gap:14px}
+.fbrand img{width:64px;height:64px;filter:drop-shadow(0 0 14px #d9a94f55)}
+.fbrand b{display:block;font:700 24px/1.2 Cinzel,Georgia,serif}
+.fbrand p{margin-top:4px;font-size:15px;color:#9fc0bc}
+.flinks{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 18px}
+.flinks a{color:#dcebe9;text-decoration:none;font-size:15px;padding-block:4px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.flinks a:hover{color:#f3d38c;border-color:#d9a94f88}
+.fbottom{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid #ffffff1a}
+.fbottom small{font-size:14px;color:#8fb3ae;direction:ltr}
+.fways{display:flex;gap:10px}
+.fways a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff33;color:#dcebe9;transition:background .2s,color .2s,border-color .2s}
+.fways a:hover{background:#d9a94f;border-color:#d9a94f;color:#10292b}
+.fways svg{width:19px;height:19px}
+@media(max-width:700px){footer.foot{padding:34px 0 96px}.foot .wrap{grid-template-columns:minmax(0,1fr);gap:18px}.flinks{justify-content:flex-start;gap:4px 14px}.flinks a{font-size:14.5px}}
+
+html[dir=ltr] .navcta{display:none}
+[dir=rtl] #links.more{-webkit-mask:linear-gradient(to right,transparent,#000 44px);mask:linear-gradient(to right,transparent,#000 44px)}
+[dir=ltr] #links.more{-webkit-mask:linear-gradient(to left,transparent,#000 44px);mask:linear-gradient(to left,transparent,#000 44px)}
+footer.foot{padding-bottom:92px}
 </style>
 </head>
 <body>
@@ -559,6 +629,7 @@ footer{background:linear-gradient(90deg,#0a2a2d,#0e3a40 50%,#122f47);border-top:
 <nav class="nav"><i class="bar-p" aria-hidden="true"></i><div class="wrap">
   <a class="me" href="#" aria-label="Smart Design"><img src="img/logo-small.webp" width="44" height="44" alt=""></a>
   <div id="links"><a href="#team" data-ar="شغل تيم كامل" data-en="Full team packages">شغل تيم كامل</a><a href="#posters" data-ar="بوسترات" data-en="Posters">بوسترات</a><a href="#flyers" data-ar="فلاير A4" data-en="A4 flyers">فلاير A4</a><a href="#brochures" data-ar="بروشورات" data-en="Brochures">بروشورات</a><a href="#cards" data-ar="كروت وليبل" data-en="Cards and labels">كروت وليبل</a><a href="#boxes" data-ar="علب الأدوية" data-en="Medicine boxes">علب الأدوية</a><a href="#slides" data-ar="بريزنتيشن" data-en="Presentations">بريزنتيشن</a><a href="#research" data-ar="أبحاث وتقارير" data-en="Papers and reports">أبحاث وتقارير</a><a href="#video" data-ar="فيديوهات" data-en="Videos">فيديوهات</a><a href="#logos" data-ar="لوجوهات" data-en="Logos">لوجوهات</a></div>
+  <a class="navcta" href="#order"><span data-ar="اطلب تصميمك" data-en="Order a design">اطلب تصميمك</span></a>
   <button id="menu" type="button" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg><span data-ar="الأقسام" data-en="Sections">الأقسام</span></button>
   <button id="lang" type="button" lang="en">English</button>
 </div></nav>
@@ -601,14 +672,16 @@ footer{background:linear-gradient(90deg,#0a2a2d,#0e3a40 50%,#122f47);border-top:
 
   <section class="how" id="order"><div class="wrap">
     <h2 class="pop-h" data-ar="طريقة الطلب" data-en="How to order">طريقة الطلب</h2>
+    <div class="howgrid"><div class="howside">
     <ol class="steps reveal icons">
-      <li><h3 data-ar="ابعت المطلوب" data-en="Send the brief">ابعت المطلوب</h3><p data-ar="على واتساب: الموضوع أو المحتوى، والمقاس، وميعاد التسليم." data-en="On WhatsApp: the topic or content, the size and your deadline.">على واتساب: الموضوع أو المحتوى، والمقاس، وميعاد التسليم.</p></li>
+      <li><h3 data-ar="ابعت المطلوب" data-en="Send the brief">ابعت المطلوب</h3><p data-ar="اكتب طلبك في الفورم أو ابعته على واتساب: الموضوع، والمقاس، وميعاد التسليم." data-en="Fill in the form or send it on WhatsApp: the topic, the size and your deadline.">اكتب طلبك في الفورم أو ابعته على واتساب: الموضوع، والمقاس، وميعاد التسليم.</p></li>
       <li><h3 data-ar="نتفق على السعر" data-en="Agree on the price">نتفق على السعر</h3><p data-ar="نرد عليك بالسعر والمدة قبل ما نبدأ." data-en="We reply with the price and the time before we start.">نرد عليك بالسعر والمدة قبل ما نبدأ.</p></li>
       <li><h3 data-ar="استلم التصميم" data-en="Get your design">استلم التصميم</h3><p data-ar="تراجع التصميم، وبعدها نبعتلك الملف النهائي." data-en="You review the design, then we send the final file.">تراجع التصميم، وبعدها نبعتلك الملف النهائي.</p></li>
     </ol>
     <div class="facts">
       <p hidden><b data-ar="مدة التسليم:" data-en="Delivery time:">مدة التسليم:</b><span id="time"></span></p>
       <p hidden><b data-ar="طريقة الدفع:" data-en="Payment:">طريقة الدفع:</b><span id="payment"></span></p>
+    </div>
     </div>
     <div class="orderbox reveal" id="orderbox">
       <h3 class="sub" data-ar="اكتب طلبك" data-en="Write your order">اكتب طلبك</h3>
@@ -632,6 +705,7 @@ footer{background:linear-gradient(90deg,#0a2a2d,#0e3a40 50%,#122f47);border-top:
         <p class="ohint" id="ohint" role="status" hidden></p>
       </form>
     </div>
+    </div>
   </div></section>
 </div>
 <div id="section" hidden></div>
@@ -648,7 +722,15 @@ footer{background:linear-gradient(90deg,#0a2a2d,#0e3a40 50%,#122f47);border-top:
     <a class="btn line" data-link="instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span data-ar="انستجرام" data-en="Instagram">انستجرام</span><small id="insta"></small></a>
   </div>
 </div></div>
-<footer><span>Smart</span> <span>Design</span></footer>
+<footer class="foot"><div class="wrap">
+  <div class="fbrand"><img src="img/logo.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><div><b><span>Smart</span> <span>Design</span></b><p data-ar="المطلوب عليك، والتصميم علينا." data-en="Your task, our design.">المطلوب عليك، والتصميم علينا.</p></div></div>
+  <nav class="flinks" id="flinks" aria-label="Smart Design"></nav>
+  <div class="fbottom"><small>© 2026 Smart Design</small><div class="fways">
+    <a data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></a>
+    <a data-link="facebook" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.6V7c0-.7.4-1 1-1h2V2.5h-2.8C10.9 2.5 10 4.4 10 6.8v1.8H7.5V12H10v9.5h4V12h2.8l.5-3.4Z"/></svg></a>
+    <a data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a>
+  </div></div>
+</div></footer>
 <a class="float" data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></a>
 
 <button id="up" type="button" aria-label="Top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="trk" cx="24" cy="24" r="20"/><circle class="prg" cx="24" cy="24" r="20"/><path d="M24 31V17m-7 7 7-7 7 7"/></svg></button>
