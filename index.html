@@ -12,8 +12,8 @@
 <link rel="icon" href="img/logo-small.webp">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
-<script src="content.js?v=1218112000" defer></script>
-<script src="site.js?v=1218112000" defer></script>
+<script src="content.js?v=1218114504" defer></script>
+<script src="site.js?v=1218114504" defer></script>
 <style>
 :root{--deep:#0d3437;--deep2:#14474a;--teal:#17706c;--gold:#d9a94f;--ink:#10292b;--soft:#4a6467;--page:#f1f6f5;--mist:#e2eeeb;--line:#d3e0de;color-scheme:light}
 @font-face{font-family:Alexandria;src:url(fonts/alexandria.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -235,7 +235,57 @@ dialog[open] .bar{animation:rise .4s both}
 @keyframes vt-out{to{opacity:0;transform:translateY(-12px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(18px)}}
 @media(max-width:700px){.track button{height:160px}.reel{padding-top:38px}.belt{margin-top:16px}.belt.back{margin-top:12px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}.reveal>*{opacity:1;transform:none}.net path{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce) and (min-width:99999px){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}.reveal>*{opacity:1;transform:none}.net path{stroke-dashoffset:0}}
+
+/* ---------- more life ---------- */
+.blob{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+.b1{width:620px;height:620px;left:-140px;top:-260px;background:radial-gradient(closest-side,#1f8f88,#1f8f8800);animation:wander 16s ease-in-out infinite alternate}
+.b2{width:560px;height:560px;right:-120px;top:-180px;background:radial-gradient(closest-side,#2b5c8f,#2b5c8f00);animation:wander 19s ease-in-out -6s infinite alternate-reverse}
+.b3{width:420px;height:420px;left:42%;top:-120px;background:radial-gradient(closest-side,#8a6a2e,#8a6a2e00);animation:wander 14s ease-in-out -3s infinite alternate}
+@keyframes wander{0%{transform:translate(0,0) scale(1)}50%{transform:translate(90px,50px) scale(1.15)}100%{transform:translate(-60px,90px) scale(.92)}}
+.float-icons{position:absolute;inset:0;pointer-events:none}
+.fi{position:absolute;fill:none;stroke:#e3b55c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.5;animation:bob 6s ease-in-out infinite alternate,fadein 1s both;animation-delay:calc(var(--d)*-1),calc(var(--k)*90ms + .6s)}
+.fi:nth-child(2n){stroke:#5fd0c5}.fi:nth-child(3n){stroke:#9fc6ff}
+@keyframes bob{0%{transform:translateY(0) rotate(-10deg)}100%{transform:translateY(-22px) rotate(12deg)}}
+.hero h1 span{background:linear-gradient(100deg,#c98f2c,#f3d38c 35%,#e3b55c 55%,#c98f2c);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .8s cubic-bezier(.2,.8,.2,1) both .25s,shine 5s linear 1.2s infinite}
+.hero h1 span+span{background-image:linear-gradient(100deg,#2fa69c,#9ff0e6 35%,#4fc0b6 55%,#2fa69c);animation-delay:.4s,1.6s}
+@keyframes shine{to{background-position:-250% 0}}
+.orbit{position:absolute;inset:-10%;border-radius:50%;animation:spin 9s linear infinite;pointer-events:none}
+.orbit b{position:absolute;width:10px;height:10px;border-radius:50%;background:#e3b55c;top:50%;left:-5px;margin-top:-5px;box-shadow:0 0 12px #e3b55c}
+.orbit b:nth-child(2){left:auto;right:-4px;width:7px;height:7px;background:#5fd0c5;box-shadow:0 0 12px #5fd0c5}
+.orbit b:nth-child(3){top:-3px;left:50%;width:6px;height:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tile,.card{position:relative;isolation:isolate}
+.tile::after,.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;background:conic-gradient(from var(--a,0deg),#e3b55c,#4fc0b6,#2b5c8f,#e3b55c);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+.tile:hover::after,.card:hover::after{opacity:1;animation:turn 3s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes turn{to{--a:360deg}}
+.tile:hover,.card:hover{box-shadow:0 18px 34px -16px #0d3437}
+.chip{position:absolute;inset-inline-start:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:30px;background:#0d3437;color:#fff;font-size:13.5px;font-weight:700;line-height:1;box-shadow:0 4px 12px -4px #0d3437;transition:transform .3s,background .3s}
+.chip svg{width:17px;height:17px;flex:none}
+.play-chip{background:var(--gold);color:#1d1503;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.card:hover .chip{transform:translateY(-3px);background:var(--teal)}.card:hover .play-chip{background:#e6bd6f}
+.play{animation:nudge 2s ease-in-out infinite}
+.ripple{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#ffffffb0,#ffffff00);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none;z-index:3}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.track button,#prices a,.ask,.next{position:relative;overflow:hidden}
+.glow{position:fixed;left:0;top:0;width:400px;height:400px;border-radius:50%;background:radial-gradient(closest-side,#e3b55c22,#e3b55c00);pointer-events:none;z-index:9;will-change:transform;mix-blend-mode:normal}
+.icons li::before{background:linear-gradient(135deg,var(--deep),var(--teal))}
+.steps li{transition:transform .3s,box-shadow .3s}.steps li:hover{transform:translateY(-5px);box-shadow:0 14px 26px -16px #0d3437}
+.steps.in li::before{animation:pulse 2.6s ease-in-out 1.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #d9a94f80}50%{box-shadow:0 0 0 10px #d9a94f00}}
+.top{position:relative;overflow:hidden;isolation:isolate}.top::before,.talk::before{content:"";position:absolute;inset:0 -100% 0 0;z-index:-1;background:linear-gradient(100deg,#0d3437,#15585e 25%,#1d3f66 50%,#15585e 75%,#0d3437);animation:sweep 14s ease-in-out infinite alternate;will-change:transform}
+.top .wrap{position:relative}
+@keyframes sweep{to{transform:translateX(-50%)}}[dir=ltr] .top::before,[dir=ltr] .talk::before{inset:0 0 0 -100%}
+.talk{position:relative;overflow:hidden;isolation:isolate}
+.how h2,.reel h2{background:linear-gradient(90deg,var(--ink),var(--teal),var(--ink));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.4s ease-out 1 both}
+#tip{flex:none;color:#b9d3d0;font-size:13.5px}
+#view.zoom{justify-items:start;overflow:auto}
+#view.zoom img{width:auto!important;max-width:none;cursor:zoom-out;min-width:100%}
+#view img{cursor:zoom-in}
+#view video{width:min(1060px,100%);border-radius:10px;box-shadow:0 18px 40px -18px #000}
+@media(max-width:700px){.b1{width:420px;height:420px}.b2{width:380px;height:380px}.b3{display:none}.fi{transform:scale(.8)}#tip{display:none}.chip{font-size:12.5px;padding:5px 10px 5px 8px;bottom:8px;inset-inline-start:8px}}
 </style>
 </head>
 <body>
@@ -243,14 +293,14 @@ dialog[open] .bar{animation:rise .4s both}
 
 <nav class="nav"><i class="bar-p" aria-hidden="true"></i><div class="wrap">
   <a class="me" href="#" aria-label="Smart Design"><img src="img/logo-small.webp" width="44" height="44" alt=""></a>
-  <div id="links"><a href="#team" data-ar="شغل تيم كامل" data-en="Full team packages">شغل تيم كامل</a><a href="#posters" data-ar="بوسترات ورول أب" data-en="Posters and roll-ups">بوسترات ورول أب</a><a href="#flyers" data-ar="فلايرات" data-en="Flyers">فلايرات</a><a href="#brochures" data-ar="بروشورات" data-en="Brochures">بروشورات</a><a href="#cards" data-ar="كروت وليبل" data-en="Cards and labels">كروت وليبل</a><a href="#boxes" data-ar="علب الأدوية" data-en="Medicine boxes">علب الأدوية</a><a href="#slides" data-ar="بريزنتيشن" data-en="Presentations">بريزنتيشن</a><a href="#research" data-ar="أبحاث وتقارير" data-en="Papers and reports">أبحاث وتقارير</a><a href="#video" data-ar="فيديوهات" data-en="Videos">فيديوهات</a><a href="#logos" data-ar="لوجوهات" data-en="Logos">لوجوهات</a></div>
+  <div id="links"><a href="#team" data-ar="شغل تيم كامل" data-en="Full team packages">شغل تيم كامل</a><a href="#posters" data-ar="بوسترات" data-en="Posters">بوسترات</a><a href="#flyers" data-ar="فلاير A4" data-en="A4 flyers">فلاير A4</a><a href="#brochures" data-ar="بروشورات" data-en="Brochures">بروشورات</a><a href="#cards" data-ar="كروت وليبل" data-en="Cards and labels">كروت وليبل</a><a href="#boxes" data-ar="علب الأدوية" data-en="Medicine boxes">علب الأدوية</a><a href="#slides" data-ar="بريزنتيشن" data-en="Presentations">بريزنتيشن</a><a href="#research" data-ar="أبحاث وتقارير" data-en="Papers and reports">أبحاث وتقارير</a><a href="#video" data-ar="فيديوهات" data-en="Videos">فيديوهات</a><a href="#logos" data-ar="لوجوهات" data-en="Logos">لوجوهات</a></div>
   <button id="lang" type="button" lang="en">English</button>
 </div></nav>
 
 <main>
 <div id="home">
-  <header class="hero"><svg class="net" viewBox="0 0 1370 220" aria-hidden="true"><g class="lines"><path pathLength="1" d="M40 150L130 60" style="--i:0"/><path pathLength="1" d="M130 60L250 120" style="--i:1"/><path pathLength="1" d="M250 120L330 30" style="--i:2"/><path pathLength="1" d="M330 30L440 100" style="--i:3"/><path pathLength="1" d="M440 100L560 40" style="--i:4"/><path pathLength="1" d="M560 40L640 140" style="--i:5"/><path pathLength="1" d="M640 140L780 70" style="--i:6"/><path pathLength="1" d="M780 70L880 130" style="--i:7"/><path pathLength="1" d="M880 130L1000 36" style="--i:8"/><path pathLength="1" d="M1000 36L1110 110" style="--i:9"/><path pathLength="1" d="M1110 110L1230 50" style="--i:10"/><path pathLength="1" d="M1230 50L1330 140" style="--i:11"/><path pathLength="1" d="M130 60L330 30" style="--i:12"/><path pathLength="1" d="M330 30L560 40" style="--i:13"/><path pathLength="1" d="M560 40L780 70" style="--i:14"/><path pathLength="1" d="M780 70L1000 36" style="--i:15"/><path pathLength="1" d="M1000 36L1230 50" style="--i:16"/><path pathLength="1" d="M40 150L250 120" style="--i:17"/><path pathLength="1" d="M250 120L300 190" style="--i:18"/><path pathLength="1" d="M300 190L440 100" style="--i:19"/><path pathLength="1" d="M440 100L640 140" style="--i:20"/><path pathLength="1" d="M640 140L720 195" style="--i:21"/><path pathLength="1" d="M720 195L880 130" style="--i:22"/><path pathLength="1" d="M880 130L1060 190" style="--i:23"/><path pathLength="1" d="M1060 190L1110 110" style="--i:24"/><path pathLength="1" d="M40 150L300 190" style="--i:25"/><path pathLength="1" d="M300 190L640 140" style="--i:26"/><path pathLength="1" d="M720 195L780 70" style="--i:27"/><path pathLength="1" d="M1060 190L1330 140" style="--i:28"/><path pathLength="1" d="M880 130L1110 110" style="--i:29"/></g><g class="dots"><circle cx="40" cy="150" r="4.5" style="--i:0"/><circle cx="130" cy="60" r="3" style="--i:1"/><circle cx="250" cy="120" r="3" style="--i:2"/><circle cx="330" cy="30" r="4.5" style="--i:3"/><circle cx="440" cy="100" r="3" style="--i:4"/><circle cx="560" cy="40" r="3" style="--i:5"/><circle cx="640" cy="140" r="4.5" style="--i:6"/><circle cx="780" cy="70" r="3" style="--i:7"/><circle cx="880" cy="130" r="3" style="--i:8"/><circle cx="1000" cy="36" r="4.5" style="--i:9"/><circle cx="1110" cy="110" r="3" style="--i:10"/><circle cx="1230" cy="50" r="3" style="--i:11"/><circle cx="1330" cy="140" r="4.5" style="--i:12"/><circle cx="300" cy="190" r="3" style="--i:13"/><circle cx="720" cy="195" r="3" style="--i:14"/><circle cx="1060" cy="190" r="4.5" style="--i:15"/></g></svg><div class="wrap">
-    <span class="ring"><img class="mark" src="img/logo.webp" width="420" height="420" alt=""></span>
+  <header class="hero"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><div class="float-icons" aria-hidden="true"><svg class="fi" style="left:6%;top:14%;width:34px;--d:0s;--k:0" viewBox="0 0 24 24"><path d="M12 3 5 14l7 7 7-7z"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7"/></svg><svg class="fi" style="left:16%;top:68%;width:40px;--d:1.2s;--k:1" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2 0-1.6 1-2.5 2.5-2.5H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.3"/><circle cx="10.5" cy="7.3" r="1.3"/><circle cx="15" cy="7.8" r="1.3"/></svg><svg class="fi" style="left:29%;top:22%;width:30px;--d:2.1s;--k:2" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><svg class="fi" style="left:41%;top:78%;width:20px;--d:0.6s;--k:3" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8H21l-5.6 4.1 2.2 6.8L12 15.6 6.4 19.7l2.2-6.8L3 8.8h6.8z"/></svg><svg class="fi" style="left:53%;top:12%;width:32px;--d:1.7s;--k:4" viewBox="0 0 24 24"><path d="M19 3 9 13"/><path d="M9 13c-3 0-4 2-4 4 0 1-1 2-2 2 2 2 7 2 8-2 .4-1.6-.4-3-2-4z"/></svg><svg class="fi" style="left:63%;top:70%;width:30px;--d:0.3s;--k:5" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg><svg class="fi" style="left:74%;top:20%;width:26px;--d:2.6s;--k:6" viewBox="0 0 24 24"><path d="m5 3 14 7-6 2-2 6z"/></svg><svg class="fi" style="left:84%;top:64%;width:36px;--d:1s;--k:7" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg><svg class="fi" style="left:93%;top:24%;width:34px;--d:2s;--k:8" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg><svg class="fi" style="left:36%;top:48%;width:28px;--d:3s;--k:9" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/></svg><svg class="fi" style="left:70%;top:45%;width:16px;--d:1.5s;--k:10" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8H21l-5.6 4.1 2.2 6.8L12 15.6 6.4 19.7l2.2-6.8L3 8.8h6.8z"/></svg><svg class="fi" style="left:10%;top:46%;width:14px;--d:2.4s;--k:11" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8H21l-5.6 4.1 2.2 6.8L12 15.6 6.4 19.7l2.2-6.8L3 8.8h6.8z"/></svg></div><svg class="net" viewBox="0 0 1370 220" aria-hidden="true"><g class="lines"><path pathLength="1" d="M40 150L130 60" style="--i:0"/><path pathLength="1" d="M130 60L250 120" style="--i:1"/><path pathLength="1" d="M250 120L330 30" style="--i:2"/><path pathLength="1" d="M330 30L440 100" style="--i:3"/><path pathLength="1" d="M440 100L560 40" style="--i:4"/><path pathLength="1" d="M560 40L640 140" style="--i:5"/><path pathLength="1" d="M640 140L780 70" style="--i:6"/><path pathLength="1" d="M780 70L880 130" style="--i:7"/><path pathLength="1" d="M880 130L1000 36" style="--i:8"/><path pathLength="1" d="M1000 36L1110 110" style="--i:9"/><path pathLength="1" d="M1110 110L1230 50" style="--i:10"/><path pathLength="1" d="M1230 50L1330 140" style="--i:11"/><path pathLength="1" d="M130 60L330 30" style="--i:12"/><path pathLength="1" d="M330 30L560 40" style="--i:13"/><path pathLength="1" d="M560 40L780 70" style="--i:14"/><path pathLength="1" d="M780 70L1000 36" style="--i:15"/><path pathLength="1" d="M1000 36L1230 50" style="--i:16"/><path pathLength="1" d="M40 150L250 120" style="--i:17"/><path pathLength="1" d="M250 120L300 190" style="--i:18"/><path pathLength="1" d="M300 190L440 100" style="--i:19"/><path pathLength="1" d="M440 100L640 140" style="--i:20"/><path pathLength="1" d="M640 140L720 195" style="--i:21"/><path pathLength="1" d="M720 195L880 130" style="--i:22"/><path pathLength="1" d="M880 130L1060 190" style="--i:23"/><path pathLength="1" d="M1060 190L1110 110" style="--i:24"/><path pathLength="1" d="M40 150L300 190" style="--i:25"/><path pathLength="1" d="M300 190L640 140" style="--i:26"/><path pathLength="1" d="M720 195L780 70" style="--i:27"/><path pathLength="1" d="M1060 190L1330 140" style="--i:28"/><path pathLength="1" d="M880 130L1110 110" style="--i:29"/></g><g class="dots"><circle cx="40" cy="150" r="4.5" style="--i:0"/><circle cx="130" cy="60" r="3" style="--i:1"/><circle cx="250" cy="120" r="3" style="--i:2"/><circle cx="330" cy="30" r="4.5" style="--i:3"/><circle cx="440" cy="100" r="3" style="--i:4"/><circle cx="560" cy="40" r="3" style="--i:5"/><circle cx="640" cy="140" r="4.5" style="--i:6"/><circle cx="780" cy="70" r="3" style="--i:7"/><circle cx="880" cy="130" r="3" style="--i:8"/><circle cx="1000" cy="36" r="4.5" style="--i:9"/><circle cx="1110" cy="110" r="3" style="--i:10"/><circle cx="1230" cy="50" r="3" style="--i:11"/><circle cx="1330" cy="140" r="4.5" style="--i:12"/><circle cx="300" cy="190" r="3" style="--i:13"/><circle cx="720" cy="195" r="3" style="--i:14"/><circle cx="1060" cy="190" r="4.5" style="--i:15"/></g></svg><div class="wrap">
+    <span class="ring"><i class="orbit"><b></b><b></b><b></b></i><img class="mark" src="img/logo.webp" width="420" height="420" alt=""></span>
     <div class="name"><h1><span>Smart</span> <span>Design</span></h1><p data-ar="المطلوب عليك، والتصميم علينا." data-en="Your task, our design.">المطلوب عليك، والتصميم علينا.</p></div>
     <div class="acts">
       <a class="btn gold" data-link="whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span data-ar="اطلب على واتساب" data-en="Order on WhatsApp">اطلب على واتساب</span></a>
@@ -260,8 +310,8 @@ dialog[open] .bar{animation:rise .4s both}
 
   <div class="wrap work"><div class="tiles">
     <a class="tile big" style="--i:0" href="#team"><picture><source media="(max-width:1000px)" type="image/avif" srcset="img/home/team-wide.avif"><source media="(max-width:1000px)" srcset="img/home/team-wide.webp"><source type="image/avif" srcset="img/home/team.avif"><img src="img/home/team.webp" width="960" height="840" alt="" fetchpriority="high"></picture><span class="text"><b data-ar="شغل تيم كامل" data-en="Full team packages">شغل تيم كامل</b> <small data-ar="البوستر والفلاير والبروشور والكروت لنفس الموضوع" data-en="Poster, flyer, brochure and cards for one topic">البوستر والفلاير والبروشور والكروت لنفس الموضوع</small><small data-count="team"></small></span></a>
-    <a class="tile tall" style="--i:1" href="#posters"><picture><source media="(min-width:1001px)" type="image/avif" srcset="img/home/posters-tall.avif"><source media="(min-width:1001px)" srcset="img/home/posters-tall.webp"><source type="image/avif" srcset="img/home/posters.avif"><img src="img/home/posters.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="بوسترات ورول أب" data-en="Posters and roll-ups">بوسترات ورول أب</b><small data-count="posters"></small></span></a>
-    <a class="tile" style="--i:2" href="#flyers"><picture><source type="image/avif" srcset="img/home/flyers.avif"><img src="img/home/flyers.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="فلايرات" data-en="Flyers">فلايرات</b><small data-count="flyers"></small></span></a>
+    <a class="tile tall" style="--i:1" href="#posters"><picture><source media="(min-width:1001px)" type="image/avif" srcset="img/home/posters-tall.avif"><source media="(min-width:1001px)" srcset="img/home/posters-tall.webp"><source type="image/avif" srcset="img/home/posters.avif"><img src="img/home/posters.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="بوسترات" data-en="Posters">بوسترات</b><small data-count="posters"></small></span></a>
+    <a class="tile" style="--i:2" href="#flyers"><picture><source type="image/avif" srcset="img/home/flyers.avif"><img src="img/home/flyers.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="فلاير A4" data-en="A4 flyers">فلاير A4</b><small data-count="flyers"></small></span></a>
     <a class="tile" style="--i:3" href="#brochures"><picture><source type="image/avif" srcset="img/home/brochures.avif"><img src="img/home/brochures.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="بروشورات" data-en="Brochures">بروشورات</b><small data-count="brochures"></small></span></a>
     <a class="tile" style="--i:4" href="#cards"><picture><source type="image/avif" srcset="img/home/cards.avif"><img src="img/home/cards.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="كروت وليبل" data-en="Cards and labels">كروت وليبل</b><small data-count="cards"></small></span></a>
     <a class="tile" style="--i:5" href="#boxes"><picture><source type="image/avif" srcset="img/home/boxes.avif"><img src="img/home/boxes.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="علب الأدوية" data-en="Medicine boxes">علب الأدوية</b><small data-count="boxes"></small></span></a>
@@ -278,7 +328,7 @@ dialog[open] .bar{animation:rise .4s both}
 
   <section class="how" id="order"><div class="wrap">
     <h2 data-ar="طريقة الطلب" data-en="How to order">طريقة الطلب</h2>
-    <ol class="steps reveal">
+    <ol class="steps reveal icons">
       <li><h3 data-ar="ابعت المطلوب" data-en="Send the brief">ابعت المطلوب</h3><p data-ar="على واتساب: الموضوع أو المحتوى، والمقاس، وميعاد التسليم." data-en="On WhatsApp: the topic or content, the size and your deadline.">على واتساب: الموضوع أو المحتوى، والمقاس، وميعاد التسليم.</p></li>
       <li><h3 data-ar="نتفق على السعر" data-en="Agree on the price">نتفق على السعر</h3><p data-ar="نرد عليك بالسعر والمدة قبل ما نبدأ." data-en="We reply with the price and the time before we start.">نرد عليك بالسعر والمدة قبل ما نبدأ.</p></li>
       <li><h3 data-ar="استلم التصميم" data-en="Get your design">استلم التصميم</h3><p data-ar="تراجع التصميم، وبعدها نبعتلك الملف النهائي." data-en="You review the design, then we send the final file.">تراجع التصميم، وبعدها نبعتلك الملف النهائي.</p></li>
@@ -310,7 +360,7 @@ dialog[open] .bar{animation:rise .4s both}
 <a class="float" data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></a>
 
 <dialog id="box" aria-labelledby="cap">
-  <div class="bar"><p id="cap"></p><a class="btn gold" id="like" target="_blank" rel="noopener" data-ar="اطلب زيه" data-en="Order one like this">اطلب زيه</a><button class="btn line" id="close" type="button" data-ar="إغلاق" data-en="Close">إغلاق</button></div>
+  <div class="bar"><p id="cap"></p><small id="tip"></small><a class="btn gold" id="like" target="_blank" rel="noopener" data-ar="اطلب زيه" data-en="Order one like this">اطلب زيه</a><button class="btn line" id="close" type="button" data-ar="إغلاق" data-en="Close">إغلاق</button></div>
   <div id="view" tabindex="0"></div>
 </dialog>
 </body>

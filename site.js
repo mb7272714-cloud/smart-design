@@ -6,8 +6,8 @@ const $=i=>document.getElementById(i), all=s=>document.querySelectorAll(s);
 const D=["تصميم واحد","تصميمين","تصميمات","تصميم","designs"], P=["صفحة واحدة","صفحتين","صفحات","صفحة","pages"];
 const CATS={
   team:     ["شغل تيم كامل","Full team packages","اطلب الباكدج","Order a full package",D,3,1],
-  posters:  ["بوسترات ورول أب","Posters and roll-ups","اطلب بوستر","Order a poster",D,4,2],
-  flyers:   ["فلايرات","Flyers","اطلب فلاير","Order a flyer",D,5,2],
+  posters:  ["بوسترات","Posters","اطلب بوستر","Order a poster",D,4,2],
+  flyers:   ["فلاير A4","A4 flyers","اطلب فلاير","Order a flyer",D,5,2],
   brochures:["بروشورات","Brochures","اطلب بروشور","Order a brochure",["صفحة واحدة","وش وضهر","صفحات","صفحة","sides"],4,1],
   cards:    ["كروت وليبل","Cards and labels","اطلب كروت","Order cards",D,4,2],
   boxes:    ["علب الأدوية","Medicine boxes","اطلب علبة","Order a box",["صورة واحدة","العلبة والتصميم المفرود","صور","صورة","images"],4,2],
@@ -53,6 +53,9 @@ function card(w,u,i,first){
   m.onerror=()=>{src.shift();if(src.length>1||src[0]) m.src=src[0];else m.onerror=null};
   m.src=src[0]; p.append(m);
   if(w.video) p.insertAdjacentHTML("beforeend",'<svg class="play" viewBox="0 0 68 68" aria-hidden="true"><path d="M27 21v26l21-13z" fill="currentColor"/></svg>');
+  const chip=el("span","chip"+(w.cat==="slides"||w.video?" play-chip":""));
+  chip.innerHTML=w.cat==="slides"||w.video?'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M10.5 7.5v6M7.5 10.5h6"/></svg>';
+  chip.append(el("span","",w.cat==="slides"?t("شوف العرض","Watch the show"):w.video?t("شغّل الفيديو","Play the video"):t("اضغط للتكبير","Tap to enlarge"))); p.append(chip);
   b.append(p,h,el("small","",note(w,u))); b.onclick=()=>show(w,m.currentSrc); return b;
 }
 function section(k){
@@ -81,7 +84,10 @@ function show(w,cover){
   $("cap").replaceChildren(Object.assign(el("bdi","",w[lang]),{dir:dirOf(w[lang])}));
   const u=wa(t("السلام عليكم، عايز تصميم زي: ","Hello, I would like a design like: ")+w[lang]); $("like").hidden=!u; if(u)$("like").href=u;
   box.showModal(); history.pushState({view:1},""); document.documentElement.style.overflow="hidden";
-  if(w.video){const f=el("video");f.controls=f.playsInline=true;f.preload="metadata";f.poster=file(w,"cover.webp");f.src="video/"+w.id+".mp4";view.replaceChildren(f);f.play().catch(()=>{})}
+  view.classList.remove("zoom");
+  const film=()=>{const f=el("video");f.controls=f.playsInline=true;f.muted=w.cat==="slides";f.preload="metadata";f.poster=file(w,"cover.webp");f.src="video/"+w.id+".mp4";f.play().catch(()=>{});return f};
+  $("tip").textContent=w.video?"":t("اضغط على أي صورة عشان تكبّرها أكتر","Tap any image to zoom in further");
+  if(w.video) view.replaceChildren(film());
   else{
     const r={slides:1.78,brochures:1.41,research:.65,flyers:.72,posters:.7}[w.cat]||1.4;
     const one=(n,i)=>{
@@ -93,12 +99,14 @@ function show(w,cover){
       m.dataset.src=pageFile(w,n); see.observe(m); return m;
     };
     // a team package names each piece
-    view.replaceChildren(...(w.parts?Object.entries(w.parts).flatMap(([k,l],i)=>[el("h3","",t(PARTS[k][0],PARTS[k][1])),...l.map((n,x)=>one(n,i+x+1))]):pagesOf(w).map(one)));
+    const head=w.cat==="slides"?[el("h3","",t("العرض بالانتقالات","The show with its transitions")),film(),el("h3","",t("الشرايح","The slides"))]:[];
+    view.replaceChildren(...head,...(w.parts?Object.entries(w.parts).flatMap(([k,l],i)=>[el("h3","",t(PARTS[k][0],PARTS[k][1])),...l.map((n,x)=>one(n,i+x+1))]):pagesOf(w).map(one)));
   }
   view.scrollTop=0; view.focus({preventScroll:true});
 }
 function shut(){ see.disconnect(); document.documentElement.style.overflow=""; view.replaceChildren(); if(box.open) box.close() }
 $("close").onclick=()=>history.back();
+view.addEventListener("click",e=>{const m=e.target.closest("img");if(!m)return;const on=view.classList.toggle("zoom");if(on){const b=m.getBoundingClientRect();requestAnimationFrame(()=>{m.scrollIntoView({block:"start"});view.scrollLeft=(view.scrollWidth-view.clientWidth)/2})}else m.scrollIntoView({block:"center"})});
 box.oncancel=e=>{e.preventDefault();history.back()};
 
 /* ---------- moving around: the phone's back button works everywhere ---------- */
@@ -108,7 +116,7 @@ addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a) fres
 addEventListener("popstate",()=>{if(box.open) shut()});
 addEventListener("hashchange",()=>{spots[now]=scrollY;go()});
 phone.onchange=()=>go(true);
-const calm=matchMedia("(prefers-reduced-motion:reduce)");
+const calm={matches:false}; // the owner wants the motion on every device
 function go(keep){
   // a soft hand-over between home and sections where the browser can do it
   if(!keep&&document.startViewTransition&&!calm.matches&&!box.open){document.startViewTransition(()=>move(keep));return}
@@ -145,8 +153,16 @@ function paint(first){
 $("lang").onclick=()=>{lang=t("en","ar");try{localStorage.setItem("sd-lang",lang)}catch(e){}paint()};
 paint(true); if(location.hash.length>1&&!now) go();
 
+addEventListener("pointerdown",e=>{
+  const c=e.target.closest&&e.target.closest(".btn,.tile,.card,.ask,.next,#prices a,.track button,.float"); if(!c) return;
+  const b=c.getBoundingClientRect(), s=el("i","ripple"), d=Math.max(b.width,b.height)*2.2;
+  s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-b.left-d/2}px;top:${e.clientY-b.top-d/2}px`;
+  c.append(s); setTimeout(()=>s.remove(),700);
+},{passive:true});
 /* ---------- life: pointer tilt, count-up, scroll bar, reveals, the moving strip ---------- */
-if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!calm.matches){
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  const glow=el("i","glow");document.body.append(glow);let gx=0,gf=0;
+  addEventListener("pointermove",e=>{if(gf)return;gf=requestAnimationFrame(()=>{gf=0;glow.style.transform=`translate3d(${e.clientX-200}px,${e.clientY-200}px,0)`})},{passive:true});
   let f=0;
   addEventListener("pointermove",e=>{
     const c=e.target.closest&&e.target.closest(".tile,.card"); if(!c||f) return;

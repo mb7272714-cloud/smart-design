@@ -31,6 +31,7 @@ const ORDER = {
 //    pages: عدد الصفحات     ar / en: الاسم     arNote / enNote: سطر الوصف (اختياري)
 //    src + use: ياخد صفحات معينة من فولدر شغل تاني، عشان القطعة تظهر في مكانين من غير ما تترفع مرتين
 //    parts: قطع شغل التيم وأرقام صفحات كل قطعة
+//    كل بريزنتيشن ليه فيديو عرض في video/<id>.mp4 بيظهر فوق الشرايح
 //    feature: true  يعني الكارت ياخد مكان كارتين
 //    صور الأقسام في الصفحة الرئيسية جوه img/home باسم القسم
 //    الفيديو بيتكتب له video: true وملفه في فولدر video باسم id.mp4
@@ -49,12 +50,12 @@ const WORKS = [
     parts: { poster: [1], rollup: [3], flyer: [2] } },
 
   { id: "onswik",             cat: "posters", use: [1],       ar: "Onswik",               en: "Onswik" },
-  { id: "hbv",                cat: "posters", use: [1, 6],    ar: "Hepatitis B",          en: "Hepatitis B", arNote: "بوستر ورول أب", enNote: "Poster and roll-up" },
+  { id: "hbv",                cat: "posters", use: [1],       ar: "Hepatitis B",          en: "Hepatitis B" },
   { id: "dengue",             cat: "posters", use: [1],       ar: "Dengue Fever",         en: "Dengue Fever" },
-  { id: "foundayo",           cat: "posters", use: [4, 1],    ar: "Foundayo",             en: "Foundayo", arNote: "بوستر ورول أب", enNote: "Poster and roll-up" },
+  { id: "foundayo",           cat: "posters", use: [1],       ar: "Foundayo",             en: "Foundayo" },
   { id: "cmv",                cat: "posters", use: [1],       ar: "Cytomegalovirus",      en: "Cytomegalovirus" },
   { id: "animal-protein",     cat: "posters", pages: 3,       ar: "Animal Protein",       en: "Animal Protein", arNote: "3 أشكال للبوستر", enNote: "Poster in 3 styles" },
-  { id: "pertussis",          cat: "posters", use: [1, 3],    ar: "Bordetella pertussis", en: "Bordetella pertussis", arNote: "بوستر ورول أب", enNote: "Poster and roll-up" },
+  { id: "pertussis",          cat: "posters", use: [1],       ar: "Bordetella pertussis", en: "Bordetella pertussis" },
   { id: "mec233",             cat: "posters", pages: 1, ar: "Human and Equipment Safety",   en: "Human and Equipment Safety" },
   { id: "hip-tests",          cat: "posters", pages: 1, ar: "Hip Joint Special Tests",      en: "Hip Joint Special Tests" },
   { id: "dysmenorrhea",       cat: "posters", pages: 1, ar: "Dysmenorrhea",                 en: "Dysmenorrhea" },
@@ -95,6 +96,7 @@ const WORKS = [
   { id: "foundayo-box",       cat: "boxes", pages: 2, ar: "علبة Foundayo",                  en: "Foundayo box" },
   { id: "xigduo-box",         cat: "boxes", pages: 3, ar: "علبتين Xigduo XR",               en: "Xigduo XR boxes" },
 
+  { id: "dental",             cat: "slides", pages: 9,  ar: "Mummifying and Bleaching Agents", en: "Mummifying and Bleaching Agents" },
   { id: "fashion",            cat: "slides", pages: 5,  ar: "Fashion & Style",              en: "Fashion & Style" },
   { id: "ion-chromatography", cat: "slides", pages: 17, ar: "Ion Chromatography",           en: "Ion Chromatography" },
   { id: "khodralab",          cat: "slides", pages: 11, ar: "KhodraLab", en: "KhodraLab", arNote: "عرض مشروع، 11 شريحة", enNote: "Investor pitch, 11 slides" },
