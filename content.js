@@ -151,3 +151,7 @@ const WORKS = [
   { id: "logo-dark",          cat: "logos", pages: 1, ar: "النسخة الغامقة",       en: "Dark version", arNote: "Smart Design", enNote: "Smart Design" },
   { id: "logo-icon",          cat: "logos", pages: 1, ar: "أيقونة البروفايل",     en: "Profile icon", arNote: "Smart Design", enNote: "Smart Design" }
 ];
+
+// 5) آراء الناس فينا: صور المحادثات في فولدر img/reviews بالترتيب (1.webp و 2.webp …)
+//    الاسم متغطي في كل صورة، وبيظهر بس الطلب وسؤال «رايك؟» والرد
+const REVIEWS = [1];

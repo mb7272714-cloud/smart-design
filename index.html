@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <script>document.documentElement.className="js";setTimeout(function(){if(!window.SD_OK)document.documentElement.className=""},4000)</script>
 <link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
-<script src="content.js?v=1218185501" defer></script>
-<script src="site.js?v=1218185501" defer></script>
+<script src="content.js?v=1218200602" defer></script>
+<script src="site.js?v=1218200602" defer></script>
 <style>
 :root{--deep:#0d3437;--deep2:#14474a;--teal:#17706c;--gold:#d9a94f;--ink:#10292b;--soft:#4a6467;--page:#f1f6f5;--mist:#e2eeeb;--line:#d3e0de;color-scheme:light}
 @font-face{font-family:Alexandria;src:url(fonts/alexandria.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -820,6 +820,38 @@ footer.foot{padding-bottom:92px}
 /* wide screens: the steps stay in view beside the long form */
 @media(min-width:1001px){.orderbox{position:relative;top:auto}.howside{position:sticky;top:80px}}
 .otypes .ochip span{overflow-wrap:anywhere}
+
+/* what people say: real chats, names blurred, in a row that moves by itself */
+.says{position:relative;isolation:isolate;overflow:hidden;padding-block:64px 56px}
+.says::before{content:"";position:absolute;z-index:-1;inset:-10%;pointer-events:none;background:radial-gradient(30% 40% at 12% 20%,#4fc0b62b,#4fc0b600 70%),radial-gradient(30% 40% at 88% 70%,#e3b55c30,#e3b55c00 70%),radial-gradient(40% 50% at 50% 0,#7aa8ff1f,#7aa8ff00 70%);animation:wander 20s ease-in-out infinite alternate}
+.says.off::before,.says.off *{animation-play-state:paused!important}
+.says-h{text-align:center}
+.says h2{display:inline-block;font-size:clamp(28px,3.2vw,40px);background:linear-gradient(90deg,#0d3437,#17706c 30%,#c98f2c 50%,#17706c 70%,#0d3437);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.says h2::after{content:"";display:block;width:84px;height:5px;margin:8px auto 0;border-radius:3px;background:linear-gradient(90deg,var(--g2),var(--g1),var(--t2),var(--g2));background-size:200% 100%;box-shadow:0 0 14px #e3b55caa;animation:shine 3s linear infinite}
+.says-h p{margin-top:6px;color:var(--soft)}
+.says-row{position:relative;display:flex;align-items:center;gap:10px;margin-top:26px}
+.says-track{flex:1;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:10px 6px 22px;overscroll-behavior-x:contain}
+.says-track::-webkit-scrollbar{display:none}
+.says-track.fit{justify-content:center}
+.say{position:relative;flex:0 0 min(360px,82%);margin:0;scroll-snap-align:center;border-radius:22px;padding:8px;background:linear-gradient(160deg,#0d3437,#17706c 60%,#1d4a6e);box-shadow:0 18px 34px -18px #0d3437,0 0 0 1px #e3b55c66;transition:transform .4s var(--ease)}
+.say::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:24px;padding:2px;background:conic-gradient(from var(--a),var(--g2),var(--t2),var(--sky),var(--g1),var(--g2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:turn 5s linear infinite;opacity:0;transition:opacity .4s}
+.say.on::before{opacity:1}
+.say.on{transform:translateY(-4px)}
+.say img{width:100%;height:auto;border-radius:15px;background:#0b141a}
+.say i{position:absolute;top:-14px;inset-inline-start:18px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3));color:#1d1503;font:700 30px/1 Georgia,serif;font-style:normal;box-shadow:0 6px 16px -6px #c98f2c;padding-top:12px}
+.says-go{flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:linear-gradient(140deg,#0d3437,#17706c);color:#fff;box-shadow:0 8px 18px -8px #0d3437;transition:transform .25s var(--spring),box-shadow .25s}
+.says-go:hover{box-shadow:0 0 0 4px #e3b55c44,0 8px 18px -8px #0d3437}.says-go:active{transform:scale(.9)}
+.says-go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html[dir=ltr] .says-go svg{transform:scaleX(-1)}
+.says-dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
+.says-dots b{width:9px;height:9px;border-radius:9px;background:#9fbfbb;transition:width .35s var(--ease),background .3s}
+.says-dots b.on{width:26px;background:linear-gradient(90deg,var(--g2),var(--t2))}
+.says.one .says-go,.says.one .says-dots{display:none}
+@media(max-width:700px){.says{padding-block:44px 40px}.says-go{display:none}.says-row{margin-top:18px}.say{flex-basis:84%;padding:6px;border-radius:18px}.say img{border-radius:13px}}
+/* the order form: the questions of the picked package pieces */
+.osubs{display:grid;gap:14px;margin-top:4px;padding:14px;border-radius:14px;background:#ffffffb3;border:1px solid #d3e0de}
+.osubs:not([hidden]){animation:detin .4s var(--ease) both}
+#up.away{opacity:0;transform:translateY(24px) scale(.7);pointer-events:none}
 </style>
 </head>
 <body>
@@ -868,6 +900,12 @@ footer.foot{padding-bottom:92px}
     <div class="belt"><div class="track" id="track"></div></div>
     <div class="belt rev"><div class="track" id="track2"></div></div>
   </section>
+
+  <section class="says" aria-labelledby="says-t"><div class="wrap">
+    <div class="says-h reveal"><h2 id="says-t" data-ar="آراء الناس فينا" data-en="What people say about us">آراء الناس فينا</h2><p data-ar="من محادثاتنا على واتساب مع اللي اشتغلنا معاهم." data-en="From our WhatsApp chats with the people we worked with.">من محادثاتنا على واتساب مع اللي اشتغلنا معاهم.</p></div>
+    <div class="says-row"><button class="says-go" id="says-prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="says-track" id="says"></div><button class="says-go" id="says-next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+    <div class="says-dots" id="says-dots" aria-hidden="true"></div>
+  </div></section>
 
   <section class="how" id="order"><div class="wrap">
     <h2 class="pop-h" data-ar="طريقة الطلب" data-en="How to order">طريقة الطلب</h2>
