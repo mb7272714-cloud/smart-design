@@ -46,7 +46,7 @@ const VERSIONS = {
 //    كل شغل له فولدر جوه img/work باسم الـ id، وفيه:
 //      cover.webp         الصورة اللي بتظهر في الكارت (cover.avif نفس الصورة أخف، اختياري)
 //      1.webp, 2.webp ... الصفحات اللي بتظهر لما تدوس عليه
-//    cat: team | posters | flyers | brochures | cards | boxes | slides | research | video | logos
+//    cat: team | posters | research | flyers | brochures | cards | labels | boxes | slides | video | logos
 //    pages: عدد الصفحات     ar / en: الاسم     arNote / enNote: سطر الوصف (اختياري)
 //    src + use: ياخد صفحات معينة من فولدر شغل تاني، عشان القطعة تظهر في مكانين من غير ما تترفع مرتين
 //    parts: قطع شغل التيم وأرقام صفحات كل قطعة (البوستر هو الطويل 80×200، والفلاير مقاس A4)
@@ -67,12 +67,14 @@ const WORKS = [
     parts: { flyer: [1, 2], brochure: [3, 4] } },
   { id: "team-pertussis", cat: "team", src: "pertussis", ar: "Bordetella pertussis", en: "Bordetella pertussis", arNote: "بوستر، فلايرين A4، كارت شكر", enNote: "Poster, two A4 flyers, thank-you card",
     parts: { poster: [3], flyer: [2, 1], cards: [4] } },
+  { id: "team-zika", cat: "team", src: "zika", ar: "Zika Virus", en: "Zika Virus", arNote: "بوستر، بروشور، كارت شكر", enNote: "Poster, brochure, thank-you card", parts: { poster: [1], brochure: [2, 3], cards: [4] } },
 
   { id: "onswik",             cat: "posters", use: [1],       ar: "Onswik",               en: "Onswik" },
   { id: "hbv",                cat: "posters", use: [6],       ar: "Hepatitis B",          en: "Hepatitis B" },
   { id: "foundayo",           cat: "posters", use: [4],       ar: "Foundayo",             en: "Foundayo" },
   { id: "cmv",                cat: "posters", use: [1],       ar: "Cytomegalovirus",      en: "Cytomegalovirus" },
   { id: "pertussis",          cat: "posters", use: [3],       ar: "Bordetella pertussis", en: "Bordetella pertussis" },
+  { id: "zika", cat: "posters", use: [1], ar: "Zika Virus", en: "Zika Virus" },
   { id: "mec233",             cat: "posters", pages: 1, ar: "Human and Equipment Safety",   en: "Human and Equipment Safety" },
 
   { id: "flyer-onswik",       cat: "flyers", src: "onswik",    use: [2],    ar: "Onswik",               en: "Onswik" },
@@ -98,19 +100,21 @@ const WORKS = [
   { id: "brochure-foundayo",  cat: "brochures", src: "foundayo", use: [3],    ar: "Foundayo",        en: "Foundayo" },
   { id: "brochure-cmv",       cat: "brochures", src: "cmv",      use: [3, 4], ar: "Cytomegalovirus", en: "Cytomegalovirus" },
   { id: "brochure-dengue",    cat: "brochures", src: "dengue",   use: [3, 4], ar: "Dengue Fever",    en: "Dengue Fever" },
+  { id: "brochure-zika", cat: "brochures", src: "zika", use: [2, 3], ar: "Zika Virus", en: "Zika Virus" },
 
   { id: "januvia",            cat: "cards", pages: 2, ar: "كروت شكر Januvia",               en: "Januvia thank-you cards" },
   { id: "crafted-smiles",     cat: "cards", pages: 1, ar: "كارت Crafted Smiles",            en: "Crafted Smiles card" },
   { id: "macrolide",          cat: "cards", pages: 6, ar: "كروت لعبة Macrolides",           en: "Macrolides game cards" },
-  { id: "green-tea",          cat: "cards", pages: 1, ar: "ليبل Green Tea Serum",           en: "Green Tea Serum label", bg: "#ffffff", fit: true },
   { id: "lab-safety",         cat: "cards", pages: 2, ar: "كروت Lab Safety",                en: "Lab safety cards" },
   { id: "ciprocin",           cat: "cards", pages: 1, ar: "كروت شوكولاتة Ciprocin",         en: "Ciprocin chocolate cards" },
   { id: "thank-you-nmu",      cat: "cards", pages: 1, ar: "كروت شكر PharmD",                en: "PharmD thank-you cards" },
-  { id: "foundayo-stickers",  cat: "cards", pages: 1, ar: "ستيكرات Foundayo",               en: "Foundayo stickers" },
   { id: "card-onswik",        cat: "cards", src: "onswik", use: [5],          ar: "كارت شكر Onswik",      en: "Onswik thank-you card" },
   { id: "card-hbv",           cat: "cards", src: "hbv",    use: [2, 3, 4, 5], ar: "كروت توعية Hepatitis B", en: "Hepatitis B awareness cards" },
   { id: "card-pertussis",     cat: "cards", src: "pertussis", use: [4], ar: "كارت شكر Bordetella pertussis", en: "Bordetella pertussis thank-you card", arNote: "مقاس A6", enNote: "A6 size" },
+  { id: "card-zika", cat: "cards", src: "zika", use: [4], ar: "كارت شكر Zika Virus", en: "Zika Virus thank-you card" },
 
+  { id: "green-tea",          cat: "labels", pages: 1, ar: "ليبل Green Tea Serum",           en: "Green Tea Serum label", bg: "#ffffff", fit: true },
+  { id: "foundayo-stickers",  cat: "labels", pages: 1, ar: "ستيكرات Foundayo",               en: "Foundayo stickers" },
   { id: "onswik-box",         cat: "boxes", pages: 2, ar: "علبة Onswik",                    en: "Onswik box" },
   { id: "januvia-box",        cat: "boxes", pages: 2, ar: "علبة Januvia",                   en: "Januvia box" },
   { id: "foundayo-box",       cat: "boxes", pages: 2, ar: "علبة Foundayo",                  en: "Foundayo box" },

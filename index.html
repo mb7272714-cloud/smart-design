@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <script>document.documentElement.className="js";setTimeout(function(){if(!window.SD_OK)document.documentElement.className=""},4000)</script>
 <link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
-<script src="content.js?v=1218200602" defer></script>
-<script src="site.js?v=1218200602" defer></script>
+<script src="content.js?v=1218203103" defer></script>
+<script src="site.js?v=1218203103" defer></script>
 <style>
 :root{--deep:#0d3437;--deep2:#14474a;--teal:#17706c;--gold:#d9a94f;--ink:#10292b;--soft:#4a6467;--page:#f1f6f5;--mist:#e2eeeb;--line:#d3e0de;color-scheme:light}
 @font-face{font-family:Alexandria;src:url(fonts/alexandria.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -852,6 +852,38 @@ html[dir=ltr] .says-go svg{transform:scaleX(-1)}
 .osubs{display:grid;gap:14px;margin-top:4px;padding:14px;border-radius:14px;background:#ffffffb3;border:1px solid #d3e0de}
 .osubs:not([hidden]){animation:detin .4s var(--ease) both}
 #up.away{opacity:0;transform:translateY(24px) scale(.7);pointer-events:none}
+
+/* home tiles: papers beside the posters, labels apart from cards, and an order tile to end on */
+@media(min-width:1001px){.tiles>.tall{grid-row:span 2}.tiles>.long{grid-column:span 2}}
+.tile.cta{grid-column:span 2;display:flex;align-items:center;justify-content:center;min-height:220px;padding:26px 22px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0d3437,#17706c 45%,#1d4a6e 80%,#2b5c8f);background-size:200% 200%;animation:ctaflow 9s ease-in-out infinite;box-shadow:0 18px 34px -18px #0d3437}
+.js .tile.cta{animation:rise .75s cubic-bezier(.2,.8,.2,1) both paused,ctaflow 9s ease-in-out infinite;animation-delay:calc(var(--d,0s) + .25s),0s}
+.js .tile.cta.in{animation-play-state:running,running}
+@keyframes ctaflow{0%,100%{background-position:0 0}50%{background-position:100% 100%}}
+.tile.cta::after{opacity:1;animation:turn 4s linear infinite}
+.cta-in{position:relative;display:grid;justify-items:center;gap:8px}
+.cta-ic{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3));box-shadow:0 0 0 0 #e3b55c88;animation:ctaping 2.4s ease-out infinite}
+.cta-ic svg{width:30px;height:30px;fill:#1d1503}
+@keyframes ctaping{0%{box-shadow:0 0 0 0 #e3b55c99}80%,100%{box-shadow:0 0 0 18px #e3b55c00}}
+.tile.cta b{font-size:clamp(22px,2.2vw,28px);line-height:1.35;color:#fff}
+.tile.cta b::after{display:none}
+.tile.cta small{font-size:15.5px;color:#cfe7e4;min-height:0}
+.cta-go{margin-top:4px;padding:9px 22px;border-radius:999px;font-weight:700;font-size:15.5px;color:#1d1503;background:linear-gradient(115deg,var(--g1),var(--g2) 40%,var(--g3) 70%,var(--g1));background-size:240% 100%;animation:goldflow 5s ease-in-out infinite,glowpulse 2.6s ease-in-out infinite}
+.tile.cta:hover{box-shadow:0 22px 40px -16px #0d3437,0 0 0 3px var(--g2)}
+@media(max-width:700px){.tile.cta{min-height:170px;padding:20px 14px}.cta-ic{width:50px;height:50px}.tile.cta small{font-size:14px}}
+/* how to order now lives inside the form: one box, three short steps at its top */
+.how{padding-block:56px 64px}
+.how .orderbox{max-width:920px;margin:0 auto;padding:30px 30px 32px}
+.ohead{font-size:clamp(28px,3.2vw,40px);margin-bottom:6px}
+.oflow{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 4px;counter-reset:none}
+.oflow li{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(150deg,#eef9f7,#f8f2e4);border:1px solid #d3e0de;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.oflow b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#0d3437,#17706c);color:var(--g1);font-size:16px;box-shadow:0 0 0 3px #e3b55c44}
+.oflow li:not(:last-child)::after{content:"";position:absolute;inset-inline-end:-9px;top:50%;width:8px;height:8px;border:solid var(--g3);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(-135deg);z-index:1}
+[dir=ltr] .oflow li:not(:last-child)::after{transform:translateY(-50%) rotate(45deg)}
+.how .facts{margin-top:8px}
+@media(max-width:700px){.how .orderbox{padding:20px 14px 22px}.oflow{grid-template-columns:minmax(0,1fr);gap:8px}.oflow li{padding:8px 10px;font-size:14px}.oflow li:not(:last-child)::after{display:none}}
+
+/* wide screens: the top block (package, posters, papers) takes its height from the package picture */
+@media(min-width:1001px){.tiles>.big picture{flex:none;aspect-ratio:960/760}}
 </style>
 </head>
 <body>
@@ -859,7 +891,7 @@ html[dir=ltr] .says-go svg{transform:scaleX(-1)}
 
 <nav class="nav"><i class="bar-p" aria-hidden="true"></i><div class="wrap">
   <a class="me" href="#" aria-label="Smart Design"><img src="img/logo-small.webp" width="44" height="44" alt=""></a>
-  <div id="links"><a href="#team" data-ar="شغل تيم كامل" data-en="Full team packages">شغل تيم كامل</a><a href="#posters" data-ar="بوسترات" data-en="Posters">بوسترات</a><a href="#flyers" data-ar="فلاير A4" data-en="A4 flyers">فلاير A4</a><a href="#brochures" data-ar="بروشورات" data-en="Brochures">بروشورات</a><a href="#cards" data-ar="كروت وليبل" data-en="Cards and labels">كروت وليبل</a><a href="#boxes" data-ar="علب الأدوية" data-en="Medicine boxes">علب الأدوية</a><a href="#slides" data-ar="بريزنتيشن" data-en="Presentations">بريزنتيشن</a><a href="#research" data-ar="أبحاث وتقارير" data-en="Papers and reports">أبحاث وتقارير</a><a href="#video" data-ar="فيديوهات" data-en="Videos">فيديوهات</a><a href="#logos" data-ar="لوجوهات" data-en="Logos">لوجوهات</a></div>
+  <div id="links"><a href="#team" data-ar="شغل تيم كامل" data-en="Full team packages">شغل تيم كامل</a><a href="#posters" data-ar="بوسترات" data-en="Posters">بوسترات</a><a href="#research" data-ar="أبحاث وتقارير" data-en="Papers and reports">أبحاث وتقارير</a><a href="#flyers" data-ar="فلاير A4" data-en="A4 flyers">فلاير A4</a><a href="#brochures" data-ar="بروشورات" data-en="Brochures">بروشورات</a><a href="#cards" data-ar="كروت" data-en="Cards">كروت</a><a href="#labels" data-ar="ليبل وستيكرات" data-en="Labels and stickers">ليبل وستيكرات</a><a href="#boxes" data-ar="علب الأدوية" data-en="Medicine boxes">علب الأدوية</a><a href="#slides" data-ar="بريزنتيشن" data-en="Presentations">بريزنتيشن</a><a href="#video" data-ar="فيديوهات" data-en="Videos">فيديوهات</a><a href="#logos" data-ar="لوجوهات" data-en="Logos">لوجوهات</a></div>
   <a class="navcta" href="#order"><span data-ar="اطلب تصميمك" data-en="Order a design">اطلب تصميمك</span></a>
   <button id="menu" type="button" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg><span data-ar="الأقسام" data-en="Sections">الأقسام</span></button>
   <button id="lang" type="button" lang="en">English</button>
@@ -879,14 +911,16 @@ html[dir=ltr] .says-go svg{transform:scaleX(-1)}
   <div class="wrap work"><div class="tiles">
     <a class="tile big" style="--i:0" href="#team"><picture><source media="(max-width:1000px)" type="image/avif" srcset="img/home/team-wide.avif"><source media="(max-width:1000px)" srcset="img/home/team-wide.webp"><source type="image/avif" srcset="img/home/team.avif"><img src="img/home/team.webp" width="960" height="840" alt="" fetchpriority="high"></picture><span class="text"><b data-ar="شغل تيم كامل" data-en="Full team packages">شغل تيم كامل</b> <small data-ar="بوستر وفلاير وبروشور وكروت لنفس الموضوع" data-en="Poster, flyer, brochure and cards for one topic">بوستر وفلاير وبروشور وكروت لنفس الموضوع</small><small data-count="team"></small></span></a>
     <a class="tile tall" style="--i:1" href="#posters"><picture><source media="(min-width:1001px)" type="image/avif" srcset="img/home/posters-tall.avif"><source media="(min-width:1001px)" srcset="img/home/posters-tall.webp"><source type="image/avif" srcset="img/home/posters.avif"><img src="img/home/posters.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="بوسترات" data-en="Posters">بوسترات</b><small data-count="posters"></small></span></a>
-    <a class="tile" style="--i:2" href="#flyers"><picture><source type="image/avif" srcset="img/home/flyers.avif"><img src="img/home/flyers.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="فلاير A4" data-en="A4 flyers">فلاير A4</b><small data-count="flyers"></small></span></a>
-    <a class="tile" style="--i:3" href="#brochures"><picture><source type="image/avif" srcset="img/home/brochures.avif"><img src="img/home/brochures.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="بروشورات" data-en="Brochures">بروشورات</b><small data-count="brochures"></small></span></a>
-    <a class="tile" style="--i:4" href="#cards"><picture><source type="image/avif" srcset="img/home/cards.avif"><img src="img/home/cards.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="كروت وليبل" data-en="Cards and labels">كروت وليبل</b><small data-count="cards"></small></span></a>
-    <a class="tile" style="--i:5" href="#boxes"><picture><source type="image/avif" srcset="img/home/boxes.avif"><img src="img/home/boxes.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="علب الأدوية" data-en="Medicine boxes">علب الأدوية</b><small data-count="boxes"></small></span></a>
-    <a class="tile long" style="--i:6" href="#slides"><picture><source media="(min-width:1001px)" type="image/avif" srcset="img/home/slides-wide.avif"><source media="(min-width:1001px)" srcset="img/home/slides-wide.webp"><source type="image/avif" srcset="img/home/slides.avif"><img src="img/home/slides.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="بريزنتيشن" data-en="Presentations">بريزنتيشن</b><small data-count="slides"></small></span></a>
-    <a class="tile long" style="--i:7" href="#research"><picture><source media="(min-width:1001px)" type="image/avif" srcset="img/home/research-wide.avif"><source media="(min-width:1001px)" srcset="img/home/research-wide.webp"><source type="image/avif" srcset="img/home/research.avif"><img src="img/home/research.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="أبحاث وتقارير" data-en="Papers and reports">أبحاث وتقارير</b><small data-count="research"></small></span></a>
-    <a class="tile" style="--i:8" href="#video"><picture><source type="image/avif" srcset="img/home/video.avif"><img src="img/home/video.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="فيديوهات" data-en="Videos">فيديوهات</b><small data-count="video"></small></span></a>
-    <a class="tile last" style="--i:9" href="#logos"><picture><source media="(max-width:1000px)" type="image/avif" srcset="img/home/logos-wide.avif"><source media="(max-width:1000px)" srcset="img/home/logos-wide.webp"><source type="image/avif" srcset="img/home/logos.avif"><img src="img/home/logos.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="لوجوهات" data-en="Logos">لوجوهات</b><small data-count="logos"></small></span></a>
+    <a class="tile tall" style="--i:2" href="#research"><picture><source media="(min-width:1001px)" type="image/avif" srcset="img/home/research-tall.avif"><source media="(min-width:1001px)" srcset="img/home/research-tall.webp"><source type="image/avif" srcset="img/home/research.avif"><img src="img/home/research.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="أبحاث وتقارير" data-en="Papers and reports">أبحاث وتقارير</b><small data-count="research"></small></span></a>
+    <a class="tile" style="--i:3" href="#flyers"><picture><source type="image/avif" srcset="img/home/flyers.avif"><img src="img/home/flyers.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="فلاير A4" data-en="A4 flyers">فلاير A4</b><small data-count="flyers"></small></span></a>
+    <a class="tile" style="--i:4" href="#brochures"><picture><source type="image/avif" srcset="img/home/brochures.avif"><img src="img/home/brochures.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="بروشورات" data-en="Brochures">بروشورات</b><small data-count="brochures"></small></span></a>
+    <a class="tile" style="--i:5" href="#cards"><picture><source type="image/avif" srcset="img/home/cards.avif"><img src="img/home/cards.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="كروت" data-en="Cards">كروت</b><small data-count="cards"></small></span></a>
+    <a class="tile" style="--i:6" href="#labels"><picture><source type="image/avif" srcset="img/home/labels.avif"><img src="img/home/labels.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="ليبل وستيكرات" data-en="Labels and stickers">ليبل وستيكرات</b><small data-count="labels"></small></span></a>
+    <a class="tile" style="--i:7" href="#boxes"><picture><source type="image/avif" srcset="img/home/boxes.avif"><img src="img/home/boxes.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="علب الأدوية" data-en="Medicine boxes">علب الأدوية</b><small data-count="boxes"></small></span></a>
+    <a class="tile long" style="--i:8" href="#slides"><picture><source media="(min-width:1001px)" type="image/avif" srcset="img/home/slides-wide.avif"><source media="(min-width:1001px)" srcset="img/home/slides-wide.webp"><source type="image/avif" srcset="img/home/slides.avif"><img src="img/home/slides.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="بريزنتيشن" data-en="Presentations">بريزنتيشن</b><small data-count="slides"></small></span></a>
+    <a class="tile" style="--i:9" href="#video"><picture><source type="image/avif" srcset="img/home/video.avif"><img src="img/home/video.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="فيديوهات" data-en="Videos">فيديوهات</b><small data-count="video"></small></span></a>
+    <a class="tile long" style="--i:10" href="#logos"><picture><source media="(min-width:1001px)" type="image/avif" srcset="img/home/logos-long.avif"><source media="(min-width:1001px)" srcset="img/home/logos-long.webp"><source type="image/avif" srcset="img/home/logos.avif"><img src="img/home/logos.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="لوجوهات" data-en="Logos">لوجوهات</b><small data-count="logos"></small></span></a>
+    <a class="tile cta" style="--i:11" href="#order"><span class="cta-in"><i class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></i><b data-ar="تصميمك الجاي هنا" data-en="Your next design goes here">تصميمك الجاي هنا</b><small data-ar="اختار نوع التصميم واكتب طلبك في دقيقة." data-en="Pick the design type and write your order in a minute.">اختار نوع التصميم واكتب طلبك في دقيقة.</small><span class="cta-go" data-ar="اكتب طلبك" data-en="Write your order">اكتب طلبك</span></span></a>
   </div></div>
 
   <section class="stats wrap" aria-label="Smart Design"><div class="nums reveal">
@@ -908,21 +942,17 @@ html[dir=ltr] .says-go svg{transform:scaleX(-1)}
   </div></section>
 
   <section class="how" id="order"><div class="wrap">
-    <h2 class="pop-h" data-ar="طريقة الطلب" data-en="How to order">طريقة الطلب</h2>
-    <div class="howgrid"><div class="howside">
-    <ol class="steps reveal icons">
-      <li><h3 data-ar="ابعت المطلوب" data-en="Send the brief">ابعت المطلوب</h3><p data-ar="اختار نوع التصميم واكتب الموضوع وميعاد التسليم." data-en="Pick the design type, then write the topic and your deadline.">اختار نوع التصميم واكتب الموضوع وميعاد التسليم.</p></li>
-      <li><h3 data-ar="نتفق على السعر" data-en="Agree on the price">نتفق على السعر</h3><p data-ar="نرد عليك بالسعر والمدة قبل ما نبدأ." data-en="We reply with the price and the time before we start.">نرد عليك بالسعر والمدة قبل ما نبدأ.</p></li>
-      <li><h3 data-ar="استلم التصميم" data-en="Get your design">استلم التصميم</h3><p data-ar="تراجع التصميم، وبعدها نبعتلك الملف النهائي." data-en="You review the design, then we send the final file.">تراجع التصميم، وبعدها نبعتلك الملف النهائي.</p></li>
-    </ol>
-    <div class="facts">
-      <p hidden><b data-ar="مدة التسليم:" data-en="Delivery time:">مدة التسليم:</b><span id="time"></span></p>
-      <p hidden><b data-ar="طريقة الدفع:" data-en="Payment:">طريقة الدفع:</b><span id="payment"></span></p>
-    </div>
-    </div>
     <div class="orderbox reveal" id="orderbox">
-      <h3 class="sub" data-ar="اكتب طلبك" data-en="Write your order">اكتب طلبك</h3>
-      <p data-ar="اختار نوع التصميم، والخانات هتتغير على حسب طلبك. ولما تدوس «ابعت»، واتساب هيفتح والطلب مكتوب جاهز." data-en="Pick the design type and the boxes change to fit it. Press “Send” and WhatsApp opens with your order written.">اختار نوع التصميم، والخانات هتتغير على حسب طلبك. ولما تدوس «ابعت»، واتساب هيفتح والطلب مكتوب جاهز.</p>
+      <h2 class="pop-h ohead" data-ar="اكتب طلبك" data-en="Write your order">اكتب طلبك</h2>
+      <ol class="oflow" aria-label="Smart Design">
+        <li><b>1</b><span data-ar="اختار نوع التصميم واملا خاناته" data-en="Pick the design type and fill in its boxes">اختار نوع التصميم واملا خاناته</span></li>
+        <li><b>2</b><span data-ar="دوس «ابعت»، وواتساب يفتح والطلب مكتوب" data-en="Press “Send”: WhatsApp opens with the order written">دوس «ابعت»، وواتساب يفتح والطلب مكتوب</span></li>
+        <li><b>3</b><span data-ar="نرد عليك بالسعر والمدة، وتراجع التصميم قبل الملف النهائي" data-en="We reply with the price and time; you review before the final file">نرد عليك بالسعر والمدة، وتراجع التصميم قبل الملف النهائي</span></li>
+      </ol>
+      <div class="facts">
+        <p hidden><b data-ar="مدة التسليم:" data-en="Delivery time:">مدة التسليم:</b><span id="time"></span></p>
+        <p hidden><b data-ar="طريقة الدفع:" data-en="Payment:">طريقة الدفع:</b><span id="payment"></span></p>
+      </div>
       <form id="oform" novalidate>
         <div class="ofield"><span class="olabel" id="otype-l" data-ar="محتاج إيه؟" data-en="What do you need?">محتاج إيه؟</span><div class="ochips otypes" id="otype" role="radiogroup" aria-labelledby="otype-l"></div></div>
         <div class="odet" id="odet" aria-live="polite"></div>
@@ -940,7 +970,6 @@ html[dir=ltr] .says-go svg{transform:scaleX(-1)}
         </div>
         <p class="ohint" id="ohint" role="status" hidden></p>
       </form>
-    </div>
     </div>
   </div></section>
 </div>

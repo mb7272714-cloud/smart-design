@@ -7,12 +7,13 @@ const D=["تصميم واحد","تصميمين","تصميمات","تصميم","d
 const CATS={
   team:     ["شغل تيم كامل","Full team packages","اطلب الباكدج","Order a full package",D,3,1],
   posters:  ["بوسترات","Posters","اطلب بوستر","Order a poster",D,4,2],
+  research: ["أبحاث وتقارير","Papers and reports","اطلب بحث","Order a paper",P,4,2],
   flyers:   ["فلاير A4","A4 flyers","اطلب فلاير","Order a flyer",D,5,2],
   brochures:["بروشورات","Brochures","اطلب بروشور","Order a brochure",["صفحة واحدة","وش وضهر","صفحات","صفحة","sides"],4,1],
-  cards:    ["كروت وليبل","Cards and labels","اطلب كروت","Order cards",D,4,2],
+  cards:    ["كروت","Cards","اطلب كروت","Order cards",D,4,2],
+  labels:   ["ليبل وستيكرات","Labels and stickers","اطلب ليبل","Order a label",D,4,2],
   boxes:    ["علب الأدوية","Medicine boxes","اطلب علبة","Order a box",["صورة واحدة","العلبة والتصميم المفرود","صور","صورة","images"],4,2],
   slides:   ["بريزنتيشن","Presentations","اطلب بريزنتيشن","Order a presentation",["شريحة واحدة","شريحتين","شرايح","شريحة","slides"],3,1],
-  research: ["أبحاث وتقارير","Papers and reports","اطلب بحث","Order a paper",P,4,2],
   video:    ["فيديوهات","Videos","اطلب فيديو","Order a video",["فيديو","فيديوهين","فيديوهات","فيديو","videos"],2,1],
   logos:    ["لوجوهات","Logos","اطلب لوجو","Order a logo",D,3,1]
 };
@@ -236,7 +237,7 @@ const ICON={team:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',poste
   slides:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/>',research:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',video:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z"/>',
   logos:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6-4.5-4.1 6-.7z"/>',labels:'<path d="M3.5 11.5V4.5a1 1 0 0 1 1-1h7l9 9-8 8z"/><circle cx="8" cy="8" r="1.6"/>'};
 const tt=p=>Array.isArray(p)?t(p[0],p[1]):p;
-const CHIP={team:AR_EN("شغل تيم كامل","Team package"),posters:AR_EN("بوستر","Poster"),flyers:AR_EN("فلاير","Flyer"),brochures:AR_EN("بروشور","Brochure"),cards:AR_EN("كروت","Cards"),labels:AR_EN("ليبل","Label"),boxes:AR_EN("علبة دوا","Box"),slides:AR_EN("بريزنتيشن","Slides"),research:AR_EN("بحث أو تقرير","Paper"),video:AR_EN("فيديو","Video"),logos:AR_EN("لوجو","Logo")};
+const CHIP={team:AR_EN("شغل تيم كامل","Team package"),posters:AR_EN("بوستر","Poster"),research:AR_EN("بحث أو تقرير","Paper"),flyers:AR_EN("فلاير","Flyer"),brochures:AR_EN("بروشور","Brochure"),cards:AR_EN("كروت","Cards"),labels:AR_EN("ليبل","Label"),boxes:AR_EN("علبة دوا","Box"),slides:AR_EN("بريزنتيشن","Slides"),video:AR_EN("فيديو","Video"),logos:AR_EN("لوجو","Logo")};
 const TYPES=Object.keys(CHIP);
 const DV={}; let when=-1;
 const valOf=(k,f)=>{const st=DV[k]||(DV[k]={});if(!(f.id in st))st[f.id]=f.type==="multi"?new Set(f.def):f.type==="dims"?["","",""]:f.def;return st[f.id]};
@@ -447,7 +448,7 @@ all(".reveal,[data-count],[data-num]").forEach(e=>watch.observe(e));
 rise(all(".tile")); window.SD_OK=1;
 function belt(){
   // a mixed run of covers: one from each section in turn
-  const lists=["posters","brochures","research","flyers","cards","team","boxes","slides"].map(k=>worksOf(k).slice());
+  const lists=["posters","brochures","research","flyers","cards","labels","team","boxes","slides"].map(k=>worksOf(k).slice());
   const max=phone.matches?20:30, pick=[]; for(let i=0;pick.length<max&&i<20;i++) for(const l of lists){const w=l.shift(); if(w&&!w.video) pick.push(w)}
   const fill=(id,list)=>{const tr=$(id),items=list.map(w=>{const b=el("button"),m=new Image(),src=coversOf(w);b.type="button";b.setAttribute("aria-label",w[lang]);m.alt="";m.decoding="async";m.loading="lazy";
       m.onerror=()=>{src.shift();if(src[0])m.src=src[0];else m.onerror=null};m.src=src[0];b.append(m);b.onclick=()=>show(w,m.currentSrc,list);return b});

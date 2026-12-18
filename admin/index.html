@@ -202,10 +202,10 @@ input[dir=ltr]{text-align:left}
 const OWNER="smartdesign-eg", REPO="smartdesign-eg.github.io", BRANCH="main", API="https://api.github.com", R=`/repos/${OWNER}/${REPO}`;
 const SITE=new URL("../",location.href).href;
 const TOKEN_URL="https://github.com/settings/personal-access-tokens/new?"+new URLSearchParams({name:"Smart Design panel",description:"لوحة تحكم موقع Smart Design",target_name:OWNER,expires_in:"366",contents:"write"});
-const SECTIONS={team:["شغل تيم كامل","Full team packages"],posters:["بوسترات","Posters"],flyers:["فلاير A4","A4 flyers"],brochures:["بروشورات","Brochures"],cards:["كروت وليبل","Cards and labels"],boxes:["علب الأدوية","Medicine boxes"],slides:["بريزنتيشن","Presentations"],research:["أبحاث وتقارير","Papers and reports"],video:["فيديوهات","Videos"],logos:["لوجوهات","Logos"]};
+const SECTIONS={team:["شغل تيم كامل","Full team packages"],posters:["بوسترات","Posters"],research:["أبحاث وتقارير","Papers and reports"],flyers:["فلاير A4","A4 flyers"],brochures:["بروشورات","Brochures"],cards:["كروت","Cards"],labels:["ليبل وستيكرات","Labels and stickers"],boxes:["علب الأدوية","Medicine boxes"],slides:["بريزنتيشن","Presentations"],video:["فيديوهات","Videos"],logos:["لوجوهات","Logos"]};
 const KEYS=Object.keys(SECTIONS);
 const PARTS={poster:"البوستر 80×200",flyer:"الفلاير A4",brochure:"البروشور",cards:"الكروت",photopoint:"الفوتو بوينت",stickers:"الستيكرات"};
-const RATIO={team:10/7,posters:1/2,flyers:3/4,brochures:24/17,cards:4/3,boxes:4/3,slides:16/9,research:10/13,video:8/5,logos:8/5};
+const RATIO={team:10/7,posters:1/2,flyers:3/4,brochures:24/17,cards:4/3,labels:4/3,boxes:4/3,slides:16/9,research:10/13,video:8/5,logos:8/5};
 const BOARDS=["#cfe4ec","#d9d0ee","#f1e2b8","#f0e6f2","#dfe4c4","#cfe3e4"];
 const MARK="// آخر نشر من لوحة التحكم: ";
 const IC={
