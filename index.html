@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <script>document.documentElement.className="js";setTimeout(function(){if(!window.SD_OK)document.documentElement.className=""},4000)</script>
 <link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
-<script src="content.js?v=1218230805" defer></script>
-<script src="site.js?v=1218230805" defer></script>
+<script src="content.js?v=1218234500" defer></script>
+<script src="site.js?v=1218234500" defer></script>
 <style>
 :root{--deep:#0d3437;--deep2:#14474a;--teal:#17706c;--gold:#d9a94f;--ink:#10292b;--soft:#4a6467;--page:#f1f6f5;--mist:#e2eeeb;--line:#d3e0de;color-scheme:light}
 @font-face{font-family:Alexandria;src:url(fonts/alexandria.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -835,6 +835,7 @@ footer.foot{padding-bottom:92px}
 .says-track{flex:1;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:10px 6px 22px;overscroll-behavior-x:contain}
 .says-track::-webkit-scrollbar{display:none}
 .says-track.fit{justify-content:center}
+.says-track{align-items:center}
 .say{position:relative;flex:0 0 min(360px,82%);margin:0;scroll-snap-align:center;border-radius:22px;padding:8px;background:linear-gradient(160deg,#0d3437,#17706c 60%,#1d4a6e);box-shadow:0 18px 34px -18px #0d3437,0 0 0 1px #e3b55c66;transition:transform .4s var(--ease)}
 .say::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:24px;padding:2px;background:conic-gradient(from var(--a),var(--g2),var(--t2),var(--sky),var(--g1),var(--g2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:turn 5s linear infinite;opacity:0;transition:opacity .4s}
 .say.on::before{opacity:1}
