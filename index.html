@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <script>document.documentElement.className="js";setTimeout(function(){if(!window.SD_OK)document.documentElement.className=""},4000)</script>
 <link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
-<script src="content.js?v=1218160000" defer></script>
-<script src="site.js?v=1218160000" defer></script>
+<script src="content.js?v=1218170000" defer></script>
+<script src="site.js?v=1218170000" defer></script>
 <style>
 :root{--deep:#0d3437;--deep2:#14474a;--teal:#17706c;--gold:#d9a94f;--ink:#10292b;--soft:#4a6467;--page:#f1f6f5;--mist:#e2eeeb;--line:#d3e0de;color-scheme:light}
 @font-face{font-family:Alexandria;src:url(fonts/alexandria.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -453,9 +453,51 @@ footer span+span{background-image:linear-gradient(100deg,#2fa69c,#9ff0e6 45%,#4f
 .talk::after{content:"";position:absolute;z-index:-1;width:420px;height:420px;inset-block-start:-160px;inset-inline-end:-120px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#d9a94f55,#d9a94f00);mix-blend-mode:screen;animation:wander 15s ease-in-out infinite alternate}
 .talk.off::after{animation-play-state:paused}
 
+
+/* ===== round 4: a premium look, gold on deep teal ===== */
+.nav{background:linear-gradient(90deg,#0a2a2d,#0e3a40 50%,#122f47)}
+/* header: deeper colour, soft lights that drift (no seams), bigger name */
+.hero{background:linear-gradient(155deg,#0a2a2d 0%,#0f3d44 45%,#14465a 75%,#152f4a 100%);padding-bottom:110px}
+.hero::after{left:0;top:0;width:100%;height:100%;margin:0;border-radius:0;background:radial-gradient(38% 60% at 28% 35%,#d9a94f30,#d9a94f00 70%),radial-gradient(34% 55% at 72% 70%,#4fc0b638,#4fc0b600 70%),radial-gradient(30% 50% at 55% 10%,#2b5c8f40,#2b5c8f00 70%);animation:wander 18s ease-in-out infinite alternate}
+.hero::before{content:"";position:absolute;inset:auto 0 0;height:2px;z-index:0;background:linear-gradient(90deg,#d9a94f00,#d9a94f 30%,#9ff0e6 50%,#d9a94f 70%,#d9a94f00);opacity:.85}
+.hero h1{font-size:clamp(44px,6.2vw,86px);text-shadow:0 6px 30px #0006}
+.mark{filter:drop-shadow(0 0 26px #d9a94f66)}
+.work{margin-top:-110px}
+.gold{box-shadow:0 12px 26px -12px #d9a94fcc,inset 0 1px 0 #fff6}
+.line{background:#ffffff0d;border-color:#9fd3cf80}
+
+/* tiles and cards: rounder, warm caption, gold edge */
+.tile,.card{border-radius:18px;box-shadow:0 1px 0 #d9a94f40,0 14px 30px -18px #0d3437}
+.tile .text{background:linear-gradient(180deg,#fff,#fbf6ea)}
+.tile b{color:#0d3437}
+.tile small{color:#17706c;font-weight:500}
+.card h3{color:#0d3437}
+.card small{color:#17706c}
+
+/* the work strip becomes a deep band, so the covers glow on it */
+.reel{margin-top:48px;padding-bottom:46px;color:#fff;background:radial-gradient(60% 80% at 85% 0,#d9a94f22,#d9a94f00 70%),linear-gradient(160deg,#0a2a2d,#0f3d44 55%,#152f4a)}
+.reel h2{background-image:linear-gradient(90deg,#f3d38c,#ffffff,#9ff0e6,#f3d38c)}
+.reel p{color:#b9d3d0}
+.track button{box-shadow:0 0 0 1px #d9a94f55,0 16px 30px -16px #000}
+
+/* steps and prices */
+.how h2{font-size:clamp(28px,3.2vw,40px)}
+#prices a{border-radius:14px;background:linear-gradient(120deg,#fff,#f7f2e6);box-shadow:0 1px 0 #d9a94f40,0 10px 22px -16px #0d3437}
+.sub{color:#0d3437}
+
+/* contact band and footer */
+.talk h2{font-size:clamp(28px,3.4vw,42px)}
+footer{background:linear-gradient(90deg,#0a2a2d,#0e3a40 50%,#122f47);border-top:1px solid #d9a94f55;font-size:22px}
+
+@media(max-width:700px){
+ .hero{padding-bottom:78px}
+ .work{margin-top:-78px}
+ .reel{margin-top:32px;padding-bottom:30px}
+ .tile,.card{border-radius:14px}
+}
+
 /* phones: keep the colour, drop the costly extras */
 @media(max-width:700px),(hover:none){
- .hero::after{display:none}
  .blob,.talk::after{mix-blend-mode:normal}
  .net circle{animation:none;opacity:.6}
  .hero h1 span{animation-iteration-count:1,2}
