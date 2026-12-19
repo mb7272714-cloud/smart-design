@@ -578,7 +578,10 @@ if("IntersectionObserver" in window){const rest=new IntersectionObserver(es=>es.
       cards.forEach((x,i)=>x.classList.toggle("on",i===at));[...dots.children].forEach((x,i)=>x.classList.toggle("on",i===at))};
     const goTo=i=>{at=(i+cards.length)%cards.length;const x=cards[at];tr.scrollTo({left:x.offsetLeft-(tr.clientWidth-x.clientWidth)/2,behavior:"smooth"})};
     const fit=()=>{tr.classList.toggle("fit",tr.scrollWidth<=tr.clientWidth+4);mark()};
-    let sf=0; tr.addEventListener("scroll",()=>{if(!sf)sf=requestAnimationFrame(()=>{sf=0;mark()})},{passive:true});
+    // the chat in the middle is found by the browser itself (a thin strip down the middle of the row), not by measuring every chat on each frame of the scroll
+    const paint=i=>{if(i<0||i===at&&cards[i].classList.contains("on"))return;at=i;cards.forEach((x,j)=>x.classList.toggle("on",j===at));[...dots.children].forEach((x,j)=>x.classList.toggle("on",j===at))};
+    if("IntersectionObserver" in window){const mid=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)paint(cards.indexOf(e.target))}),{root:tr,rootMargin:"0px -48% 0px -48%"});cards.forEach(x=>mid.observe(x))}
+    else{let sf=0; tr.addEventListener("scroll",()=>{if(!sf)sf=requestAnimationFrame(()=>{sf=0;mark()})},{passive:true})}
     const hold=()=>{held=true;clearTimeout(idle);idle=setTimeout(()=>held=false,7000)};
     tr.addEventListener("pointerdown",hold,{passive:true}); tr.addEventListener("wheel",hold,{passive:true});
     $("says-prev").onclick=()=>{hold();goTo(at+(lang==="ar"?-1:1))}; $("says-next").onclick=()=>{hold();goTo(at+(lang==="ar"?1:-1))};

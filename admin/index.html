@@ -626,7 +626,7 @@ function tilesHtml(){
   return D.SECTIONS.filter(x=>!x.hidden).map((x,i)=>{
     const k=x.id, size=x.tile||"normal", v=homeVer(k), f=n=>"img/home/"+n+v, src=[];
     const add=(media,name)=>{const m=media?` media="${media}"`:"";
-      if(exists(`img/home/${name}.avif`)) src.push(`<source${m} type="image/avif" srcset="${f(name+".avif")}">`);
+      if(exists(`img/home/${name}.avif`)) src.push(`<source media="${media?media+" and ":""}(hover:hover)" type="image/avif" srcset="${f(name+".avif")}">`); // touch phones take the WebP: an AVIF costs a phone far more work to open
       if(name!==k&&exists(`img/home/${name}.webp`)) src.push(`<source${m} srcset="${f(name+".webp")}">`)};
     if(size==="big") add("(max-width:1000px)",k+"-wide");
     else if(size==="tall") add("(min-width:1001px)",k+"-tall");
