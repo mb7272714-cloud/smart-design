@@ -1,4 +1,4 @@
-// آخر نشر من لوحة التحكم: 2026-12-19T10:44:25.094Z
+// آخر نشر من لوحة التحكم: 2026-12-19T10:45:16.124Z
 /* ============================================================
    ده الملف الوحيد اللي بتعدل فيه
    ============================================================ */
@@ -137,6 +137,7 @@ const WORKS = [
   { id: "ion-chromatography", cat: "slides", pages: 18, ar: "Ion Chromatography", en: "Ion Chromatography" },
   { id: "khodralab", cat: "slides", pages: 12, ar: "KhodraLab", en: "KhodraLab", arNote: "عرض مشروع، 12 شريحة", enNote: "Investor pitch, 12 slides" },
   { id: "ammonium", cat: "slides", pages: 15, ar: "Ammonium Chloride", en: "Ammonium Chloride" },
+  { id: "buscopan", cat: "slides", pages: 13, ar: "Buscopan", en: "Buscopan" },
   { id: "mulberry", cat: "slides", pages: 18, ar: "Mulberry Leaf", en: "Mulberry Leaf" },
   { id: "green-damietta", cat: "slides", pages: 17, ar: "دمياط الخضراء", en: "Green Damietta" },
   { id: "eucalyptus", cat: "slides", pages: 17, ar: "Eucalyptus Leaf", en: "Eucalyptus Leaf" },
@@ -156,9 +157,8 @@ const WORKS = [
   { id: "drop-of-blood", cat: "slides", pages: 16, ar: "What Can a Drop of Blood Tell Us?", en: "What Can a Drop of Blood Tell Us?" },
   { id: "natural-anti-inflammatory", cat: "slides", pages: 16, ar: "Natural Anti-inflammatory Agents", en: "Natural Anti-inflammatory Agents" },
   { id: "noscapine", cat: "slides", pages: 12, ar: "Noscapine", en: "Noscapine" },
-  { id: "buscopan", cat: "slides", pages: 13, ar: "Buscopan", en: "Buscopan" },
-  { id: "ceftriaxone", cat: "slides", pages: 8, ar: "Ceftriaxone", en: "Ceftriaxone" },
   { id: "cefixime", cat: "slides", pages: 8, ar: "Cefixime", en: "Cefixime" },
+  { id: "ceftriaxone", cat: "slides", pages: 8, ar: "Ceftriaxone", en: "Ceftriaxone" },
   { id: "zerbaxa", cat: "slides", pages: 8, ar: "Zerbaxa", en: "Zerbaxa" },
   { id: "penicillin-v", cat: "slides", pages: 8, ar: "Penicillin V", en: "Penicillin V" },
 
