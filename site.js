@@ -556,11 +556,18 @@ function belt(){
   const pref=["posters","brochures","research","flyers","cards","labels","team","boxes","slides"].filter(k=>CATS[k]);
   const lists=[...pref,...IDS.filter(k=>!pref.includes(k)&&k!=="video"&&k!=="logos")].map(k=>worksOf(k).slice());
   const max=phone.matches?20:30, pick=[]; for(let i=0;pick.length<max&&i<20;i++) for(const l of lists){const w=l.shift(); if(w&&!w.video) pick.push(w)}
-  const fill=(id,list)=>{const tr=$(id),items=list.map(w=>{const b=el("button"),m=new Image(),src=coversOf(w);b.type="button";b.setAttribute("aria-label",w[lang]);m.alt="";m.decoding="async";m.loading="lazy";
-      m.onerror=()=>{src.shift();if(src[0])m.src=src[0];else m.onerror=null};m.src=src[0];b.append(m);b.onclick=()=>{show(w,m.currentSrc,list);zoomFrom(m)};return b});
-    // the run is doubled so the loop never shows a seam
-    tr.replaceChildren(...items,...items.map(b=>{const c=b.cloneNode(true);c.tabIndex=-1;c.setAttribute("aria-hidden","true");c.onclick=b.onclick;return c}));};
-  fill("track",pick.filter((_,i)=>i%2===0)); fill("track2",pick.filter((_,i)=>i%2===1));
+  // every cover is fetched and decoded first, off the page, while nobody is scrolling; the strip is put in only once, with each picture's size already known,
+  // so nothing in it loads, decodes or changes width while it slides by (that was the stutter when scrolling down to it on phones)
+  const ready=[];
+  const make=list=>list.map(w=>{const b=el("button"),m=new Image(),src=coversOf(w);b.type="button";b.setAttribute("aria-label",w[lang]);m.alt="";m.decoding="async";m.fetchPriority="low";
+      m.onerror=()=>{src.shift();if(src[0])m.src=src[0];else m.onerror=null};m.src=src[0];b.append(m);b.onclick=()=>{show(w,m.currentSrc,list);zoomFrom(m)};
+      ready.push((m.decode?m.decode():Promise.reject()).catch(()=>new Promise(r=>{if(m.complete)r();else{m.addEventListener("load",r,{once:true});m.addEventListener("error",r,{once:true})}})).then(()=>{if(m.naturalWidth){m.width=m.naturalWidth;m.height=m.naturalHeight}}));return b});
+  const a=pick.filter((_,i)=>i%2===0), b=pick.filter((_,i)=>i%2===1), A=make(a), B=make(b);
+  // the run is doubled so the loop never shows a seam
+  const fill=(id,items)=>$(id).replaceChildren(...items,...items.map(x=>{const c=x.cloneNode(true);c.tabIndex=-1;c.setAttribute("aria-hidden","true");c.onclick=x.onclick;return c}));
+  let put=false; const mount=()=>{if(put)return;put=true;requestAnimationFrame(()=>{fill("track",A);fill("track2",B)})};
+  Promise.all(ready).then(mount); setTimeout(mount,8000);
+  return mount;
 }
 // every part with loops (the header, the moving strip, the order box, the contact band) rests while it is off screen
 if("IntersectionObserver" in window){const rest=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off",!e.isIntersecting)),{rootMargin:"80px 0px"});document.querySelectorAll(".hero,.work,.stats,.reel,.how,.talk,.foot").forEach(x=>rest.observe(x))}
@@ -594,9 +601,10 @@ if("IntersectionObserver" in window){const rest=new IntersectionObserver(es=>es.
 /* ---------- after the page is up: fetch the first covers of each section, so it opens at once ---------- */
 addEventListener("load",()=>{
   const net=navigator.connection||{}, idle=window.requestIdleCallback||(f=>setTimeout(f,300));
-  // the strip of covers is built only when it is about to come into view
-  const reel=document.querySelector(".reel");
-  if("IntersectionObserver" in window){const near=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;near.disconnect();belt()},{rootMargin:"500px 0px"});near.observe(reel)} else belt();
+  // the strip of covers is got ready in a quiet moment after the page is up (on a slow or data-saving line, only once it comes near); if someone reaches it first, it is put in at once
+  const reel=document.querySelector(".reel"), slow=net.saveData||/2g/.test(net.effectiveType||""); let mount=null; const go=()=>{if(!mount)mount=belt();return mount};
+  if("IntersectionObserver" in window){const near=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;near.disconnect();go()()},{rootMargin:"600px 0px"});near.observe(reel)} else go()();
+  if(!slow) setTimeout(()=>idle(go,{timeout:2500}),600);
   if("serviceWorker" in navigator&&location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
   if(net.saveData||/2g/.test(net.effectiveType||"")) return;
   if(net.effectiveType&&net.effectiveType!=="4g") return;
