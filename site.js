@@ -162,7 +162,7 @@ const calm={matches:false}; // the owner wants the motion on every device
 function go(keep){
   const id=location.hash.slice(1), stay=!CATS[id]&&!$("home").hidden;
   // a soft hand-over between home and sections where the browser can do it
-  if(!keep&&!stay&&document.startViewTransition&&!calm.matches&&!box.open){document.startViewTransition(()=>move(keep));return}
+  if(!keep&&!stay&&document.startViewTransition&&!calm.matches&&document.documentElement.dataset.perf!=="lite"&&!box.open){document.startViewTransition(()=>move(keep));return}
   move(keep);
 }
 function move(keep){
