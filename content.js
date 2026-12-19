@@ -1,4 +1,4 @@
-// آخر نشر من لوحة التحكم: 2026-12-19T09:32:56.556Z
+// آخر نشر من لوحة التحكم: 2026-12-19T10:27:44.847Z
 /* ============================================================
    ده الملف الوحيد اللي بتعدل فيه
    ============================================================ */
@@ -186,24 +186,23 @@ const WORKS = [
   { id: "flyer-contafever", cat: "flyers", pages: 1, ar: "Contafever N", en: "Contafever N" },
 
   // ── بروشورات ──
+  { id: "brochure-onswik", cat: "brochures", src: "onswik", use: [3, 4], ar: "Onswik", en: "Onswik" },
+  { id: "brochure-zika", cat: "brochures", src: "zika", use: [2, 3], ar: "Zika Virus", en: "Zika Virus" },
+  { id: "brochure-dengue", cat: "brochures", src: "dengue", use: [3, 4], ar: "Dengue Fever", en: "Dengue Fever" },
+  { id: "brochure-bruxism", cat: "brochures", pages: 2, ar: "Bruxism", en: "Bruxism" },
+  { id: "brochure-foundayo", cat: "brochures", src: "foundayo", use: [3], ar: "Foundayo", en: "Foundayo" },
+  { id: "brochure-gout", cat: "brochures", pages: 2, ar: "Gout", en: "Gout" },
+  { id: "colistimethate", cat: "brochures", pages: 2, ar: "Colistimethate Sodium", en: "Colistimethate Sodium" },
+  { id: "brochure-cmv", cat: "brochures", src: "cmv", use: [3, 4], ar: "Cytomegalovirus", en: "Cytomegalovirus" },
+  { id: "brochure-ppe", cat: "brochures", pages: 2, ar: "PPE for COVID-19", en: "PPE for COVID-19" },
   { id: "fosfomycin", cat: "brochures", pages: 2, ar: "Fosfomycin", en: "Fosfomycin" },
-  { id: "tobramycin", cat: "brochures", pages: 2, ar: "Tobramycin", en: "Tobramycin" },
   { id: "medication-error", cat: "brochures", pages: 2, ar: "Medication Error Reporting", en: "Medication Error Reporting" },
+  { id: "tobramycin", cat: "brochures", pages: 2, ar: "Tobramycin", en: "Tobramycin" },
   { id: "silver-sulfadiazine", cat: "brochures", pages: 2, ar: "Silver Sulfadiazine", en: "Silver Sulfadiazine" },
   { id: "meropenem", cat: "brochures", pages: 2, ar: "Meropenem", en: "Meropenem" },
+  { id: "brochure-antiseptics", cat: "brochures", pages: 2, ar: "Antiseptics", en: "Antiseptics" },
   { id: "clotrimazole", cat: "brochures", pages: 2, ar: "Clotrimazole", en: "Clotrimazole" },
   { id: "fluconazole", cat: "brochures", pages: 2, ar: "Fluconazole", en: "Fluconazole" },
-  { id: "colistimethate", cat: "brochures", pages: 2, ar: "Colistimethate Sodium", en: "Colistimethate Sodium" },
-  { id: "brochure-gout", cat: "brochures", pages: 2, ar: "Gout", en: "Gout" },
-  { id: "brochure-ppe", cat: "brochures", pages: 2, ar: "PPE for COVID-19", en: "PPE for COVID-19" },
-  { id: "brochure-antiseptics", cat: "brochures", pages: 2, ar: "Antiseptics", en: "Antiseptics" },
-  { id: "brochure-bruxism", cat: "brochures", pages: 2, ar: "Bruxism", en: "Bruxism" },
-  { id: "brochure-dental-anomalies", cat: "brochures", pages: 1, ar: "Dental Anomalies", en: "Dental Anomalies" },
-  { id: "brochure-onswik", cat: "brochures", src: "onswik", use: [3, 4], ar: "Onswik", en: "Onswik" },
-  { id: "brochure-foundayo", cat: "brochures", src: "foundayo", use: [3], ar: "Foundayo", en: "Foundayo" },
-  { id: "brochure-cmv", cat: "brochures", src: "cmv", use: [3, 4], ar: "Cytomegalovirus", en: "Cytomegalovirus" },
-  { id: "brochure-dengue", cat: "brochures", src: "dengue", use: [3, 4], ar: "Dengue Fever", en: "Dengue Fever" },
-  { id: "brochure-zika", cat: "brochures", src: "zika", use: [2, 3], ar: "Zika Virus", en: "Zika Virus" },
 
   // ── كروت ──
   { id: "januvia", cat: "cards", pages: 2, ar: "كروت شكر Januvia", en: "Januvia thank-you cards" },
