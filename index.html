@@ -121,16 +121,16 @@ h2{font-size:clamp(26px,3.2vw,42px);line-height:1.3;font-weight:700}
 .shoot::after{content:"";position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:radial-gradient(closest-side,#fff,#8ff0e400)}
 @keyframes shoot{0%{opacity:0;transform:rotate(18deg) translateX(-160px)}2%{opacity:1}11%{opacity:0;transform:rotate(18deg) translateX(760px)}100%{opacity:0;transform:rotate(18deg) translateX(760px)}}
 /* real designs drifting around the logo */
-.fl{position:absolute;left:var(--x);top:var(--y);width:var(--w);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 30px 44px -22px #000,0 0 0 1px #ffffff26;opacity:0;rotate:var(--r);animation:flin 1.4s var(--ease) var(--in) both,bob var(--b) ease-in-out var(--in) infinite alternate}
-.fl img{display:block;width:100%;height:auto}
-.fl::after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#ffffff38,#fff0 38%)}
+
+
+
 @keyframes flin{from{opacity:0}to{opacity:1}}
 @keyframes bob{from{transform:translateY(0) rotate(0)}to{transform:translateY(-16px) rotate(3deg)}}
-.f1{--x:4%;--y:14%;--w:118px;--r:-11deg;--in:.5s;--b:5.5s}
-.f2{--x:9%;--y:56%;--w:210px;--r:7deg;--in:.75s;--b:6.5s}
-.f3{--x:auto;right:5%;--y:12%;--w:190px;--r:9deg;--in:.6s;--b:6s;left:auto}
-.f4{--x:auto;right:10%;--y:58%;--w:160px;--r:-8deg;--in:.9s;--b:7s;left:auto}
-.f5{--x:22%;--y:5%;--w:84px;--r:12deg;--in:1s;--b:5s;filter:brightness(.8)}
+
+
+
+
+
 .hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-block:46px 30px}
 .ring{position:relative;display:block}
 .ring::before{content:"";position:absolute;z-index:-1;inset:-34%;border-radius:50%;background:radial-gradient(closest-side,#e6b95e40,#3fbcb024 60%,#3fbcb000)}
@@ -139,9 +139,9 @@ h2{font-size:clamp(26px,3.2vw,42px);line-height:1.3;font-weight:700}
 .orbit b{position:absolute;top:50%;left:-4px;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#e8fffb;box-shadow:0 0 12px 4px #8ff0e4aa}
 .mark{position:relative;width:clamp(108px,11vw,152px);height:auto;animation:pop .9s var(--spring) both}
 .name{width:100%;max-width:980px}
-.hero h1{margin-top:10px;font:700 clamp(44px,6.2vw,86px)/1.06 Cinzel,Georgia,serif;letter-spacing:.02em;direction:ltr;white-space:nowrap;text-align:center;filter:drop-shadow(0 8px 26px #0009)}
-.hero h1 span{display:inline-block;background:linear-gradient(105deg,#fff0 40%,#fffbe8 50%,#fff0 60%) 150% 0/250% 100% no-repeat,linear-gradient(180deg,#fdebbd,#e6b95e 55%,#b4802a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .9s var(--ease) both .2s,shine 1.8s ease-in-out 1.3s both}
-.hero h1 span+span{background-image:linear-gradient(105deg,#fff0 40%,#f2fffd 50%,#fff0 60%),linear-gradient(180deg,#c2fff6,#52c9bd 55%,#1d8a83);animation-delay:.32s,1.5s}
+
+
+
 @keyframes shine{from{background-position:150% 0,0 0}to{background-position:-50% 0,0 0}}
 .hero .name>p{margin-top:8px;font-size:clamp(17px,1.8vw,22px);line-height:1.55;color:#dcebe8;animation:rise .8s var(--ease) both .45s}
 .hero .rot{margin-top:2px;font-size:clamp(15.5px,1.5vw,19px);color:var(--mu);animation-delay:.55s}
@@ -158,7 +158,6 @@ h2{font-size:clamp(26px,3.2vw,42px);line-height:1.3;font-weight:700}
 @keyframes fadein{from{opacity:0}}
 /* loops rest while their part is off screen */
 .off .aura,.off .glints i,.off .shoot,.off .orbit,.off .ring::after,.off .btn.gold::after,.off h2::before,.off .lit::before,.off .big picture::before,.off .cta-ic::after,.off .ohead::before,.reel.off .track{animation:none}
-.off .fl{animation-name:flin}
 
 /* an edge in gold, teal and violet that breathes, and a light that sweeps over the picture now and then
    (only fading and sliding: a turning layer under a rounded edge keeps a phone's main thread busy) */
@@ -498,7 +497,7 @@ html[dir=ltr] .bar .ic svg{transform:scaleX(-1)}
   .sheet-g{grid-template-columns:repeat(2,minmax(0,1fr))}
   .otypes{grid-template-columns:repeat(4,minmax(0,1fr))}
   .talk .wrap{grid-template-columns:minmax(0,1fr);gap:24px}
-  .f1{--x:3%;--y:10%;--w:92px}.f2{--x:4%;--y:60%;--w:150px}.f3{right:3%;--y:9%;--w:140px}.f4{right:4%;--y:62%;--w:120px}.f5{display:none}
+  
 }
 @media(max-width:700px){
   body{font-size:16px}
@@ -516,10 +515,10 @@ html[dir=ltr] .bar .ic svg{transform:scaleX(-1)}
   @keyframes drift1{to{transform:translate3d(60px,40px,0) scale(5)}}
   @keyframes drift2{to{transform:translate3d(-60px,-40px,0) scale(5.2)}}
   .net{opacity:.55}
-  .f1{--x:-6%;--y:3%;--w:64px;--r:-13deg}.f3{right:-7%;--y:7%;--w:108px;--r:11deg}.f2,.f4{display:none}
+  .f2,
   .hero .wrap{gap:4px;padding-block:28px 16px}
   .mark{width:96px}
-  .hero h1{font-size:min(46px,calc((100vw - 40px) / 7.4))}
+  
   .hero .name>p{font-size:16px}.hero .rot{font-size:15px}
   .acts{width:100%;gap:10px;margin-top:12px}
   .acts .btn{flex:1 1 0;min-width:0;min-height:50px;padding-inline:8px;gap:7px;font-size:15px;white-space:normal;line-height:1.25}.acts svg{width:20px;height:20px}
@@ -643,13 +642,13 @@ html[dir=ltr] .bar .ic svg{transform:scaleX(-1)}
 .orbit.o2 b{top:auto;bottom:13%;left:auto;right:5%;width:7px;height:7px;margin:0;background:#fff3cf;box-shadow:0 0 12px 4px #e6b95eaa}
 .orbit.o3{inset:-5%;border:0;animation:spin 11s linear infinite reverse}
 .orbit.o3 b{top:-3px;left:50%;width:6px;height:6px;margin:0 0 0 -3px;background:#fff;box-shadow:0 0 10px 3px #a9b4ffbb}
-.hero h1{position:relative;filter:none}
-.hero h1>span:not(.gl){filter:drop-shadow(0 8px 22px #0009)}
-.gl{position:absolute;left:0;right:0;top:-.2em;bottom:-.2em;overflow:hidden;pointer-events:none}
-.gl>i{position:absolute;top:0;bottom:0;left:0;width:34%;-webkit-mask:linear-gradient(90deg,#0000,#000 42% 58%,#0000);mask:linear-gradient(90deg,#0000,#000 42% 58%,#0000);transform:translateX(-100%);animation:glw 6.5s cubic-bezier(.45,0,.25,1) 3.2s infinite}
-.gl b{position:absolute;top:.2em;left:0;width:294.118%;text-align:center;white-space:nowrap;font:inherit;line-height:1.06;color:#fffdf2;transform:translateX(34%);animation:glc 6.5s cubic-bezier(.45,0,.25,1) 3.2s infinite}
-@keyframes glw{0%{transform:translateX(-100%)}34%,100%{transform:translateX(294.118%)}}
-@keyframes glc{0%{transform:translateX(34%)}34%,100%{transform:translateX(-100%)}}
+
+
+
+
+
+}
+}
 .words b{background:linear-gradient(90deg,var(--g1),#fff3cf 50%,var(--t1));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 
 /* the bands: soft lights in gold, teal and violet that drift behind them */
@@ -711,12 +710,12 @@ footer.foot::after{content:"";position:absolute;top:0;left:6%;width:30%;height:1
 @keyframes pulse{50%{transform:scale(1.08)}}
 
 /* loops stop while their part is off screen: taken off, not paused (paused ones keep a phone's main thread busy) */
-.off .beam,.off .dust i,.off .gl>i,.off .gl b,.off .fx::before,.off .fx::after,.off .btn.gold::before,.off .btn.gold::after,.off .cta-go::before,.off .cta-go::after,
+.off .beam,.off .dust i,.off .fx::before,.off .fx::after,.off .btn.gold::before,.off .btn.gold::after,.off .cta-go::before,.off .cta-go::after,
 .off .tile picture::before,.off .big img,.off .tb,.off .nums::after,.off .ni,.off .hl::before,.off.reel::before,.off.reel::after,.off.how::before,.off.how::after,
 .off.talk::before,.off.talk::after,.says.off::before,.says.off::after,.off .orderbox::before,.off .orderbox::after,.off .wi::after,.off .go,.off.foot::after,.off .fbrand img,.off .orbit,.float.away::after{animation:none}
 
 /* the owner can make it calmer from the control panel: soft keeps things coming in but stops the loops, none stops all motion */
-[data-motion=soft] :is(.aura,.glints i,.shoot,.fl,.orbit,.beam,.dust i,.gl>i,.gl b,.big img,.tiles .tb,.ni,.go,.fbrand img,.play,.track),
+[data-motion=soft] :is(.aura,.glints i,.shoot,.orbit,.beam,.dust i,.gl>i,.gl b,.big img,.ni,.go,.play,.track,.o-ring,.o-card),
 [data-motion=soft] .ring::after,[data-motion=soft] .fx::before,[data-motion=soft] .fx::after,[data-motion=soft] .btn.gold::before,[data-motion=soft] .btn.gold::after,
 [data-motion=soft] .navcta::before,[data-motion=soft] .navcta::after,[data-motion=soft] .cta-go::before,[data-motion=soft] .cta-go::after,[data-motion=soft] .lit::before,
 [data-motion=soft] .tile picture::before,[data-motion=soft] .nums::after,[data-motion=soft] .hl::before,[data-motion=soft] .reel::before,[data-motion=soft] .reel::after,
@@ -724,7 +723,6 @@ footer.foot::after{content:"";position:absolute;top:0;left:6%;width:30%;height:1
 [data-motion=soft] .say .halo::before,[data-motion=soft] .orderbox::before,[data-motion=soft] .orderbox::after,[data-motion=soft] .wi::after,[data-motion=soft] .float::after,
 [data-motion=soft] .foot::after,[data-motion=soft] .top::before,[data-motion=soft] .top::after,[data-motion=soft] .top .tb::after,[data-motion=soft] .cta-ic::after,
 [data-motion=soft] :is(.reel,.says,.ohead,.talk) h2::before,[data-motion=soft] .ohead::before{animation:none!important}
-[data-motion=soft] .fl,[data-motion=none] .fl{opacity:1}
 /* smoothness without taking anything away:
    - while a design is open, the page behind it (which nobody can see) holds its loops, and they go on when it closes
    - a card's shine runs only while that card is on screen
@@ -742,6 +740,98 @@ html.vopen :is(main,.nav,.talk,.foot)::before,html.vopen :is(main,.nav,.talk,.fo
 
 
 [data-motion=none] *,[data-motion=none] *::before,[data-motion=none] *::after{animation:none!important;transition:none!important}
+/* ================= v5: a studio that moves like a Morph deck ================= */
+
+/* the name: gold and mint foil that rises out of a soft blur, a fine line drawn under it, a light that passes over it */
+.hero h1.wm{position:relative;margin-top:4px;font:700 clamp(54px,7.4vw,112px)/1 Cinzel,Georgia,serif;letter-spacing:.03em;direction:ltr;white-space:nowrap;text-align:center}
+.wm .w{display:inline-block;padding:0 .02em;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.6px #fff3;filter:drop-shadow(0 12px 24px #000b);animation:wmIn 1.25s cubic-bezier(.2,.8,.2,1) both .3s}
+.wm .w1{background-image:linear-gradient(180deg,#fff8de 0%,#f6d98f 22%,#e4ae4f 48%,#9f6a1c 66%,#eec46d 84%,#fde9b4 100%)}
+.wm .w2{background-image:linear-gradient(180deg,#f2fffc 0%,#b8f7ee 22%,#4dc8bb 50%,#177a73 68%,#77dfd3 84%,#cdfcf5 100%);animation-delay:.48s}
+@keyframes wmIn{from{opacity:0;transform:translateY(.3em) scale(1.07);filter:blur(14px) drop-shadow(0 12px 24px #000b)}to{opacity:1;transform:none;filter:blur(0) drop-shadow(0 12px 24px #000b)}}
+.wm::after{content:"";display:block;width:min(62%,380px);height:2px;margin:.16em auto 0;border-radius:2px;background:linear-gradient(90deg,#e6b95e00,#e6b95e 22%,#fff7dc 50%,#6fe0d4 78%,#6fe0d400);transform:scaleX(0);animation:lineIn 1.2s cubic-bezier(.2,.8,.2,1) 1.15s both}
+@keyframes lineIn{to{transform:none}}
+.gl{position:absolute;left:0;right:0;top:-.12em;bottom:0;overflow:hidden;pointer-events:none}
+.gl>i{position:absolute;top:0;bottom:0;left:0;width:30%;font-style:normal;-webkit-mask:linear-gradient(90deg,#0000,#000 40% 60%,#0000);mask:linear-gradient(90deg,#0000,#000 40% 60%,#0000);transform:translateX(-100%);animation:glw 7s cubic-bezier(.5,0,.3,1) 3.4s infinite}
+.gl b{position:absolute;top:.12em;left:0;width:333.333%;padding:0;text-align:center;white-space:nowrap;font:inherit;letter-spacing:inherit;line-height:inherit;color:#fffdf4;transform:translateX(30%);animation:glc 7s cubic-bezier(.5,0,.3,1) 3.4s infinite}
+.gl b span{display:inline-block;padding:0 .02em}
+@keyframes glw{0%{transform:translateX(-100%)}30%,100%{transform:translateX(333.333%)}}
+@keyframes glc{0%{transform:translateX(30%)}30%,100%{transform:translateX(-100%)}}
+@media(max-width:700px){
+  .hero h1.wm{font-size:min(86px,calc((100vw - 44px) / 4.55));line-height:.98}
+  .wm .w,.gl b span{display:block}
+  .wm::after{margin-top:.12em}
+}
+
+/* the designs circle the logo like planets: one turning ring, each card turned back so it always faces you */
+.hero .wrap{gap:4px;padding-top:6px}
+.stage{--R:150px;--L:74px;--lw:112px;--P:820px;position:relative;width:100%;height:268px;margin:2px 0 -14px}
+@media(min-width:701px){.stage{--R:250px;--L:112px;--lw:136px;--P:1100px;height:360px;margin-bottom:-10px}}
+@media(min-width:1101px){.stage{--R:340px;--L:142px;--lw:150px;--P:1500px;height:420px;margin-top:-6px}}
+.o-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;perspective:var(--P)}
+.o-ring{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(0);animation:orA 60s linear infinite}
+@keyframes orA{to{transform:rotateX(-20deg) rotateY(-1turn)}}
+.o-pos{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateY(var(--a)) translateZ(var(--R)) rotateY(calc(var(--a) * -1))}
+.o-card{position:absolute;display:block;width:calc(var(--L) * min(1, var(--ar)));height:calc(var(--L) / max(1, var(--ar)));left:calc(var(--L) * min(1, var(--ar)) / -2);top:calc(var(--L) / max(1, var(--ar)) / -2);
+  border-radius:8px;overflow:hidden;background:#0d2c31;box-shadow:0 18px 34px -12px #000e,0 0 0 1px #f7dfa055;transform:rotateY(0) rotateX(20deg);animation:orB 60s linear infinite;cursor:pointer}
+@keyframes orB{to{transform:rotateY(1turn) rotateX(20deg)}}
+.o-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;animation:oin 1.4s cubic-bezier(.2,.8,.2,1) .7s both}
+.o-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(140deg,#ffffff4d,#fff0 38%,#0000 62%,#00000047)}
+@keyframes oin{from{opacity:0}}
+.stage .ring{position:absolute;display:block;left:calc(var(--lw) / -2);top:calc(var(--lw) / -2);width:var(--lw);height:var(--lw);transform:translateZ(1px)}
+.stage .mark{display:block;width:100%;height:auto}
+.stage::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--R) * 2.3);height:calc(var(--R) * .8);margin:calc(var(--R) * -.1) 0 0 calc(var(--R) * -1.15);border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#3fbcb02e,#e6b95e14 55%,#e6b95e00)}
+.stage .ring::before{inset:-40%;background:radial-gradient(closest-side,#e6b95e47,#3fbcb026 58%,#3fbcb000)}
+.off .o-ring,.off .o-card{animation:none}
+.hero .net{opacity:.5}
+
+/* the rotating word under the name sits in a soft glass pill */
+.hero .rot{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 16px 7px;border-radius:999px;background:#ffffff0a;box-shadow:inset 0 0 0 1px #ffffff17}
+.hero .name>p:not(.rot){margin-top:12px;font-size:clamp(17.5px,1.9vw,23px);color:#e2efec}
+.acts{margin-top:14px}
+
+/* moving between the home page and a section: the tile you tap grows into the section's title band, the top bar stays still */
+.nav{view-transition-name:nav}
+::view-transition-group(nav){animation:none}
+::view-transition-group(morph){animation-duration:.62s;animation-timing-function:cubic-bezier(.2,.85,.25,1)}
+::view-transition-old(morph),::view-transition-new(morph){height:100%;width:100%;object-fit:cover;overflow:clip}
+::view-transition-old(morph){animation:.32s ease-out both vtF}
+::view-transition-new(morph){animation:.46s ease-in .1s both vtI}
+@keyframes vtF{to{opacity:0}}
+@keyframes vtI{from{opacity:0}}
+::view-transition-old(root){animation:.34s cubic-bezier(.4,0,1,1) both vtOut}
+::view-transition-new(root){animation:.55s cubic-bezier(.2,.8,.2,1) .06s both vtIn}
+@keyframes vtOut{to{opacity:0;transform:scale(.975)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(24px)}}
+html.lang-swap::view-transition-old(root){animation:.3s ease-in both vtOut}
+html.lang-swap::view-transition-new(root){animation:.45s cubic-bezier(.2,.8,.2,1) both vtSide}
+@keyframes vtSide{from{opacity:0;transform:translateX(var(--vx,-28px))}}
+
+/* opening a design: its picture flies from the card into the viewer */
+.zoomer{position:fixed;z-index:9;margin:0;border-radius:12px;object-fit:cover;object-position:top;transform-origin:0 0;pointer-events:none;box-shadow:0 34px 70px -24px #000;background:#0d2c31}
+dialog#box[open]{animation:boxIn .3s ease-out both}
+@keyframes boxIn{from{opacity:0}}
+dialog#box.closing{animation:boxOut .2s ease-in both}
+@keyframes boxOut{to{opacity:0}}
+
+/* pictures drift a little while you scroll (the browser does it on the graphics side, nothing runs when you stop) */
+@supports (animation-timeline:view()){
+  .tile picture img{scale:1.1;animation:parY linear both;animation-timeline:view()}
+  .big picture img{animation:kb 16s ease-in-out infinite alternate,parY linear both;animation-timeline:auto,view()}
+  .card .pic img{scale:1.08;animation:parY2 linear both;animation-timeline:view()}
+  .track img{scale:1}
+  @keyframes parY{from{translate:0 -4.5%}to{translate:0 4.5%}}
+  @keyframes parY2{from{translate:0 -3.5%}to{translate:0 3.5%}}
+}
+
+/* a section's title band: a light that turns round its icon */
+.top .tb::before{content:"";position:absolute;inset:-11px;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,#e6b95e00 0 60%,#c48c2c 74%,#fff6d8 86%,#8ff0e4 92%,#8ff0e400 99%);
+  -webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,#0000 calc(100% - 2.5px),#000 calc(100% - 2px));animation:spin 4.2s linear infinite}
+[data-motion=soft] .top .tb::before{animation:none!important}
+
+/* small finishing touches */
+::selection{background:#e6b95e;color:#1a1203}
+html{scrollbar-color:#2f6b70 #041316}
+@media(hover:hover){::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:#041316}::-webkit-scrollbar-thumb{border:3px solid #041316;border-radius:11px;background:linear-gradient(#e6b95e,#3fbcb0)}}
 </style>
 </head>
 <body>
@@ -758,9 +848,9 @@ html.vopen :is(main,.nav,.talk,.foot)::before,html.vopen :is(main,.nav,.talk,.fo
 
 <main>
 <div id="home">
-  <header class="hero"><div class="sky" aria-hidden="true"><div class="lay l1"><i class="aura a1"></i><i class="aura a2"></i><i class="aura a3"></i><i class="beam"></i><svg class="net" viewBox="0 0 1370 220" aria-hidden="true"><g class="lines"><path pathLength="1" d="M40 150L130 60" style="--i:0"/><path pathLength="1" d="M130 60L250 120" style="--i:1"/><path pathLength="1" d="M250 120L330 30" style="--i:2"/><path pathLength="1" d="M330 30L440 100" style="--i:3"/><path pathLength="1" d="M440 100L560 40" style="--i:4"/><path pathLength="1" d="M560 40L640 140" style="--i:5"/><path pathLength="1" d="M640 140L780 70" style="--i:6"/><path pathLength="1" d="M780 70L880 130" style="--i:7"/><path pathLength="1" d="M880 130L1000 36" style="--i:8"/><path pathLength="1" d="M1000 36L1110 110" style="--i:9"/><path pathLength="1" d="M1110 110L1230 50" style="--i:10"/><path pathLength="1" d="M1230 50L1330 140" style="--i:11"/><path pathLength="1" d="M130 60L330 30" style="--i:12"/><path pathLength="1" d="M330 30L560 40" style="--i:13"/><path pathLength="1" d="M560 40L780 70" style="--i:14"/><path pathLength="1" d="M780 70L1000 36" style="--i:15"/><path pathLength="1" d="M1000 36L1230 50" style="--i:16"/><path pathLength="1" d="M40 150L250 120" style="--i:17"/><path pathLength="1" d="M250 120L300 190" style="--i:18"/><path pathLength="1" d="M300 190L440 100" style="--i:19"/><path pathLength="1" d="M440 100L640 140" style="--i:20"/><path pathLength="1" d="M640 140L720 195" style="--i:21"/><path pathLength="1" d="M720 195L880 130" style="--i:22"/><path pathLength="1" d="M880 130L1060 190" style="--i:23"/><path pathLength="1" d="M1060 190L1110 110" style="--i:24"/><path pathLength="1" d="M40 150L300 190" style="--i:25"/><path pathLength="1" d="M300 190L640 140" style="--i:26"/><path pathLength="1" d="M720 195L780 70" style="--i:27"/><path pathLength="1" d="M1060 190L1330 140" style="--i:28"/><path pathLength="1" d="M880 130L1110 110" style="--i:29"/></g><g class="dots"><circle cx="40" cy="150" r="4.5" style="--i:0"/><circle cx="130" cy="60" r="3" style="--i:1"/><circle cx="250" cy="120" r="3" style="--i:2"/><circle cx="330" cy="30" r="4.5" style="--i:3"/><circle cx="440" cy="100" r="3" style="--i:4"/><circle cx="560" cy="40" r="3" style="--i:5"/><circle cx="640" cy="140" r="4.5" style="--i:6"/><circle cx="780" cy="70" r="3" style="--i:7"/><circle cx="880" cy="130" r="3" style="--i:8"/><circle cx="1000" cy="36" r="4.5" style="--i:9"/><circle cx="1110" cy="110" r="3" style="--i:10"/><circle cx="1230" cy="50" r="3" style="--i:11"/><circle cx="1330" cy="140" r="4.5" style="--i:12"/><circle cx="300" cy="190" r="3" style="--i:13"/><circle cx="720" cy="195" r="3" style="--i:14"/><circle cx="1060" cy="190" r="4.5" style="--i:15"/></g></svg></div><div class="lay l2"><span class="glints"><i style="--x:7%;--y:16%;--s:26px;--t:0s"></i><i style="--x:17%;--y:44%;--s:14px;--t:1.7s"></i><i style="--x:29%;--y:8%;--s:18px;--t:3.1s"></i><i style="--x:73%;--y:10%;--s:24px;--t:0.9s"></i><i style="--x:86%;--y:38%;--s:16px;--t:2.4s"></i><i style="--x:94%;--y:16%;--s:12px;--t:3.8s"></i><i style="--x:64%;--y:30%;--s:12px;--t:4.4s"></i><i style="--x:40%;--y:22%;--s:10px;--t:2s"></i><i style="--x:56%;--y:6%;--s:16px;--t:3.5s"></i><i style="--x:12%;--y:80%;--s:14px;--t:1.2s"></i><i style="--x:90%;--y:78%;--s:18px;--t:4.8s"></i></span><span class="dust"><i style="--x:6%;--s:7px;--p:9s;--t:0s"></i><i style="--x:14%;--s:5px;--p:11s;--t:3.2s"></i><i style="--x:23%;--s:9px;--p:10s;--t:6.1s"></i><i style="--x:31%;--s:6px;--p:12s;--t:1.4s"></i><i style="--x:42%;--s:8px;--p:9.5s;--t:4.6s"></i><i style="--x:51%;--s:5px;--p:11.5s;--t:7.3s"></i><i style="--x:60%;--s:7px;--p:10.5s;--t:2.2s"></i><i style="--x:69%;--s:9px;--p:12s;--t:5.4s"></i><i style="--x:77%;--s:6px;--p:9s;--t:8.1s"></i><i style="--x:85%;--s:8px;--p:11s;--t:0.8s"></i><i style="--x:93%;--s:5px;--p:10s;--t:3.9s"></i><i style="--x:37%;--s:4px;--p:13s;--t:9.2s"></i></span><i class="shoot" style="--x:6%;--y:14%;--p:9s;--t:3s"></i><i class="shoot" style="--x:38%;--y:3%;--p:13s;--t:7.5s"></i></div><div class="lay l3"><!--sd:floaters--><span class="fl f1"><img src="img/work/onswik/cover.webp" width="420" height="840" alt="" decoding="async" fetchpriority="low"></span><span class="fl f2"><img src="img/work/silent-witness/cover.webp" width="600" height="338" alt="" decoding="async" fetchpriority="low"></span><span class="fl f3"><img src="img/work/fosfomycin/cover.webp" width="480" height="340" alt="" decoding="async" fetchpriority="low"></span><span class="fl f4"><img src="img/work/januvia-box/cover.webp" width="480" height="360" alt="" decoding="async" fetchpriority="low"></span><span class="fl f5"><img src="img/work/hbv/cover.webp" width="420" height="840" alt="" decoding="async" fetchpriority="low"></span><!--/sd:floaters--></div></div><div class="wrap">
-    <span class="ring"><i class="orbit"><b></b></i><i class="orbit o2"><b></b></i><i class="orbit o3"><b></b></i><img class="mark" src="img/logo.webp" width="420" height="420" alt=""></span>
-    <div class="name"><h1><span>Smart</span> <span>Design</span><span class="gl" aria-hidden="true"><i><b>Smart Design</b></i></span></h1><p data-k="hero.tag" data-ar="المطلوب عليك، والتصميم علينا." data-en="Your task, our design.">المطلوب عليك، والتصميم علينا.</p><p class="rot"><span data-k="hero.we" data-ar="بنصمم:" data-en="We design:">بنصمم:</span> <span class="words" id="words" aria-live="off"></span></p></div>
+  <header class="hero"><div class="sky" aria-hidden="true"><div class="lay l1"><i class="aura a1"></i><i class="aura a2"></i><i class="aura a3"></i><i class="beam"></i><svg class="net" viewBox="0 0 1370 220" aria-hidden="true"><g class="lines"><path pathLength="1" d="M40 150L130 60" style="--i:0"/><path pathLength="1" d="M130 60L250 120" style="--i:1"/><path pathLength="1" d="M250 120L330 30" style="--i:2"/><path pathLength="1" d="M330 30L440 100" style="--i:3"/><path pathLength="1" d="M440 100L560 40" style="--i:4"/><path pathLength="1" d="M560 40L640 140" style="--i:5"/><path pathLength="1" d="M640 140L780 70" style="--i:6"/><path pathLength="1" d="M780 70L880 130" style="--i:7"/><path pathLength="1" d="M880 130L1000 36" style="--i:8"/><path pathLength="1" d="M1000 36L1110 110" style="--i:9"/><path pathLength="1" d="M1110 110L1230 50" style="--i:10"/><path pathLength="1" d="M1230 50L1330 140" style="--i:11"/><path pathLength="1" d="M130 60L330 30" style="--i:12"/><path pathLength="1" d="M330 30L560 40" style="--i:13"/><path pathLength="1" d="M560 40L780 70" style="--i:14"/><path pathLength="1" d="M780 70L1000 36" style="--i:15"/><path pathLength="1" d="M1000 36L1230 50" style="--i:16"/><path pathLength="1" d="M40 150L250 120" style="--i:17"/><path pathLength="1" d="M250 120L300 190" style="--i:18"/><path pathLength="1" d="M300 190L440 100" style="--i:19"/><path pathLength="1" d="M440 100L640 140" style="--i:20"/><path pathLength="1" d="M640 140L720 195" style="--i:21"/><path pathLength="1" d="M720 195L880 130" style="--i:22"/><path pathLength="1" d="M880 130L1060 190" style="--i:23"/><path pathLength="1" d="M1060 190L1110 110" style="--i:24"/><path pathLength="1" d="M40 150L300 190" style="--i:25"/><path pathLength="1" d="M300 190L640 140" style="--i:26"/><path pathLength="1" d="M720 195L780 70" style="--i:27"/><path pathLength="1" d="M1060 190L1330 140" style="--i:28"/><path pathLength="1" d="M880 130L1110 110" style="--i:29"/></g><g class="dots"><circle cx="40" cy="150" r="4.5" style="--i:0"/><circle cx="130" cy="60" r="3" style="--i:1"/><circle cx="250" cy="120" r="3" style="--i:2"/><circle cx="330" cy="30" r="4.5" style="--i:3"/><circle cx="440" cy="100" r="3" style="--i:4"/><circle cx="560" cy="40" r="3" style="--i:5"/><circle cx="640" cy="140" r="4.5" style="--i:6"/><circle cx="780" cy="70" r="3" style="--i:7"/><circle cx="880" cy="130" r="3" style="--i:8"/><circle cx="1000" cy="36" r="4.5" style="--i:9"/><circle cx="1110" cy="110" r="3" style="--i:10"/><circle cx="1230" cy="50" r="3" style="--i:11"/><circle cx="1330" cy="140" r="4.5" style="--i:12"/><circle cx="300" cy="190" r="3" style="--i:13"/><circle cx="720" cy="195" r="3" style="--i:14"/><circle cx="1060" cy="190" r="4.5" style="--i:15"/></g></svg></div><div class="lay l2"><span class="glints"><i style="--x:7%;--y:16%;--s:26px;--t:0s"></i><i style="--x:17%;--y:44%;--s:14px;--t:1.7s"></i><i style="--x:29%;--y:8%;--s:18px;--t:3.1s"></i><i style="--x:73%;--y:10%;--s:24px;--t:0.9s"></i><i style="--x:86%;--y:38%;--s:16px;--t:2.4s"></i><i style="--x:94%;--y:16%;--s:12px;--t:3.8s"></i><i style="--x:64%;--y:30%;--s:12px;--t:4.4s"></i><i style="--x:40%;--y:22%;--s:10px;--t:2s"></i><i style="--x:56%;--y:6%;--s:16px;--t:3.5s"></i><i style="--x:12%;--y:80%;--s:14px;--t:1.2s"></i><i style="--x:90%;--y:78%;--s:18px;--t:4.8s"></i></span><span class="dust"><i style="--x:6%;--s:7px;--p:9s;--t:0s"></i><i style="--x:14%;--s:5px;--p:11s;--t:3.2s"></i><i style="--x:23%;--s:9px;--p:10s;--t:6.1s"></i><i style="--x:31%;--s:6px;--p:12s;--t:1.4s"></i><i style="--x:42%;--s:8px;--p:9.5s;--t:4.6s"></i><i style="--x:51%;--s:5px;--p:11.5s;--t:7.3s"></i><i style="--x:60%;--s:7px;--p:10.5s;--t:2.2s"></i><i style="--x:69%;--s:9px;--p:12s;--t:5.4s"></i><i style="--x:77%;--s:6px;--p:9s;--t:8.1s"></i><i style="--x:85%;--s:8px;--p:11s;--t:0.8s"></i><i style="--x:93%;--s:5px;--p:10s;--t:3.9s"></i><i style="--x:37%;--s:4px;--p:13s;--t:9.2s"></i></span><i class="shoot" style="--x:6%;--y:14%;--p:9s;--t:3s"></i><i class="shoot" style="--x:38%;--y:3%;--p:13s;--t:7.5s"></i></div></div><div class="wrap">
+    <div class="stage"><div class="o-scene"><div class="o-ring" aria-hidden="true"><!--sd:floaters--><span class="o-pos" style="--a:0deg;--ar:0.5"><span class="o-card" data-id="onswik"><img src="img/work/onswik/cover.webp" width="420" height="840" alt="" decoding="async" fetchpriority="low"></span></span><span class="o-pos" style="--a:36deg;--ar:1.775"><span class="o-card" data-id="silent-witness"><img src="img/work/silent-witness/cover.webp?v=1797627990151" width="600" height="338" alt="" decoding="async" fetchpriority="low"></span></span><span class="o-pos" style="--a:72deg;--ar:0.769"><span class="o-card" data-id="proteins"><img src="img/work/proteins/cover.webp" width="400" height="520" alt="" decoding="async" fetchpriority="low"></span></span><span class="o-pos" style="--a:108deg;--ar:1.412"><span class="o-card" data-id="fosfomycin"><img src="img/work/fosfomycin/cover.webp" width="480" height="340" alt="" decoding="async" fetchpriority="low"></span></span><span class="o-pos" style="--a:144deg;--ar:0.5"><span class="o-card" data-id="hbv"><img src="img/work/hbv/cover.webp" width="420" height="840" alt="" decoding="async" fetchpriority="low"></span></span><span class="o-pos" style="--a:180deg;--ar:1.333"><span class="o-card" data-id="januvia-box"><img src="img/work/januvia-box/cover.webp" width="480" height="360" alt="" decoding="async" fetchpriority="low"></span></span><span class="o-pos" style="--a:216deg;--ar:1.775"><span class="o-card" data-id="ion-chromatography"><img src="img/work/ion-chromatography/cover.webp?v=1797627990151" width="600" height="338" alt="" decoding="async" fetchpriority="low"></span></span><span class="o-pos" style="--a:252deg;--ar:0.5"><span class="o-card" data-id="zika"><img src="img/work/zika/cover.webp" width="420" height="840" alt="" decoding="async" fetchpriority="low"></span></span><span class="o-pos" style="--a:288deg;--ar:1.333"><span class="o-card" data-id="card-onswik"><img src="img/work/card-onswik/cover.webp" width="480" height="360" alt="" decoding="async" fetchpriority="low"></span></span><span class="o-pos" style="--a:324deg;--ar:0.769"><span class="o-card" data-id="grassland"><img src="img/work/grassland/cover.webp" width="400" height="520" alt="" decoding="async" fetchpriority="low"></span></span><!--/sd:floaters--></div><span class="ring"><i class="orbit"><b></b></i><i class="orbit o3"><b></b></i><img class="mark" src="img/logo.webp" width="420" height="420" alt=""></span></div></div>
+    <div class="name"><h1 class="wm"><span class="w w1">Smart</span> <span class="w w2">Design</span><span class="gl" aria-hidden="true"><i><b><span class="g1">Smart</span> <span class="g2">Design</span></b></i></span></h1><p data-k="hero.tag" data-ar="المطلوب عليك، والتصميم علينا." data-en="Your task, our design.">المطلوب عليك، والتصميم علينا.</p><p class="rot"><span data-k="hero.we" data-ar="بنصمم:" data-en="We design:">بنصمم:</span> <span class="words" id="words" aria-live="off"></span></p></div>
     <div class="acts">
       <a class="btn gold" data-link="whatsapp" target="_blank" rel="noopener"><span class="fx" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span data-k="hero.wa" data-ar="اطلب على واتساب" data-en="Order on WhatsApp">اطلب على واتساب</span></a>
       <a class="btn line" href="#order"><span class="fx" aria-hidden="true"></span><span data-k="hero.write" data-ar="اكتب طلبك" data-en="Write your order">اكتب طلبك</span></a>

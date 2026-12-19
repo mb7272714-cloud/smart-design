@@ -83,7 +83,7 @@ function card(w,u,i,first,list){
   const chip=el("span","chip"+(hasShow(w)||w.video?" play-chip":""));
   chip.innerHTML=hasShow(w)||w.video?'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M10.5 7.5v6M7.5 10.5h6"/></svg>';
   chip.append(el("span","",hasShow(w)?T("card.show","شوف العرض","Watch the show"):w.video?T("card.play","شغّل الفيديو","Play the video"):T("card.zoom","اضغط للتكبير","Tap to enlarge"))); p.append(chip);
-  b.append(p,h,el("small","",note(w,u))); b.onclick=()=>show(w,m.currentSrc,list); if(farSeen){b.classList.add("far");farSeen.observe(b)} return b;
+  b.append(p,h,el("small","",note(w,u))); b.onclick=()=>{show(w,m.currentSrc,list);zoomFrom(m)}; if(farSeen){b.classList.add("far");farSeen.observe(b)} return b;
 }
 function section(k){
   const key=k+lang+phone.matches; if(built.has(key)) return built.get(key);
@@ -115,7 +115,10 @@ function show(w,cover,list,d){
   $("cap").replaceChildren(Object.assign(el("bdi","",w[lang]),{dir:dirOf(w[lang])}));
   const u=wa(T("wa.like","السلام عليكم، عايز تصميم زي: ","Hello, I would like a design like: ")+w[lang]); $("like").hidden=!u; if(u)$("like").href=u;
   const many=!!ring&&ring.length>1&&at>-1; $("prev").hidden=$("next").hidden=!many; $("count").textContent=many?(at+1)+" / "+ring.length:"";
-  if(!box.open){ box.showModal(); history.pushState({view:1},""); document.documentElement.style.overflow="hidden"; document.documentElement.classList.add("vopen") }
+  // opened again while it was still fading away (the arrows still work then): it stays, with its place in the history back
+  const back=!!shut.t; box.classList.remove("closing"); clearTimeout(shut.t); shut.t=0;
+  document.documentElement.style.overflow="hidden"; document.documentElement.classList.add("vopen");
+  if(!box.open||back){ if(!box.open) box.showModal(); history.pushState({view:1},"") }
   see.disconnect(); view.classList.toggle("side",!!d); if(d) view.style.setProperty("--sx",d*(lang==="ar"?-70:70)+"px");
   view.classList.remove("zoom");
   const film=()=>{const f=el("video");f.controls=f.playsInline=true;f.muted=w.cat==="slides";f.preload="metadata";f.poster=file(w,"cover.webp");f.src="video/"+w.id+".mp4"+ver(w.id);f.play().catch(()=>{});return f};
@@ -137,7 +140,25 @@ function show(w,cover,list,d){
   }
   view.scrollTop=0; view.focus({preventScroll:true});
 }
-function shut(){ see.disconnect(); ring=null; document.documentElement.style.overflow=""; document.documentElement.classList.remove("vopen"); view.replaceChildren(); if(box.open) box.close() }
+function shut(){
+  see.disconnect(); ring=null; document.documentElement.style.overflow=""; document.documentElement.classList.remove("vopen");
+  if(!box.open||calm.matches){ view.replaceChildren(); if(box.open) box.close(); return }
+  // the viewer fades away before it closes
+  box.classList.add("closing"); shut.t=setTimeout(()=>{ shut.t=0; box.classList.remove("closing"); if(box.open) box.close(); view.replaceChildren() },190);
+}
+// opening a design: a copy of its picture flies from where you tapped into the viewer
+function zoomFrom(img){
+  if(calm.matches||!img||!img.naturalWidth||document.documentElement.dataset.motion==="none") return;
+  const r=img.getBoundingClientRect(); if(!r.width||r.bottom<0||r.top>innerHeight) return;
+  requestAnimationFrame(()=>{
+    const t=view.querySelector("img,video"); if(!t) return;
+    const q=t.getBoundingClientRect(), qh=Math.min(q.height,innerHeight-q.top); if(!q.width||qh<20) return;
+    const c=el("img","zoomer"); c.alt=""; c.src=img.currentSrc||img.src;
+    c.style.cssText=`left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${qh}px`; box.append(c);
+    const a=c.animate([{transform:`translate(${r.left-q.left}px,${r.top-q.top}px) scale(${r.width/q.width},${r.height/qh})`},{transform:"none"}],{duration:480,easing:"cubic-bezier(.2,.85,.25,1)"});
+    a.onfinish=()=>{c.animate([{opacity:1},{opacity:0}],{duration:240,easing:"ease-out"}).onfinish=()=>c.remove()};
+  });
+}
 function step(d){ if(!ring||ring.length<2||at<0) return; const n=ring[(at+d+ring.length)%ring.length]; show(n,coversOf(n)[0],null,d) }
 $("prev").onclick=()=>step(-1); $("next").onclick=()=>step(1);
 addEventListener("keydown",e=>{
@@ -159,14 +180,23 @@ box.oncancel=e=>{e.preventDefault();history.back()};
 const spots={}; let now="", fresh=false;
 history.scrollRestoration="manual";
 addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a) fresh=!a.classList.contains("back")},true);
-addEventListener("popstate",()=>{if(box.open) shut()});
+addEventListener("popstate",()=>{if(box.open&&!box.classList.contains("closing")) shut()});
 addEventListener("hashchange",()=>{spots[now]=scrollY;go()});
 phone.onchange=()=>{go(true);if(typeof langLabel==="function")langLabel()};
 const calm={matches:false}; // the owner wants the motion on every device
+const inView=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight};
 function go(keep){
   const id=location.hash.slice(1), stay=!CATS[id]&&!$("home").hidden;
-  // a soft hand-over between home and sections where the browser can do it
-  if(!keep&&!stay&&document.startViewTransition&&!calm.matches&&!box.open){document.startViewTransition(()=>move(keep));return}
+  // where the browser can, the move morphs: the tile you tapped grows into the section's title band, and shrinks back into it on the way home
+  if(!keep&&!stay&&document.startViewTransition&&!calm.matches&&!box.open){
+    const from=now, to=CATS[id]?id:"", tileOf=k=>document.querySelector(`.tile[href="#${k}"] picture`), band=()=>document.querySelector("#section .top");
+    let a=from?band():tileOf(to); if(!inView(a)) a=null;
+    if(a) a.style.viewTransitionName="morph";
+    const vt=document.startViewTransition(()=>{ if(a) a.style.viewTransitionName=""; move(keep);
+      const b=to?band():tileOf(from); if(a&&inView(b)) b.style.viewTransitionName="morph" });
+    vt.finished.finally(()=>all(".tile picture,#section .top").forEach(e=>e.style.viewTransitionName=""));
+    return;
+  }
   move(keep);
 }
 function move(keep){
@@ -444,7 +474,13 @@ function paint(first){
   for(const k of ["time","payment"]){const v=ORDER[k][lang]||ORDER[k].ar;$(k).textContent=v;$(k).parentNode.hidden=!v}
   go(true);
 }
-$("lang").onclick=()=>{lang=t("en","ar");try{localStorage.setItem("sd-lang",lang)}catch(e){}paint();fitName();navMore()};
+$("lang").onclick=()=>{
+  const swap=()=>{lang=t("en","ar");try{localStorage.setItem("sd-lang",lang)}catch(e){}paint();fitName();navMore()}, r=document.documentElement;
+  if(!document.startViewTransition||calm.matches) return swap();
+  // the page slides the way the new language reads
+  r.classList.add("lang-swap"); r.style.setProperty("--vx",lang==="ar"?"-28px":"28px");
+  document.startViewTransition(swap).finished.finally(()=>r.classList.remove("lang-swap"));
+};
 paint(true); if(location.hash.length>1&&!now) go();
 
 /* ---------- the name in the header always fits next to the logo ---------- */
@@ -513,13 +549,15 @@ const watch=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)ret
 }),{rootMargin:"0px 0px -12% 0px"});  // a tall box (the order form) shows as soon as its top comes in
 all(".reveal,[data-count],[data-num]").forEach(e=>watch.observe(e));
 rise(all(".tile")); window.SD_OK=1;
+{ const cards=[...all(".o-card[data-id]")], list=cards.map(c=>WORKS.find(w=>w.id===c.dataset.id)).filter(Boolean);
+  cards.forEach(c=>{const w=WORKS.find(x=>x.id===c.dataset.id);if(w)c.addEventListener("click",()=>{const m=c.querySelector("img");show(w,m.currentSrc||m.src,list);zoomFrom(m)})}) }
 function belt(){
   // a mixed run of covers: one from each section in turn
   const pref=["posters","brochures","research","flyers","cards","labels","team","boxes","slides"].filter(k=>CATS[k]);
   const lists=[...pref,...IDS.filter(k=>!pref.includes(k)&&k!=="video"&&k!=="logos")].map(k=>worksOf(k).slice());
   const max=phone.matches?20:30, pick=[]; for(let i=0;pick.length<max&&i<20;i++) for(const l of lists){const w=l.shift(); if(w&&!w.video) pick.push(w)}
   const fill=(id,list)=>{const tr=$(id),items=list.map(w=>{const b=el("button"),m=new Image(),src=coversOf(w);b.type="button";b.setAttribute("aria-label",w[lang]);m.alt="";m.decoding="async";m.loading="lazy";
-      m.onerror=()=>{src.shift();if(src[0])m.src=src[0];else m.onerror=null};m.src=src[0];b.append(m);b.onclick=()=>show(w,m.currentSrc,list);return b});
+      m.onerror=()=>{src.shift();if(src[0])m.src=src[0];else m.onerror=null};m.src=src[0];b.append(m);b.onclick=()=>{show(w,m.currentSrc,list);zoomFrom(m)};return b});
     // the run is doubled so the loop never shows a seam
     tr.replaceChildren(...items,...items.map(b=>{const c=b.cloneNode(true);c.tabIndex=-1;c.setAttribute("aria-hidden","true");c.onclick=b.onclick;return c}));};
   fill("track",pick.filter((_,i)=>i%2===0)); fill("track2",pick.filter((_,i)=>i%2===1));
