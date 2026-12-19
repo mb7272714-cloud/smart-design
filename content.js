@@ -33,6 +33,11 @@ const ORDER = {
 
 // بتتغير لوحدها لما صورة تتبدل من لوحة التحكم، عشان المتصفح يجيب الصورة الجديدة
 const VERSIONS = {
+  "home/research": 1797690000000,
+  "home/posters": 1797690000000,
+  "home/flyers": 1797690000000,
+  "home/brochures": 1797690000000,
+  "home/cards": 1797690000000,
   "fashion": 1797627990151,
   "ion-chromatography": 1797627990151,
   "khodralab": 1797627990151,
@@ -211,6 +216,7 @@ const WORKS = [
   // ── ليبل وستيكرات ──
   { id: "green-tea", cat: "labels", pages: 1, ar: "ليبل Green Tea Serum", en: "Green Tea Serum label", bg: "#ffffff", fit: true },
   { id: "foundayo-stickers", cat: "labels", pages: 1, ar: "ستيكرات Foundayo", en: "Foundayo stickers" },
+  { id: "zestora-labels", cat: "labels", pages: 3, ar: "ليبلات Zestora", en: "Zestora labels", bg: "#f6f1e7" },
 
   // ── علب الأدوية ──
   { id: "onswik-box", cat: "boxes", pages: 2, ar: "علبة Onswik", en: "Onswik box" },
