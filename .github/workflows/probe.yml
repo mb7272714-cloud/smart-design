@@ -1,0 +1,15 @@
+name: probe
+on:
+  push:
+    branches: [ci-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -c "import sys; print(sys.version)"; nproc; free -m; which soffice ffmpeg || true; python3 -m pip --version
+      - run: |
+          git config user.name "Smart Design"; git config user.email "smartdesign-eg@users.noreply.github.com"
+          date -u > .github/probe-ran.txt; git add .github/probe-ran.txt; git commit -m "probe: the automatic step can write back"; git push
