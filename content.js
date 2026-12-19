@@ -180,6 +180,14 @@ const WORKS = [
   { id: "article-covers",     cat: "research", pages: 4,  ar: "أغلفة مقالات Parasitology",  en: "Parasitology article covers" },
   { id: "osha",               cat: "research", pages: 10, ar: "OSHA Inspections and Citations", en: "OSHA Inspections and Citations" },
   { id: "sahha-report",       cat: "research", pages: 12, ar: "Sahha", en: "Sahha", arNote: "تقرير مشروع، 12 صفحة", enNote: "Startup report, 12 pages" },
+  { id: "thermometers-navy",  cat: "research", pages: 6,  ar: "Thermometers",               en: "Thermometers" },
+  { id: "lenses",             cat: "research", pages: 6,  ar: "Convex and Concave Lenses",  en: "Convex and Concave Lenses" },
+  { id: "pilocarpine",        cat: "research", pages: 7,  ar: "Pilocarpine",                en: "Pilocarpine" },
+  { id: "thermometers-red",   cat: "research", pages: 6,  ar: "Thermometers",               en: "Thermometers" },
+  { id: "energy-rationalization", cat: "research", pages: 5, ar: "Energy Rationalization", en: "Energy Rationalization" },
+  { id: "chirality",          cat: "research", pages: 4,  ar: "Chirality & Racemic Mixtures", en: "Chirality & Racemic Mixtures" },
+  { id: "thermometers-classic", cat: "research", pages: 6, ar: "Thermometers",              en: "Thermometers" },
+  { id: "milk-adulteration",  cat: "research", pages: 6,  ar: "Milk Adulteration",          en: "Milk Adulteration" },
 
   { id: "ozempic-video",      cat: "video", video: true, pages: 1, ar: "Ozempic في دقيقة", en: "Ozempic in one minute" },
 
