@@ -324,4 +324,4 @@ const FORM = {
 const TEXTS = {};
 
 // 9) الشكل: الحركة (full كتير، soft هادية، none من غير حركة) والتصميمات اللي بتلف حوالين اللوجو في الهيدر
-const LOOK = { motion: "full", floaters: ["onswik", "silent-witness", "proteins", "fosfomycin", "hbv", "januvia-box", "ion-chromatography", "zika", "card-onswik", "grassland"] };
+const LOOK = { motion: "full", floaters: ["onswik", "silent-witness", "proteins", "fosfomycin", "hbv", "januvia-box", "hip-tests", "ion-chromatography", "zika", "card-onswik", "grassland", "green-tea"] };

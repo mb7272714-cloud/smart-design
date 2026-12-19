@@ -230,14 +230,17 @@ function closeSheet(back){
 menu.onclick=openSheet; $("sheet-x").onclick=()=>closeSheet(true);
 sheet.addEventListener("click",e=>{if(e.target.closest("a")) closeSheet()});
 
-/* ---------- the header's rotating line ---------- */
-const W=$("words"); let wi=0;
-function words(){ W.replaceChildren(...IDS.filter(k=>k!=="team").map((k,i)=>el("b",i?"":"on",t(CATS[k][0],CATS[k][1])))); wi=0 }
-if(!calm.matches) setInterval(()=>{
-  const b=W.children; if(document.hidden||b.length<2||$("home").hidden||W.closest(".off")) return;
-  const o=b[wi]; o.className="off"; setTimeout(()=>{if(o.className==="off")o.className=""},700);
-  wi=(wi+1)%b.length; b[wi].className="on";
-},2400);
+/* ---------- the header's rotating line: one CSS loop shared by all the words. It runs on the graphics side, so the phone's main thread rests between words ---------- */
+const W=$("words"), STEP=2.4;
+function words(){
+  const L=IDS.filter(k=>k!=="team"), n=L.length, P=n*STEP, mk=(k,c)=>el("b",c,t(CATS[k][0],CATS[k][1]));
+  if(n<2||calm.matches){W.replaceChildren(...L.slice(0,1).map(k=>mk(k,"on")));return}
+  let st=$("wkf"); if(!st){st=document.createElement("style");st.id="wkf";document.head.append(st)}
+  const f=x=>(x/P*100).toFixed(3)+"%";
+  st.textContent=`@keyframes wcyc{0%{opacity:0;transform:translateY(100%);animation-timing-function:cubic-bezier(.2,.8,.2,1)}${f(.6)}{opacity:1;transform:none}${f(STEP)}{opacity:1;transform:none;animation-timing-function:cubic-bezier(.4,0,.6,1)}${f(STEP+.5)},100%{opacity:0;transform:translateY(-100%)}}`;
+  W.style.setProperty("--wp",P+"s");
+  W.replaceChildren(...L.map((k,i)=>{const b=mk(k,"cy");b.style.animationDelay=(i*STEP-P).toFixed(2)+"s";return b}));
+}
 
 /* ---------- the order form: its boxes change with what they order, and it all goes in one WhatsApp message ---------- */
 // each type asks only what matters for it: pages for a paper, slides for a presentation, a size for a poster…
