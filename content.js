@@ -1,4 +1,4 @@
-// آخر نشر من لوحة التحكم: 2026-12-19T10:42:13.742Z
+// آخر نشر من لوحة التحكم: 2026-12-19T10:44:25.094Z
 /* ============================================================
    ده الملف الوحيد اللي بتعدل فيه
    ============================================================ */
@@ -132,6 +132,7 @@ const WORKS = [
   // ── بريزنتيشن ──
   { id: "fashion", cat: "slides", pages: 5, ar: "Fashion & Style", en: "Fashion & Style" },
   { id: "dental", cat: "slides", pages: 9, ar: "Mummifying and Bleaching Agents", en: "Mummifying and Bleaching Agents" },
+  { id: "silent-witness", cat: "slides", pages: 9, ar: "Silent Witness", en: "Silent Witness" },
   { id: "organometallic-chemistry", cat: "slides", pages: 15, ar: "When Chemistry Breaks the Rules", en: "When Chemistry Breaks the Rules" },
   { id: "ion-chromatography", cat: "slides", pages: 18, ar: "Ion Chromatography", en: "Ion Chromatography" },
   { id: "khodralab", cat: "slides", pages: 12, ar: "KhodraLab", en: "KhodraLab", arNote: "عرض مشروع، 12 شريحة", enNote: "Investor pitch, 12 slides" },
@@ -139,7 +140,6 @@ const WORKS = [
   { id: "mulberry", cat: "slides", pages: 18, ar: "Mulberry Leaf", en: "Mulberry Leaf" },
   { id: "green-damietta", cat: "slides", pages: 17, ar: "دمياط الخضراء", en: "Green Damietta" },
   { id: "eucalyptus", cat: "slides", pages: 17, ar: "Eucalyptus Leaf", en: "Eucalyptus Leaf" },
-  { id: "silent-witness", cat: "slides", pages: 9, ar: "Silent Witness", en: "Silent Witness" },
   { id: "cefotaxime", cat: "slides", pages: 14, ar: "Cefotaxime", en: "Cefotaxime" },
   { id: "constipation-drugs", cat: "slides", pages: 23, ar: "Constipation Drugs", en: "Constipation Drugs" },
   { id: "lidocaine-procaine", cat: "slides", pages: 15, ar: "Lidocaine and Procaine", en: "Lidocaine and Procaine" },
