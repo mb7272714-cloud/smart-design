@@ -1,4 +1,4 @@
-// آخر نشر من لوحة التحكم: 2026-12-19T10:45:16.124Z
+// آخر نشر من لوحة التحكم: 2026-12-19T10:46:04.299Z
 /* ============================================================
    ده الملف الوحيد اللي بتعدل فيه
    ============================================================ */
@@ -163,8 +163,8 @@ const WORKS = [
   { id: "penicillin-v", cat: "slides", pages: 8, ar: "Penicillin V", en: "Penicillin V" },
 
   // ── فلاير A4 ──
-  { id: "hip-tests", cat: "flyers", pages: 1, ar: "Hip Joint Special Tests", en: "Hip Joint Special Tests" },
   { id: "flyer-onswik", cat: "flyers", src: "onswik", use: [2], ar: "Onswik", en: "Onswik" },
+  { id: "hip-tests", cat: "flyers", pages: 1, ar: "Hip Joint Special Tests", en: "Hip Joint Special Tests" },
   { id: "dysmenorrhea", cat: "flyers", pages: 1, ar: "Dysmenorrhea", en: "Dysmenorrhea" },
   { id: "flyer-metformin", cat: "flyers", pages: 1, ar: "Metformin", en: "Metformin" },
   { id: "flyer-contafever", cat: "flyers", pages: 1, ar: "Contafever N", en: "Contafever N" },
