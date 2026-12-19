@@ -95,6 +95,8 @@ const WORKS = [
   { id: "electrodiagnosis",   cat: "posters", pages: 1, ar: "Electrodiagnosis",             en: "Electrodiagnosis" },
   { id: "forensic-dentistry", cat: "posters", pages: 1, ar: "Forensic Dentistry",           en: "Forensic Dentistry" },
   { id: "used-cooking-oil",   cat: "posters", pages: 1, ar: "Used Cooking Oil",             en: "Used Cooking Oil" },
+  { id: "food-borne-infections", cat: "posters", pages: 1, ar: "Food-Borne Infections",     en: "Food-Borne Infections" },
+  { id: "microorganisms-cancer", cat: "posters", pages: 1, ar: "Microorganisms as a Novel Therapy Against Cancer", en: "Microorganisms as a Novel Therapy Against Cancer" },
 
   { id: "flyer-onswik",       cat: "flyers", src: "onswik",    use: [2],    ar: "Onswik",               en: "Onswik" },
   { id: "flyer-hbv",          cat: "flyers", src: "hbv",       use: [1],    ar: "Hepatitis B",          en: "Hepatitis B" },
@@ -210,6 +212,8 @@ const WORKS = [
   { id: "thermometers-teal",  cat: "research", pages: 6,  ar: "Thermometers",               en: "Thermometers" },
   { id: "proline",            cat: "research", pages: 3,  ar: "Proline",                    en: "Proline" },
   { id: "dental-porcelain",   cat: "research", pages: 5,  ar: "Dental Porcelain",           en: "Dental Porcelain" },
+  { id: "high-dam",           cat: "research", pages: 15, ar: "الأهمية الاقتصادية والتاريخية للسد العالي", en: "The High Dam: Economic and Historical Importance" },
+  { id: "ai-national-security", cat: "research", pages: 15, ar: "الذكاء الاصطناعي والأمن القومي", en: "Artificial Intelligence and National Security" },
 
   { id: "ozempic-video",      cat: "video", video: true, pages: 1, ar: "Ozempic في دقيقة", en: "Ozempic in one minute" },
 
