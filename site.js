@@ -569,6 +569,16 @@ function belt(){
   Promise.all(ready).then(mount); setTimeout(mount,8000);
   return mount;
 }
+// touch: the small press back shows only once the finger has stayed still a moment (a tap), so starting a scroll on a tile or a cover never shrinks and regrows it
+if(matchMedia("(hover:none)").matches){
+  let pr=null,tm=0,x0=0,y0=0; const SEL=".tile,.card,.ask,.next,.way,.track button,.btn,.navcta,.cta-go";
+  const off=()=>{clearTimeout(tm);if(pr){const p=pr;pr=null;setTimeout(()=>p.classList.remove("pressed"),90)}};
+  addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")return;off();const t=e.target.closest&&e.target.closest(SEL);if(!t)return;x0=e.clientX;y0=e.clientY;tm=setTimeout(()=>{pr=t;t.classList.add("pressed")},70)},{passive:true});
+  addEventListener("pointermove",e=>{if(e.pointerType==="touch"&&(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8))off()},{passive:true});
+  ["pointerup","pointercancel"].forEach(k=>addEventListener(k,off,{passive:true})); addEventListener("scroll",off,{passive:true,capture:true});
+}
+// a home tile's sweep and turning edge run only while the tile is near the screen
+if(farSeen) all(".tile").forEach(t=>farSeen.observe(t));
 // every part with loops (the header, the moving strip, the order box, the contact band) rests while it is off screen
 if("IntersectionObserver" in window){const rest=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off",!e.isIntersecting)),{rootMargin:"80px 0px"});document.querySelectorAll(".hero,.work,.stats,.reel,.how,.talk,.foot").forEach(x=>rest.observe(x))}
 
