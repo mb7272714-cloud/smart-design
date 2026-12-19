@@ -1,28 +1,39 @@
 {
 const $=i=>document.getElementById(i), all=s=>document.querySelectorAll(s);
+// how much moves: full, soft (no loops) or none, chosen in the control panel (content.js → LOOK)
+document.documentElement.dataset.motion=typeof LOOK!=="undefined"&&LOOK&&LOOK.motion||"full";
 
-/* ---------- sections ----------
-   id: name (ar, en), order link (ar, en), what one page is called (one, two, 3-10, 11+, English), columns on desktop / phone */
-const D=["تصميم واحد","تصميمين","تصميمات","تصميم","designs"], P=["صفحة واحدة","صفحتين","صفحات","صفحة","pages"];
-const CATS={
-  team:     ["شغل تيم كامل","Full team packages","اطلب الباكدج","Order a full package",D,3,1],
-  posters:  ["بوسترات","Posters","اطلب بوستر","Order a poster",D,4,2],
-  research: ["أبحاث وتقارير","Papers and reports","اطلب بحث","Order a paper",P,4,2],
-  slides:   ["بريزنتيشن","Presentations","اطلب بريزنتيشن","Order a presentation",["شريحة واحدة","شريحتين","شرايح","شريحة","slides"],3,1],
-  flyers:   ["فلاير A4","A4 flyers","اطلب فلاير","Order a flyer",D,5,2],
-  brochures:["بروشورات","Brochures","اطلب بروشور","Order a brochure",["صفحة واحدة","وش وضهر","صفحات","صفحة","sides"],4,1],
-  cards:    ["كروت","Cards","اطلب كروت","Order cards",D,4,2],
-  labels:   ["ليبل وستيكرات","Labels and stickers","اطلب ليبل","Order a label",D,4,2],
-  boxes:    ["علب الأدوية","Medicine boxes","اطلب علبة","Order a box",["صورة واحدة","العلبة والتصميم المفرود","صور","صورة","images"],4,2],
-  video:    ["فيديوهات","Videos","اطلب فيديو","Order a video",["فيديو","فيديوهين","فيديوهات","فيديو","videos"],2,1],
-  logos:    ["لوجوهات","Logos","اطلب لوجو","Order a logo",D,3,1]
-};
-// names changed from the control panel (content.js → SECTION_NAMES)
+/* ---------- sections: content.js (SECTIONS) says which there are, their order and names; what is missing there comes from here ----------
+   unit: the word a section counts its pages with; cols: cards in a row on a computer / a phone */
+const UNITS={designs:["تصميم واحد","تصميمين","تصميمات","تصميم","designs"],pages:["صفحة واحدة","صفحتين","صفحات","صفحة","pages"],slides:["شريحة واحدة","شريحتين","شرايح","شريحة","slides"],
+  sides:["صفحة واحدة","وش وضهر","صفحات","صفحة","sides"],box:["صورة واحدة","العلبة والتصميم المفرود","صور","صورة","images"],images:["صورة واحدة","صورتين","صور","صورة","images"],videos:["فيديو","فيديوهين","فيديوهات","فيديو","videos"]};
+const DEF_SECTIONS=[
+  {id:"team",ar:"شغل تيم كامل",en:"Full team packages",orderAr:"اطلب الباكدج",orderEn:"Order a full package",chipAr:"شغل تيم كامل",chipEn:"Team package",unit:"designs",cols:[3,1]},
+  {id:"posters",ar:"بوسترات",en:"Posters",orderAr:"اطلب بوستر",orderEn:"Order a poster",chipAr:"بوستر",chipEn:"Poster",unit:"designs",cols:[4,2]},
+  {id:"research",ar:"أبحاث وتقارير",en:"Papers and reports",orderAr:"اطلب بحث",orderEn:"Order a paper",chipAr:"بحث أو تقرير",chipEn:"Paper",unit:"pages",cols:[4,2]},
+  {id:"slides",ar:"بريزنتيشن",en:"Presentations",orderAr:"اطلب بريزنتيشن",orderEn:"Order a presentation",chipAr:"بريزنتيشن",chipEn:"Slides",unit:"slides",cols:[3,1]},
+  {id:"flyers",ar:"فلاير A4",en:"A4 flyers",orderAr:"اطلب فلاير",orderEn:"Order a flyer",chipAr:"فلاير",chipEn:"Flyer",unit:"designs",cols:[5,2]},
+  {id:"brochures",ar:"بروشورات",en:"Brochures",orderAr:"اطلب بروشور",orderEn:"Order a brochure",chipAr:"بروشور",chipEn:"Brochure",unit:"sides",cols:[4,1]},
+  {id:"cards",ar:"كروت",en:"Cards",orderAr:"اطلب كروت",orderEn:"Order cards",chipAr:"كروت",chipEn:"Cards",unit:"designs",cols:[4,2]},
+  {id:"labels",ar:"ليبل وستيكرات",en:"Labels and stickers",orderAr:"اطلب ليبل",orderEn:"Order a label",chipAr:"ليبل",chipEn:"Label",unit:"designs",cols:[4,2]},
+  {id:"boxes",ar:"علب الأدوية",en:"Medicine boxes",orderAr:"اطلب علبة",orderEn:"Order a box",chipAr:"علبة دوا",chipEn:"Box",unit:"box",cols:[4,2]},
+  {id:"video",ar:"فيديوهات",en:"Videos",orderAr:"اطلب فيديو",orderEn:"Order a video",chipAr:"فيديو",chipEn:"Video",unit:"videos",cols:[2,1]},
+  {id:"logos",ar:"لوجوهات",en:"Logos",orderAr:"اطلب لوجو",orderEn:"Order a logo",chipAr:"لوجو",chipEn:"Logo",unit:"designs",cols:[3,1]}
+];
+const SEC=(()=>{const own=typeof SECTIONS!=="undefined"&&Array.isArray(SECTIONS)&&SECTIONS.length?SECTIONS:DEF_SECTIONS;
+  return own.filter(x=>x&&x.id&&!x.hidden).map(x=>Object.assign({},DEF_SECTIONS.find(d=>d.id===x.id)||{},x))})();
+const CATS={};
+for(const x of SEC){const c=x.cols&&x.cols.length===2?x.cols:[4,2];
+  CATS[x.id]=[x.ar||x.en||x.id,x.en||x.ar||x.id,x.orderAr||"اطلب تصميم",x.orderEn||"Order a design",UNITS[x.unit]||UNITS.designs,+c[0]||4,+c[1]||2]}
+// older files name sections here (content.js → SECTION_NAMES)
 if(typeof SECTION_NAMES!=="undefined") for(const k in SECTION_NAMES){
   const c=CATS[k], n=SECTION_NAMES[k]; if(!c||!n) continue;
   if(n.ar) c[0]=n.ar; if(n.en) c[1]=n.en; if(n.orderAr) c[2]=n.orderAr; if(n.orderEn) c[3]=n.orderEn;
-  document.querySelectorAll(`#links a[href="#${k}"],.tile[href="#${k}"] b`).forEach(e=>{e.dataset.ar=c[0];e.dataset.en=c[1];e.textContent=c[0]});
 }
+// the names in the top bar and on the home tiles always follow the list
+for(const k in CATS) document.querySelectorAll(`#links a[href="#${k}"],.tile[href="#${k}"] b`).forEach(e=>{e.dataset.ar=CATS[k][0];e.dataset.en=CATS[k][1];e.textContent=CATS[k][0]});
+// words the site says, changed from the control panel (content.js → TEXTS)
+const TX=typeof TEXTS!=="undefined"&&TEXTS?TEXTS:{};
 const PARTS={poster:["البوستر 80×200","Poster 80×200"],flyer:["الفلاير A4","A4 flyer"],brochure:["البروشور","Brochure"],cards:["الكروت","Cards"],photopoint:["الفوتو بوينت","Photo point"],stickers:["الستيكرات","Stickers"]};
 const IDS=Object.keys(CATS), worksOf=k=>WORKS.filter(w=>w.cat===k);
 
@@ -30,9 +41,12 @@ const IDS=Object.keys(CATS), worksOf=k=>WORKS.filter(w=>w.cat===k);
 const phone=matchMedia("(max-width:700px)");
 let pick=""; let lang="ar"; try{ if(localStorage.getItem("sd-lang")==="en") lang="en" }catch(e){}
 const t=(ar,en)=>lang==="ar"?ar:en;
+const T=(k,ar,en)=>{const o=TX[k];return lang==="ar"?(o&&o.ar||ar):(o&&o.en||en)};
 const num=CONTACT.whatsapp.replace(/\D/g,"");
 const wa=m=>num&&"https://wa.me/"+num+"?text="+encodeURIComponent(m);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+// the layer inside a gold button that carries its flowing colour
+const fx=()=>{const s=el("span","fx");s.setAttribute("aria-hidden","true");return s};
 const link=(cls,text,href)=>{const a=el("a",cls,text);a.href=href;if(href[0]!=="#"){a.target="_blank";a.rel="noopener"}return a};
 const dirOf=s=>/[\u0600-\u06ff]/.test(s)?"rtl":"ltr";
 // a folder whose pictures were replaced from the control panel gets a new number, so browsers fetch the new ones
@@ -64,23 +78,23 @@ function card(w,u,i,first,list){
   if(w.video) p.insertAdjacentHTML("beforeend",'<svg class="play" viewBox="0 0 68 68" aria-hidden="true"><path d="M27 21v26l21-13z" fill="currentColor"/></svg>');
   const chip=el("span","chip"+(hasShow(w)||w.video?" play-chip":""));
   chip.innerHTML=hasShow(w)||w.video?'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M10.5 7.5v6M7.5 10.5h6"/></svg>';
-  chip.append(el("span","",hasShow(w)?t("شوف العرض","Watch the show"):w.video?t("شغّل الفيديو","Play the video"):t("اضغط للتكبير","Tap to enlarge"))); p.append(chip);
+  chip.append(el("span","",hasShow(w)?T("card.show","شوف العرض","Watch the show"):w.video?T("card.play","شغّل الفيديو","Play the video"):T("card.zoom","اضغط للتكبير","Tap to enlarge"))); p.append(chip);
   b.append(p,h,el("small","",note(w,u))); b.onclick=()=>show(w,m.currentSrc,list); return b;
 }
 function section(k){
   const key=k+lang+phone.matches; if(built.has(key)) return built.get(key);
   const c=CATS[k], [ar,en,oar,oen,u,big,small]=c, cols=phone.matches?small:big, mine=worksOf(k), o="#order";
   const top=el("div","top"), tw=el("div","wrap"), name=el("div");
-  name.append(link("back",t("كل الأقسام","All sections"),"#"),el("h1","",t(ar,en)),el("p","",count(mine.length)+(k==="team"?t("، كل قطع المشروع مع بعض",", every piece of the project together"):"")));
+  name.append(link("back",T("sec.back","كل الأقسام","All sections"),"#"),el("h1","",t(ar,en)),el("p","",count(mine.length)+(k==="team"?T("sec.team","، كل قطع المشروع مع بعض",", every piece of the project together"):"")));
   // ordering goes through the order form, with this section already picked
-  const ob=link("btn gold",t(oar,oen),o); ob.dataset.pick=k; tw.append(badge(k),name,ob); top.append(tw);
+  const ob=link("btn gold",t(oar,oen),o); ob.dataset.pick=k; ob.prepend(fx()); tw.append(badge(k),name,ob); top.append(tw);
   const g=el("div","grid "+k); g.style.setProperty("--n",cols);
   g.append(...mine.map((w,i)=>card(w,u,i,cols*(cols>2?1:2),mine)));
   // the last row is always full: an order tile takes whatever is left
   const wide=k==="research"&&phone.matches?0:mine.filter(w=>w.feature).length, left=(mine.length+(cols>1?wide:0))%cols;
-  if(left&&o){const a=link("ask","",o);a.dataset.pick=k;a.style.gridColumn="span "+(cols-left);a.append(el("b","",t("تصميمك الجاي هنا","Your design goes here")),el("span","",t(oar,oen)));g.append(a)}
+  if(left&&o){const a=link("ask","",o);a.dataset.pick=k;a.style.gridColumn="span "+(cols-left);a.append(el("b","",T("sec.ask","تصميمك الجاي هنا","Your design goes here")),el("span","",t(oar,oen)));g.append(a)}
   const n=IDS[(IDS.indexOf(k)+1)%IDS.length], nx=link("next","","#"+n), box=el("div","wrap");
-  nx.append(el("span","",t("القسم اللي بعده","Next section")),el("b","",t(CATS[n][0],CATS[n][1])));
+  nx.append(el("span","",T("sec.next","القسم اللي بعده","Next section")),el("b","",t(CATS[n][0],CATS[n][1])));
   box.append(g,nx); built.set(key,[top,box]); return [top,box];
 }
 
@@ -95,13 +109,13 @@ function show(w,cover,list,d){
   if(list) ring=list.filter((x,i)=>list.indexOf(x)===i);
   at=ring?ring.indexOf(w):-1;
   $("cap").replaceChildren(Object.assign(el("bdi","",w[lang]),{dir:dirOf(w[lang])}));
-  const u=wa(t("السلام عليكم، عايز تصميم زي: ","Hello, I would like a design like: ")+w[lang]); $("like").hidden=!u; if(u)$("like").href=u;
+  const u=wa(T("wa.like","السلام عليكم، عايز تصميم زي: ","Hello, I would like a design like: ")+w[lang]); $("like").hidden=!u; if(u)$("like").href=u;
   const many=!!ring&&ring.length>1&&at>-1; $("prev").hidden=$("next").hidden=!many; $("count").textContent=many?(at+1)+" / "+ring.length:"";
   if(!box.open){ box.showModal(); history.pushState({view:1},""); document.documentElement.style.overflow="hidden" }
   see.disconnect(); view.classList.toggle("side",!!d); if(d) view.style.setProperty("--sx",d*(lang==="ar"?-70:70)+"px");
   view.classList.remove("zoom");
   const film=()=>{const f=el("video");f.controls=f.playsInline=true;f.muted=w.cat==="slides";f.preload="metadata";f.poster=file(w,"cover.webp");f.src="video/"+w.id+".mp4"+ver(w.id);f.play().catch(()=>{});return f};
-  $("tip").textContent=w.video?"":t("اضغط على أي صورة عشان تكبّرها أكتر","Tap any image to zoom in further");
+  $("tip").textContent=w.video?"":T("view.tip","اضغط على أي صورة عشان تكبّرها أكتر","Tap any image to zoom in further");
   if(w.video) view.replaceChildren(film());
   else{
     const r={slides:1.78,brochures:1.41,research:.65,flyers:.72,posters:.7}[w.cat]||1.4;
@@ -114,7 +128,7 @@ function show(w,cover,list,d){
       m.dataset.src=pageFile(w,n); see.observe(m); return m;
     };
     // a team package names each piece
-    const head=hasShow(w)?[el("h3","",t("العرض بالانتقالات","The show with its transitions")),film(),el("h3","",t("الشرايح","The slides"))]:[];
+    const head=hasShow(w)?[el("h3","",T("view.show","العرض بالانتقالات","The show with its transitions")),film(),el("h3","",T("view.slides","الشرايح","The slides"))]:[];
     view.replaceChildren(...head,...(w.parts?Object.entries(w.parts).flatMap(([k,l],i)=>[el("h3","",t(PARTS[k][0],PARTS[k][1])),...l.map((n,x)=>one(n,i+x+1))]):pagesOf(w).map(one)));
   }
   view.scrollTop=0; view.focus({preventScroll:true});
@@ -186,7 +200,7 @@ sheet.addEventListener("click",e=>{if(e.target.closest("a")) closeSheet()});
 const W=$("words"); let wi=0;
 function words(){ W.replaceChildren(...IDS.filter(k=>k!=="team").map((k,i)=>el("b",i?"":"on",t(CATS[k][0],CATS[k][1])))); wi=0 }
 if(!calm.matches) setInterval(()=>{
-  const b=W.children; if(document.hidden||b.length<2||$("home").hidden) return;
+  const b=W.children; if(document.hidden||b.length<2||$("home").hidden||W.closest(".off")) return;
   const o=b[wi]; o.className="off"; setTimeout(()=>{if(o.className==="off")o.className=""},700);
   wi=(wi+1)%b.length; b[wi].className="on";
 },2400);
@@ -194,7 +208,9 @@ if(!calm.matches) setInterval(()=>{
 /* ---------- the order form: its boxes change with what they order, and it all goes in one WhatsApp message ---------- */
 // each type asks only what matters for it: pages for a paper, slides for a presentation, a size for a poster…
 const AR_EN=(a,e)=>[a,e];
-const SPEC={
+// the questions, the choices and the lists come from content.js (FORM) when the control panel has written them there
+const FM=typeof FORM!=="undefined"&&FORM?FORM:{}, TA=(k,ar,en)=>[TX[k]&&TX[k].ar||ar,TX[k]&&TX[k].en||en];
+const DEF_SPEC={
   team:[{id:"pieces",type:"multi",l:AR_EN("عايز إيه في الباكدج؟","What goes in the package?"),m:AR_EN("الباكدج فيها","The package has"),
          opts:[AR_EN("بوستر","Poster"),AR_EN("فلاير","Flyer"),AR_EN("بروشور","Brochure"),AR_EN("كروت","Cards"),AR_EN("ليبل","Labels"),AR_EN("لوجو","Logo"),AR_EN("فيديو","Video"),AR_EN("بريزنتيشن","Presentation"),AR_EN("بحث أو تقرير","Paper or report"),AR_EN("علبة دوا","Medicine box"),AR_EN("فوتو بوينت","Photo point"),AR_EN("ستيكرات","Stickers")],def:[0,1,2,3],
          sub:{0:[{id:"p_size",type:"choice",l:AR_EN("مقاس البوستر","Poster size"),opts:[AR_EN("80×200 سم","80×200 cm"),AR_EN("A3","A3"),AR_EN("A4","A4")],other:1,def:0}],
@@ -228,20 +244,23 @@ const SPEC={
   logos:[{id:"style",type:"choice",l:AR_EN("ستايل اللوجو","Logo style"),opts:[AR_EN("بسيط","Simple"),AR_EN("فخم","Elegant"),AR_EN("مرح","Playful")],def:0},
          {id:"count",type:"num",l:AR_EN("عدد الأفكار","How many ideas"),def:2,min:1,max:6}]
 };
+const SPEC=Object.assign({},DEF_SPEC,FM.types||{});
 // what the topic box asks for each type
-const TOPIC={logos:AR_EN("اسم البراند أو المشروع","Brand or project name")};
-const PH={labels:AR_EN("ليبل سيروم Green Tea","A Green Tea serum label"),team:"Hepatitis B",posters:AR_EN("التوعية بمرض السكر","Diabetes awareness"),flyers:"Dengue Fever",brochures:"Fosfomycin",cards:AR_EN("كارت شكر لدكتور المادة","A thank-you card for the lecturer"),boxes:AR_EN("علبة Januvia","A Januvia box"),slides:"Ion Chromatography",research:"Proteins",video:AR_EN("Ozempic في دقيقة","Ozempic in one minute"),logos:"KhodraLab"};
-const WHEN=[AR_EN("في أسرع وقت","As soon as possible"),AR_EN("خلال 3 أيام","Within 3 days"),AR_EN("خلال أسبوع","Within a week"),AR_EN("يوم معين","A set day")];
-const ICON={team:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',posters:'<rect x="7" y="2.5" width="10" height="19" rx="1.5"/><path d="M10 7h4M10 10.5h4"/>',flyers:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/>',
+const TOPIC=Object.assign({logos:AR_EN("اسم البراند أو المشروع","Brand or project name")},FM.topic||{});
+const PH=Object.assign({labels:AR_EN("ليبل سيروم Green Tea","A Green Tea serum label"),team:"Hepatitis B",posters:AR_EN("التوعية بمرض السكر","Diabetes awareness"),flyers:"Dengue Fever",brochures:"Fosfomycin",cards:AR_EN("كارت شكر لدكتور المادة","A thank-you card for the lecturer"),boxes:AR_EN("علبة Januvia","A Januvia box"),slides:"Ion Chromatography",research:"Proteins",video:AR_EN("Ozempic في دقيقة","Ozempic in one minute"),logos:"KhodraLab"},FM.examples||{});
+// the last one always opens a date to pick
+const WHEN=[...(FM.when||[AR_EN("في أسرع وقت","As soon as possible"),AR_EN("خلال 3 أيام","Within 3 days"),AR_EN("خلال أسبوع","Within a week")]),TA("form.day","يوم معين","A set day")], DAY=WHEN.length-1;
+const ICONS={star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6-4.5-4.1 6-.7z"/>',sparkle:'<path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',camera:'<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8c2 0 6 1 6-1.5S14 4 12 8"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',shirt:'<path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/>',heart:'<path d="M12 20s-7.5-4.6-9-9.5C2 6.7 4.6 4 7.6 4c2 0 3.4 1.1 4.4 2.6C13 5.1 14.4 4 16.4 4c3 0 5.6 2.7 4.6 6.5-1.5 4.9-9 9.5-9 9.5z"/>',cup:'<path d="M4 8h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/>',leaf:'<path d="M20 4C10 4 4 9 4 16c0 2 .6 3.4 1.2 4.2C6 15 10 11 15 9c-4 3-7 6.6-8.8 11.2C8 21 9.6 21 11 21c6 0 9-6 9-17z"/>',team:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',posters:'<rect x="7" y="2.5" width="10" height="19" rx="1.5"/><path d="M10 7h4M10 10.5h4"/>',flyers:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/>',
   brochures:'<path d="M3 5.5 9 3l6 2.5L21 3v15.5L15 21l-6-2.5L3 21z"/><path d="M9 3v15.5M15 5.5V21"/>',cards:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10.5h6M7 14h4"/>',boxes:'<path d="m12 3 8 4v10l-8 4-8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/>',
   slides:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/>',research:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',video:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z"/>',
   logos:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6-4.5-4.1 6-.7z"/>',labels:'<path d="M3.5 11.5V4.5a1 1 0 0 1 1-1h7l9 9-8 8z"/><circle cx="8" cy="8" r="1.6"/>'};
+const ICON={}; for(const x of SEC) ICON[x.id]=ICONS[x.icon||x.id]||ICONS.star;
 const tt=p=>Array.isArray(p)?t(p[0],p[1]):p;
 // the same line icons everywhere: on the section tiles, in the top bar, in the sections sheet, on a section's title band
 const svgOf=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(k.startsWith("s:")?STAT[k.slice(2)]:ICON[k]||"")+'</svg>';
 const badge=(k,cls)=>{const i=el("i",cls||"tb");i.setAttribute("aria-hidden","true");i.innerHTML=svgOf(k);return i};
 const STAT={designs:'<path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',pages:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',team:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6A4.5 4.5 0 0 1 21 19"/>',cats:'<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>'};
-const CHIP={team:AR_EN("شغل تيم كامل","Team package"),posters:AR_EN("بوستر","Poster"),research:AR_EN("بحث أو تقرير","Paper"),slides:AR_EN("بريزنتيشن","Slides"),flyers:AR_EN("فلاير","Flyer"),brochures:AR_EN("بروشور","Brochure"),cards:AR_EN("كروت","Cards"),labels:AR_EN("ليبل","Label"),boxes:AR_EN("علبة دوا","Box"),video:AR_EN("فيديو","Video"),logos:AR_EN("لوجو","Logo")};
+const CHIP={}; for(const x of SEC) CHIP[x.id]=[x.chipAr||x.ar||x.id,x.chipEn||x.en||x.chipAr||x.ar||x.id];
 const TYPES=Object.keys(CHIP);
 const DV={}; let when=-1;
 const valOf=(k,f)=>{const st=DV[k]||(DV[k]={});if(!(f.id in st))st[f.id]=f.type==="multi"?new Set(f.def):f.type==="dims"?["","",""]:f.def;return st[f.id]};
@@ -262,8 +281,8 @@ function fieldOf(k,f){
     wrap.append(dec,inp,inc); box.append(wrap);
     if(f.quick){const q=el("div","oquick");f.quick.forEach(n=>{const b=el("button","oq",String(n));b.type="button";b.setAttribute("aria-pressed",String(n===valOf(k,f)));b.onclick=()=>set(n);q.append(b)});box.append(q)}
   } else if(f.type==="choice"){
-    const opts=f.other?f.opts.concat([/size/.test(f.id)?AR_EN("مقاس تاني","Another size"):AR_EN("حاجة تانية","Something else")]):f.opts;
-    const other=el("input","oother"); other.hidden=valOf(k,f)!=="other"; other.value=st[f.id+"_o"]||""; other.placeholder=t("اكتبه هنا","Write it here");
+    const opts=f.other?f.opts.concat([/size/.test(f.id)?T("form.otherSize","مقاس تاني","Another size"):T("form.other","حاجة تانية","Something else")]):f.opts;
+    const other=el("input","oother"); other.hidden=valOf(k,f)!=="other"; other.value=st[f.id+"_o"]||""; other.placeholder=T("form.write","اكتبه هنا","Write it here");
     other.oninput=()=>{st[f.id+"_o"]=other.value;summary()};
     const row=chipRow(opts,i=>(i===f.opts.length?"other":i)===valOf(k,f),i=>{st[f.id]=i===f.opts.length?"other":i;
       row.querySelectorAll(".ochip").forEach((b,j)=>b.setAttribute("aria-checked",String(j===i)));other.hidden=st[f.id]!=="other";if(!other.hidden)other.focus();summary()});
@@ -283,10 +302,10 @@ function fieldOf(k,f){
 }
 function details(anim){
   const box=$("odet");
-  if(!pick){box.replaceChildren(el("p","onone",t("👆 اختار نوع التصميم الأول، وهتظهرلك هنا الخانات اللي تخصه.","👆 Pick the design type first and its own boxes will show up here.")));box.classList.remove("on")}
-  else{box.replaceChildren(...SPEC[pick].map(f=>fieldOf(pick,f)));box.classList.add("on")}
+  if(!pick){box.replaceChildren(el("p","onone",T("form.first","👆 اختار نوع التصميم الأول، وهتظهرلك هنا الخانات اللي تخصه.","👆 Pick the design type first and its own boxes will show up here.")));box.classList.remove("on")}
+  else{box.replaceChildren(...(SPEC[pick]||[]).map(f=>fieldOf(pick,f)));box.classList.add("on")}
   if(anim){box.classList.remove("swap");void box.offsetWidth;box.classList.add("swap")}
-  $("otopic-l").textContent=pick&&TOPIC[pick]?tt(TOPIC[pick]):t("الموضوع","Topic");
+  $("otopic-l").textContent=pick&&TOPIC[pick]?tt(TOPIC[pick]):$("otopic-l").dataset[lang];
   $("otopic").placeholder=t("مثال: ","e.g. ")+tt(PH[pick]||"Hepatitis B");
   summary();
 }
@@ -298,14 +317,14 @@ function lineOf(f){
   if(f.type==="dims"){const d=v.map(x=>String(x).trim()).filter(Boolean);return d.length?[lab+v.map(x=>String(x).trim()||"?").join(" × ")+t(" سم"," cm")]:[]}
   return [];
 }
-function detLines(){ return pick?SPEC[pick].flatMap(lineOf):[] }
+function detLines(){ return pick?(SPEC[pick]||[]).flatMap(lineOf):[] }
 function whenText(){
   if(when<0) return "";
-  if(when<3) return tt(WHEN[when]);
+  if(when<DAY) return tt(WHEN[when]);
   const d=$("odate").value; return d?new Date(d+"T12:00").toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{weekday:"long",day:"numeric",month:"long"}):"";
 }
 function message(name,topic){
-  const L=[t("السلام عليكم، عايز أطلب تصميم:","Hello, I would like to order a design:")];
+  const L=[T("form.hello","السلام عليكم، عايز أطلب تصميم:","Hello, I would like to order a design:")];
   if(name) L.push(t("• الاسم: ","• Name: ")+name);
   if(pick) L.push(t("• النوع: ","• Type: ")+tt(CHIP[pick]));
   if(topic) L.push("• "+(pick&&TOPIC[pick]?tt(TOPIC[pick]):t("الموضوع","Topic"))+": "+topic);
@@ -319,12 +338,12 @@ function summary(){
   const v=id=>$(id).value.trim(), m=message(v("oname"),v("otopic"));$("osum").hidden=!pick;$("osum-t").textContent=m;
   if(!$("oerr").hidden){const miss=[];if(!pick)miss.push(t("نوع التصميم","the design type"));if(!v("otopic"))miss.push(pick&&TOPIC[pick]?tt(TOPIC[pick]):t("الموضوع","the topic"));if(!v("oname"))miss.push(t("اسمك","your name"));miss.push(...studentMiss(false));
     if(pick)$("otype").classList.remove("bad");
-    if(miss.length)$("oerr").textContent=t("ناقص: ","Please add: ")+miss.join(t("، ",", "));else $("oerr").hidden=true}
+    if(miss.length)$("oerr").textContent=T("form.miss","ناقص: ","Please add: ")+miss.join(t("، ",", "));else $("oerr").hidden=true}
 }
 // who it is for: university, faculty, level, and one student or a group
-const UNIS=["جامعة المنصورة الجديدة","جامعة المنصورة","جامعة دراية","جامعة الإسماعيلية الجديدة الأهلية"];
-const FACS=[AR_EN("صيدلة","Pharmacy"),AR_EN("طب بشري","Medicine"),AR_EN("طب أسنان","Dentistry"),AR_EN("علوم","Science"),AR_EN("تمريض","Nursing"),AR_EN("علاج طبيعي","Physical therapy"),AR_EN("تكنولوجيا العلوم الصحية التطبيقية","Applied health sciences technology"),AR_EN("هندسة","Engineering"),AR_EN("حاسبات ومعلومات","Computers and information"),AR_EN("تجارة وإدارة أعمال","Business"),AR_EN("آداب","Arts")];
-const LEVELS=[AR_EN("ليفل 1","Level 1"),AR_EN("ليفل 2","Level 2"),AR_EN("ليفل 3","Level 3"),AR_EN("ليفل 4","Level 4"),AR_EN("ليفل 5","Level 5"),AR_EN("ليفل 6","Level 6"),AR_EN("دراسات عليا","Postgraduate")];
+const UNIS=FM.unis||["جامعة المنصورة الجديدة","جامعة المنصورة","جامعة دراية","جامعة الإسماعيلية الجديدة الأهلية"];
+const FACS=FM.facs||[AR_EN("صيدلة","Pharmacy"),AR_EN("طب بشري","Medicine"),AR_EN("طب أسنان","Dentistry"),AR_EN("علوم","Science"),AR_EN("تمريض","Nursing"),AR_EN("علاج طبيعي","Physical therapy"),AR_EN("تكنولوجيا العلوم الصحية التطبيقية","Applied health sciences technology"),AR_EN("هندسة","Engineering"),AR_EN("حاسبات ومعلومات","Computers and information"),AR_EN("تجارة وإدارة أعمال","Business"),AR_EN("آداب","Arts")];
+const LEVELS=FM.levels||[AR_EN("ليفل 1","Level 1"),AR_EN("ليفل 2","Level 2"),AR_EN("ليفل 3","Level 3"),AR_EN("ليفل 4","Level 4"),AR_EN("ليفل 5","Level 5"),AR_EN("ليفل 6","Level 6"),AR_EN("دراسات عليا","Postgraduate")];
 const WHO=[AR_EN("فردي","One student"),AR_EN("جروب","Group")];
 let level=-1, who=0;
 function studentChips(){
@@ -357,8 +376,8 @@ function setPick(k){
   details(was!==pick);
 }
 function whenChips(){
-  $("owhen").replaceChildren(...chipRow(WHEN,i=>i===when,i=>{when=when===i?-1:i;whenChips();$("odate").hidden=when!==3;if(when===3)$("odate").focus();summary()},false,true).children);
-  $("odate").hidden=when!==3;
+  $("owhen").replaceChildren(...chipRow(WHEN,i=>i===when,i=>{when=when===i?-1:i;whenChips();$("odate").hidden=when!==DAY;if(when===DAY)$("odate").focus();summary()},false,true).children);
+  $("odate").hidden=when!==DAY;
 }
 $("otype").addEventListener("click",e=>{const b=e.target.closest(".ochip");if(b&&b.dataset.k!==pick)setPick(b.dataset.k)});
 // "order" buttons in a section open the form with that section picked
@@ -370,7 +389,7 @@ function orderText(){
   if(!topic){miss.push(pick&&TOPIC[pick]?tt(TOPIC[pick]):t("الموضوع","the topic"));$("otopic").classList.add("bad")}
   if(!name){miss.push(t("اسمك","your name"));$("oname").classList.add("bad")}
   miss.push(...studentMiss(true));
-  if(miss.length){$("oerr").textContent=t("ناقص: ","Please add: ")+miss.join(t("، ",", "));$("oerr").hidden=false;const first=$("oform").querySelector(".bad");if(first&&first.focus)first.focus({preventScroll:true});first&&first.scrollIntoView({block:"center",behavior:"smooth"});return ""}
+  if(miss.length){$("oerr").textContent=T("form.miss","ناقص: ","Please add: ")+miss.join(t("، ",", "));$("oerr").hidden=false;const first=$("oform").querySelector(".bad");if(first&&first.focus)first.focus({preventScroll:true});first&&first.scrollIntoView({block:"center",behavior:"smooth"});return ""}
   $("oerr").hidden=true;
   return message(name,topic);
 }
@@ -381,11 +400,11 @@ function hint(msg,withLinks){
 }
 $("oform").addEventListener("submit",e=>{
   e.preventDefault(); const m=orderText(); if(!m) return;
-  const u=wa(m); if(u){window.open(u,"_blank","noopener");hint(t("اتفتح واتساب والطلب مكتوب فيه، دوس «إرسال» هناك.","WhatsApp opened with your order written in it: press send there."))}
+  const u=wa(m); if(u){window.open(u,"_blank","noopener");hint(T("form.sent","اتفتح واتساب والطلب مكتوب فيه، دوس «إرسال» هناك.","WhatsApp opened with your order written in it: press send there."))}
   else copyOrder(m);
 });
 function copyOrder(m){
-  const done=()=>hint(t("اتنسخ الطلب. الصقه في رسالة لينا على ","Order copied. Paste it in a message to us on "),true);
+  const done=()=>hint(T("form.copied","اتنسخ الطلب. الصقه في رسالة لينا على ","Order copied. Paste it in a message to us on "),true);
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(m).then(done,()=>{prompt(t("انسخ الطلب:","Copy the order:"),m)});
   else prompt(t("انسخ الطلب:","Copy the order:"),m);
 }
@@ -400,7 +419,7 @@ function paint(first){
     $("lang").lang=t("en","ar");
   }
   langLabel();
-  const links={whatsapp:wa(t("السلام عليكم، عايز أطلب تصميم","Hello, I would like to order a design")),facebook:CONTACT.facebook,instagram:CONTACT.instagram};
+  const links={whatsapp:wa(T("wa.hello","السلام عليكم، عايز أطلب تصميم","Hello, I would like to order a design")),facebook:CONTACT.facebook,instagram:CONTACT.instagram};
   all("[data-link]").forEach(a=>{const u=links[a.dataset.link];a.hidden=!u;if(u)a.href=u});
   $("tel").textContent="+"+num; $("insta").textContent=(CONTACT.instagram.match(/instagram\.com\/([^/?]+)/)||[])[1]||"";
   all("[data-count]").forEach(e=>e.textContent=count(worksOf(e.dataset.count).length));
@@ -413,7 +432,7 @@ function paint(first){
   details(false); whenChips(); studentChips();
   all("[data-ph-ar]").forEach(e=>e.placeholder=e.dataset[lang==="ar"?"phAr":"phEn"]);
   words();
-  $("sheet-g").replaceChildren(...IDS.map((k,i)=>{const a=link("","","#"+k),m=new Image();m.alt="";m.width=600;m.height=420;m.decoding="async";m.dataset.src=`img/home/${k}.webp`;
+  $("sheet-g").replaceChildren(...IDS.map((k,i)=>{const a=link("","","#"+k),m=new Image();m.alt="";m.width=600;m.height=420;m.decoding="async";m.dataset.src=`img/home/${k}.webp`+ver("home/"+k);
     a.style.setProperty("--i",i);a.classList.toggle("on",k===now);a.append(m,badge(k),el("b","",t(CATS[k][0],CATS[k][1])),el("small","",count(worksOf(k).length)));return a}));
   if(!sheet.hidden) sheet.querySelectorAll("img[data-src]").forEach(m=>{m.src=m.dataset.src;m.removeAttribute("data-src")});
   const made=WORKS.filter(w=>w.cat!=="team"), nums={designs:made.length,pages:made.filter(w=>!w.src).reduce((s,w)=>s+pagesOf(w).length,0),team:worksOf("team").length,cats:IDS.length};
@@ -452,7 +471,7 @@ addEventListener("pointerdown",e=>{
   const c=e.target.closest&&e.target.closest(".btn,.tile,.card,.ask,.next,.ochip,.track button,.float,.way,.sb,.oq"); if(!c) return;
   const b=c.getBoundingClientRect(), s=el("i","ripple"), d=Math.max(b.width,b.height)*2.2;
   s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-b.left-d/2}px;top:${e.clientY-b.top-d/2}px`;
-  c.append(s); setTimeout(()=>s.remove(),700);
+  (c.querySelector(":scope>.fx")||c).append(s); setTimeout(()=>s.remove(),700);
 },{passive:true});
 /* ---------- life: count-up, scroll bar, reveals, the moving strip ---------- */
 if(matchMedia("(hover:hover) and (pointer:fine)").matches){
@@ -492,7 +511,8 @@ all(".reveal,[data-count],[data-num]").forEach(e=>watch.observe(e));
 rise(all(".tile")); window.SD_OK=1;
 function belt(){
   // a mixed run of covers: one from each section in turn
-  const lists=["posters","brochures","research","flyers","cards","labels","team","boxes","slides"].map(k=>worksOf(k).slice());
+  const pref=["posters","brochures","research","flyers","cards","labels","team","boxes","slides"].filter(k=>CATS[k]);
+  const lists=[...pref,...IDS.filter(k=>!pref.includes(k)&&k!=="video"&&k!=="logos")].map(k=>worksOf(k).slice());
   const max=phone.matches?20:30, pick=[]; for(let i=0;pick.length<max&&i<20;i++) for(const l of lists){const w=l.shift(); if(w&&!w.video) pick.push(w)}
   const fill=(id,list)=>{const tr=$(id),items=list.map(w=>{const b=el("button"),m=new Image(),src=coversOf(w);b.type="button";b.setAttribute("aria-label",w[lang]);m.alt="";m.decoding="async";m.loading="lazy";
       m.onerror=()=>{src.shift();if(src[0])m.src=src[0];else m.onerror=null};m.src=src[0];b.append(m);b.onclick=()=>show(w,m.currentSrc,list);return b});
@@ -501,7 +521,7 @@ function belt(){
   fill("track",pick.filter((_,i)=>i%2===0)); fill("track2",pick.filter((_,i)=>i%2===1));
 }
 // every part with loops (the header, the moving strip, the order box, the contact band) rests while it is off screen
-if("IntersectionObserver" in window){const rest=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off",!e.isIntersecting)),{rootMargin:"80px 0px"});document.querySelectorAll(".hero,.reel,.how,.talk").forEach(x=>rest.observe(x))}
+if("IntersectionObserver" in window){const rest=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off",!e.isIntersecting)),{rootMargin:"80px 0px"});document.querySelectorAll(".hero,.work,.stats,.reel,.how,.talk,.foot").forEach(x=>rest.observe(x))}
 
 /* ---------- what people say: one chat after another, by itself, until someone touches it ---------- */
 {

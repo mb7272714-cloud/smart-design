@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <script>document.documentElement.className="js";setTimeout(function(){if(!window.SD_OK)document.documentElement.className=""},4000)</script>
 <link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
-<script src="content.js?v=1219073500" defer></script>
-<script src="site.js?v=1219073500" defer></script>
+<script src="content.js?v=1219092600" defer></script>
+<script src="site.js?v=1219092600" defer></script>
 <style>
 /* Smart Design: a night studio lit in the logo's gold and teal. The work glows, a gold light runs around the logo,
    stars twinkle and the designs float. Motion only moves or fades things (transform, opacity), so phones draw it
@@ -156,7 +156,8 @@ h2{font-size:clamp(26px,3.2vw,42px);line-height:1.3;font-weight:700}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fadein{from{opacity:0}}
 /* loops rest while their part is off screen */
-.off .aura,.off .glints i,.off .shoot,.off .fl,.off .orbit,.off .ring::after,.off h1 span,.off .btn.gold::after,.off h2::before,.off .lit::before,.off .big picture::before,.off .cta-ic::after,.off .ohead::before,.reel.off .track{animation-play-state:paused}
+.off .aura,.off .glints i,.off .shoot,.off .orbit,.off .ring::after,.off .btn.gold::after,.off h2::before,.off .lit::before,.off .big picture::before,.off .cta-ic::after,.off .ohead::before,.reel.off .track{animation:none}
+.off .fl{animation-name:flin}
 
 /* an edge in gold, teal and violet that breathes, and a light that sweeps over the picture now and then
    (only fading and sliding: a turning layer under a rounded edge keeps a phone's main thread busy) */
@@ -585,6 +586,145 @@ html[dir=ltr] .bar .ic svg{transform:scaleX(-1)}
   #view{padding:10px 8px 28px;gap:10px}
   .sheet-g{gap:10px}.sheet-g b{font-size:15px;padding-inline:10px}.sheet-g small{padding-inline:10px;font-size:13px}
 }
+/* ================= v4: much more life and flowing colour, all of it moving on the graphics side (layers that slide, turn and fade) ================= */
+
+/* gold buttons: gold that keeps flowing, a light that passes over it, a glow that breathes and a ring that goes out */
+.btn.gold,.navcta,.cta-go{position:relative;isolation:isolate;overflow:visible}
+.fx{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none}
+.btn .fx{inset:-1px}
+.fx::before{content:"";position:absolute;top:0;bottom:0;left:0;width:200%;background:linear-gradient(90deg,#d9a441,#f3d58e 12.5%,#e6b95e 25%,#fbe9b9 37.5%,#d9a441 50%,#f3d58e 62.5%,#e6b95e 75%,#fbe9b9 87.5%,#d9a441);animation:flow 4.6s linear infinite}
+.fx::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:38%;background:linear-gradient(100deg,#fff0,#fffdf3d9 50%,#fff0);transform:translateX(-130%) skewX(-18deg);animation:sheen 4.2s var(--ease) 1.4s infinite}
+@keyframes flow{to{transform:translateX(-50%)}}
+.btn.gold::before,.navcta::before,.cta-go::before{content:"";position:absolute;z-index:-2;inset:-60% -16%;border-radius:50%;background:radial-gradient(closest-side,#f0c76aa6,#e6b95e00);pointer-events:none;animation:glow 2.6s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.3;transform:scale(.88)}to{opacity:1;transform:scale(1.06)}}
+.btn.gold::after,.navcta::after,.cta-go::after{content:"";position:absolute;z-index:-1;inset:-2px;width:auto;border-radius:inherit;border:1.5px solid #f7dfa0;background:none;opacity:0;transform:none;pointer-events:none;animation:halo 3.4s ease-out 1.2s infinite}
+@keyframes halo{0%{opacity:.9;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.1,1.45)}}
+.cta-go::after{animation-name:halo2}
+@keyframes halo2{0%{opacity:.9;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.14,1.6)}}
+
+/* the glass button in the header: an edge whose colours run round it */
+.acts .btn.line{background:none;border-color:transparent}
+.acts .btn.line .fx::before{background:linear-gradient(90deg,var(--g1),var(--t1) 12.5%,var(--v1) 25%,var(--g2) 37.5%,var(--g1) 50%,var(--t1) 62.5%,var(--v1) 75%,var(--g2) 87.5%,var(--g1));animation-duration:5.5s}
+.acts .btn.line .fx::after{inset:1.5px;width:auto;border-radius:12.5px;background:#0b2a2ff2;transform:none;animation:none}
+
+/* the team package and the order tile: an edge in gold, teal and violet that runs round them, with a bright spark in it */
+.lit{container-type:inline-size}
+.lit::before{inset:auto;left:50%;top:50%;width:150cqw;height:150cqw;margin:-75cqw 0 0 -75cqw;border-radius:50%;background:conic-gradient(from 0deg,#c48c2c,#3fbcb0 20%,#7b6cf0 40%,#3fbcb0 60%,#e6b95e 78%,#fff6d8 87%,#f7dfa0 91%,#c48c2c);opacity:1;animation:spin 6s linear infinite}
+
+/* every home tile: a light that runs over the picture, one tile after another, so the wall shines in a wave */
+.tile picture::before{content:"";position:absolute;z-index:1;top:-20%;bottom:-20%;left:0;width:26%;pointer-events:none;background:linear-gradient(100deg,#fff0,#ffffff3d 50%,#fff0);transform:translateX(-150%) skewX(-16deg);animation:sweep 8s var(--ease) calc(var(--i,0)*.42s + 1.8s) infinite}
+.big img{animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.01)}to{transform:scale(1.1) translate(-1.6%,-1%)}}
+@keyframes hover{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.tile b{background:linear-gradient(90deg,#fff,#fff 40%,#f7dfa0);-webkit-background-clip:text;background-clip:text;color:transparent}
+[dir=rtl] .tile b{background-image:linear-gradient(270deg,#fff,#fff 40%,#f7dfa0)}
+
+/* numbers: a light passes over them now and then */
+.nums::after{content:"";position:absolute;top:0;bottom:0;left:0;width:22%;pointer-events:none;background:linear-gradient(100deg,#fff0,#f7dfa024 50%,#fff0);transform:translateX(-150%) skewX(-16deg);animation:sweep 8s var(--ease) 3s infinite}
+
+/* headings: the short line under them carries colour that keeps flowing */
+.reel h2::after,.says h2::after,.ohead::after,.talk h2::after{display:none}
+.hl{display:block;width:86px;height:3px;margin-top:12px;border-radius:3px;overflow:hidden;transform:scaleX(0);transform-origin:right}
+.js .reveal>.hl,.hl{transition:opacity .7s var(--ease),translate .7s var(--ease),transform .9s var(--ease) .35s}
+[dir=ltr] .hl{transform-origin:left}
+.says .hl{margin-inline:auto;transform-origin:center}
+.in>.hl,.in .hl{transform:none}
+.hl::before{content:"";display:block;width:200%;height:100%;background:linear-gradient(90deg,var(--g2),var(--t1) 12.5%,var(--v1) 25%,var(--g1) 37.5%,var(--g2) 50%,var(--t1) 62.5%,var(--v1) 75%,var(--g1) 87.5%,var(--g2));animation:flow 3.2s linear infinite}
+
+/* the header: a light beam that crosses it, gold dust rising, three orbits, a light that sweeps over the name */
+.beam{position:absolute;top:-30%;bottom:-30%;left:0;width:20%;background:linear-gradient(100deg,#fff0,#f7dfa012 38%,#ffffff2b 50%,#8ff0e412 62%,#fff0);transform:translateX(-160%) skewX(-20deg);animation:beam 9s ease-in-out 2.4s infinite}
+@keyframes beam{0%{transform:translateX(-160%) skewX(-20deg)}42%,100%{transform:translateX(620%) skewX(-20deg)}}
+.dust i{position:absolute;bottom:-14px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(closest-side,#fff8e0,#f0c76a 45%,#e6b95e00);opacity:0;animation:dust var(--p) linear var(--t) infinite}
+.dust i:nth-child(3n){background:radial-gradient(closest-side,#effffc,#8ff0e4 45%,#8ff0e400)}
+.dust i:nth-child(4n){background:radial-gradient(closest-side,#f4f5ff,#a9b4ff 45%,#a9b4ff00)}
+@keyframes dust{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}50%{transform:translate(14px,-240px)}82%{opacity:.75}100%{opacity:0;transform:translate(-6px,-480px)}}
+.orbit.o2{inset:-31%;border-color:#3fbcb02e;animation:spin 34s linear infinite}
+.orbit.o2 b{top:auto;bottom:13%;left:auto;right:5%;width:7px;height:7px;margin:0;background:#fff3cf;box-shadow:0 0 12px 4px #e6b95eaa}
+.orbit.o3{inset:-5%;border:0;animation:spin 11s linear infinite reverse}
+.orbit.o3 b{top:-3px;left:50%;width:6px;height:6px;margin:0 0 0 -3px;background:#fff;box-shadow:0 0 10px 3px #a9b4ffbb}
+.hero h1{position:relative;filter:none}
+.hero h1>span:not(.gl){filter:drop-shadow(0 8px 22px #0009)}
+.gl{position:absolute;left:0;right:0;top:-.2em;bottom:-.2em;overflow:hidden;pointer-events:none}
+.gl>i{position:absolute;top:0;bottom:0;left:0;width:34%;-webkit-mask:linear-gradient(90deg,#0000,#000 42% 58%,#0000);mask:linear-gradient(90deg,#0000,#000 42% 58%,#0000);transform:translateX(-100%);animation:glw 6.5s cubic-bezier(.45,0,.25,1) 3.2s infinite}
+.gl b{position:absolute;top:.2em;left:0;width:294.118%;text-align:center;white-space:nowrap;font:inherit;line-height:1.06;color:#fffdf2;transform:translateX(34%);animation:glc 6.5s cubic-bezier(.45,0,.25,1) 3.2s infinite}
+@keyframes glw{0%{transform:translateX(-100%)}34%,100%{transform:translateX(294.118%)}}
+@keyframes glc{0%{transform:translateX(34%)}34%,100%{transform:translateX(-100%)}}
+.words b{background:linear-gradient(90deg,var(--g1),#fff3cf 50%,var(--t1));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+
+/* the bands: soft lights in gold, teal and violet that drift behind them */
+.reel,.says,.how{isolation:isolate}
+.how{overflow:hidden}
+html{overflow-x:clip}
+.reel::before,.reel::after,.says::before,.says::after,.how::before,.how::after{content:"";position:absolute;z-index:-1;inset:auto;width:140px;height:140px;border-radius:50%;pointer-events:none}
+.reel::before{left:60%;top:26%;background:radial-gradient(closest-side,#7b6cf052,#7b6cf000);transform:scale(4);animation:wa 18s ease-in-out infinite alternate}
+.reel::after{left:2%;top:58%;background:radial-gradient(closest-side,#3fbcb04a,#3fbcb000);transform:scale(3.6);animation:wb 22s ease-in-out infinite alternate}
+.says::before{left:38%;top:40%;background:radial-gradient(closest-side,#e6b95e33,#e6b95e00);transform:scale(4.4);animation:wc 20s ease-in-out infinite alternate}
+.says::after{left:80%;top:8%;background:radial-gradient(closest-side,#3fbcb03d,#3fbcb000);transform:scale(3.4);animation:wb 17s ease-in-out infinite alternate-reverse}
+.how::before{left:6%;top:10%;background:radial-gradient(closest-side,#3fbcb03d,#3fbcb000);transform:scale(3.8);animation:wd 19s ease-in-out infinite alternate}
+.how::after{left:76%;top:62%;background:radial-gradient(closest-side,#7b6cf03d,#7b6cf000);transform:scale(3.8);animation:wa2 23s ease-in-out infinite alternate}
+@keyframes wa{0%{transform:translate(0,0) scale(4)}50%{transform:translate(-90px,34px) scale(4.6)}100%{transform:translate(-26px,-44px) scale(3.6)}}
+@keyframes wa2{0%{transform:translate(0,0) scale(3.8)}50%{transform:translate(-80px,-40px) scale(4.4)}100%{transform:translate(-20px,30px) scale(3.4)}}
+@keyframes wb{0%{transform:translate(0,0) scale(3.6)}50%{transform:translate(84px,-30px) scale(4.2)}100%{transform:translate(30px,44px) scale(3.2)}}
+@keyframes wc{0%{transform:translate(0,0) scale(4.4)}50%{transform:translate(60px,-36px) scale(5)}100%{transform:translate(-50px,26px) scale(4)}}
+@keyframes wd{0%{transform:translate(0,0) scale(3.8)}50%{transform:translate(70px,60px) scale(4.3)}100%{transform:translate(20px,-30px) scale(3.4)}}
+.talk::before{animation:we 21s ease-in-out infinite alternate}
+.talk::after{animation:we 25s ease-in-out infinite alternate-reverse}
+@keyframes we{from{transform:translate(0,0) scale(1)}to{transform:translate(-70px,50px) scale(1.18)}}
+
+/* what people say: the chat in the middle gets an edge whose colours run round it */
+.say .halo{overflow:hidden;background:none}
+.say .halo::before{content:"";position:absolute;left:50%;top:50%;width:190%;aspect-ratio:1;background:conic-gradient(from 0deg,#c48c2c,#3fbcb0 20%,#7b6cf0 40%,#3fbcb0 60%,#e6b95e 78%,#fff6d8 87%,#f7dfa0 91%,#c48c2c);transform:translate(-50%,-50%)}
+.say.on .halo::before{animation:spinc 5s linear infinite}
+.says.off .say.on .halo::before{animation:none}
+@keyframes spinc{to{transform:translate(-50%,-50%) rotate(1turn)}}
+
+/* the order box: two lights that run along its top and bottom edges */
+.orderbox::before{left:8%;right:auto;width:30%;height:2px;background:linear-gradient(90deg,#fff0,var(--g1),#fff,var(--t1),#fff0);filter:none;animation:edge 6s ease-in-out infinite alternate}
+.orderbox::after{content:"";position:absolute;left:8%;bottom:-1px;width:30%;height:2px;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,#fff0,var(--t1),#fff,var(--v1),#fff0);animation:edge 7.5s ease-in-out infinite alternate-reverse}
+@keyframes edge{from{transform:translateX(0)}to{transform:translateX(180%)}}
+
+/* contact: WhatsApp's icon sends out rings, the arrows nudge */
+.wi{position:relative}
+.w-wa .wi::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #25d366;opacity:0;pointer-events:none;animation:ping2 2.6s ease-out infinite}
+@keyframes ping2{0%{opacity:.85;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.5)}}
+.go{animation:nudge 2.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(-4px)}}
+[dir=ltr] .go{animation-name:nudge2}
+@keyframes nudge2{50%{transform:translateX(4px)}}
+.float::after{animation:ping2 2.8s ease-out 1.5s infinite}
+
+/* the footer: a light that runs along its top line */
+footer.foot::after{content:"";position:absolute;top:0;left:6%;width:30%;height:1px;pointer-events:none;background:linear-gradient(90deg,#fff0,#fff,#fff0);animation:edge 8s ease-in-out infinite alternate}
+
+/* a section's page: lights drifting in its title band, a ring going out round its icon, and a shine over each design as it comes in */
+.top{isolation:isolate}
+.top::before,.top::after{content:"";position:absolute;z-index:-1;width:150px;height:150px;border-radius:50%;pointer-events:none}
+.top::before{top:-40px;inset-inline-end:6%;background:radial-gradient(closest-side,#e6b95e3d,#e6b95e00);transform:scale(3);animation:wf 16s ease-in-out infinite alternate}
+.top::after{bottom:-70px;inset-inline-start:4%;background:radial-gradient(closest-side,#3fbcb038,#3fbcb000);transform:scale(3);animation:wf 20s ease-in-out infinite alternate-reverse}
+@keyframes wf{0%{transform:translate(0,0) scale(3)}50%{transform:translate(-60px,24px) scale(3.5)}100%{transform:translate(30px,-20px) scale(2.7)}}
+.top .tb::after{content:"";position:absolute;inset:-6px;border-radius:26px;border:1.5px solid #f7dfa0;opacity:0;pointer-events:none;animation:halo 3s ease-out 1s infinite}
+.card .pic::before{content:"";position:absolute;z-index:1;top:-20%;bottom:-20%;left:0;width:30%;pointer-events:none;background:linear-gradient(100deg,#fff0,#ffffff42 50%,#fff0);transform:translateX(-150%) skewX(-16deg)}
+.card.in .pic::before{animation:glint 10s var(--ease) calc(var(--d,0s) + .45s) infinite}
+@keyframes glint{0%{transform:translateX(-150%) skewX(-16deg)}14%,100%{transform:translateX(480%) skewX(-16deg)}}
+.play{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+
+/* loops stop while their part is off screen: taken off, not paused (paused ones keep a phone's main thread busy) */
+.off .beam,.off .dust i,.off .gl>i,.off .gl b,.off .fx::before,.off .fx::after,.off .btn.gold::before,.off .btn.gold::after,.off .cta-go::before,.off .cta-go::after,
+.off .tile picture::before,.off .big img,.off .tb,.off .nums::after,.off .ni,.off .hl::before,.off.reel::before,.off.reel::after,.off.how::before,.off.how::after,
+.off.talk::before,.off.talk::after,.says.off::before,.says.off::after,.off .orderbox::before,.off .orderbox::after,.off .wi::after,.off .go,.off.foot::after,.off .fbrand img,.off .orbit,.float.away::after{animation:none}
+
+/* the owner can make it calmer from the control panel: soft keeps things coming in but stops the loops, none stops all motion */
+[data-motion=soft] :is(.aura,.glints i,.shoot,.fl,.orbit,.beam,.dust i,.gl>i,.gl b,.big img,.tiles .tb,.ni,.go,.fbrand img,.play,.track),
+[data-motion=soft] .ring::after,[data-motion=soft] .fx::before,[data-motion=soft] .fx::after,[data-motion=soft] .btn.gold::before,[data-motion=soft] .btn.gold::after,
+[data-motion=soft] .navcta::before,[data-motion=soft] .navcta::after,[data-motion=soft] .cta-go::before,[data-motion=soft] .cta-go::after,[data-motion=soft] .lit::before,
+[data-motion=soft] .tile picture::before,[data-motion=soft] .nums::after,[data-motion=soft] .hl::before,[data-motion=soft] .reel::before,[data-motion=soft] .reel::after,
+[data-motion=soft] .says::before,[data-motion=soft] .says::after,[data-motion=soft] .how::before,[data-motion=soft] .how::after,[data-motion=soft] .talk::before,[data-motion=soft] .talk::after,
+[data-motion=soft] .say .halo::before,[data-motion=soft] .orderbox::before,[data-motion=soft] .orderbox::after,[data-motion=soft] .wi::after,[data-motion=soft] .float::after,
+[data-motion=soft] .foot::after,[data-motion=soft] .top::before,[data-motion=soft] .top::after,[data-motion=soft] .top .tb::after,[data-motion=soft] .cta-ic::after,
+[data-motion=soft] :is(.reel,.says,.ohead,.talk) h2::before,[data-motion=soft] .ohead::before{animation:none!important}
+[data-motion=soft] .fl,[data-motion=none] .fl{opacity:1}
+[data-motion=none] *,[data-motion=none] *::before,[data-motion=none] *::after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -593,24 +733,24 @@ html[dir=ltr] .bar .ic svg{transform:scaleX(-1)}
 
 <nav class="nav"><i class="bar-p" aria-hidden="true"></i><div class="wrap">
   <a class="me" href="#" aria-label="Smart Design"><img src="img/logo-small.webp" width="44" height="44" alt=""></a>
-  <div id="links"><a href="#team" data-ar="شغل تيم كامل" data-en="Full team packages">شغل تيم كامل</a><a href="#posters" data-ar="بوسترات" data-en="Posters">بوسترات</a><a href="#research" data-ar="أبحاث وتقارير" data-en="Papers and reports">أبحاث وتقارير</a><a href="#slides" data-ar="بريزنتيشن" data-en="Presentations">بريزنتيشن</a><a href="#flyers" data-ar="فلاير A4" data-en="A4 flyers">فلاير A4</a><a href="#brochures" data-ar="بروشورات" data-en="Brochures">بروشورات</a><a href="#cards" data-ar="كروت" data-en="Cards">كروت</a><a href="#labels" data-ar="ليبل وستيكرات" data-en="Labels and stickers">ليبل وستيكرات</a><a href="#boxes" data-ar="علب الأدوية" data-en="Medicine boxes">علب الأدوية</a><a href="#video" data-ar="فيديوهات" data-en="Videos">فيديوهات</a><a href="#logos" data-ar="لوجوهات" data-en="Logos">لوجوهات</a></div>
-  <a class="navcta" href="#order"><span data-ar="اطلب تصميمك" data-en="Order a design">اطلب تصميمك</span></a>
-  <button id="menu" type="button" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg><span data-ar="الأقسام" data-en="Sections">الأقسام</span></button>
+  <div id="links"><!--sd:links--><a href="#team" data-ar="شغل تيم كامل" data-en="Full team packages">شغل تيم كامل</a><a href="#posters" data-ar="بوسترات" data-en="Posters">بوسترات</a><a href="#research" data-ar="أبحاث وتقارير" data-en="Papers and reports">أبحاث وتقارير</a><a href="#slides" data-ar="بريزنتيشن" data-en="Presentations">بريزنتيشن</a><a href="#flyers" data-ar="فلاير A4" data-en="A4 flyers">فلاير A4</a><a href="#brochures" data-ar="بروشورات" data-en="Brochures">بروشورات</a><a href="#cards" data-ar="كروت" data-en="Cards">كروت</a><a href="#labels" data-ar="ليبل وستيكرات" data-en="Labels and stickers">ليبل وستيكرات</a><a href="#boxes" data-ar="علب الأدوية" data-en="Medicine boxes">علب الأدوية</a><a href="#video" data-ar="فيديوهات" data-en="Videos">فيديوهات</a><a href="#logos" data-ar="لوجوهات" data-en="Logos">لوجوهات</a><!--/sd:links--></div>
+  <a class="navcta" href="#order"><span class="fx" aria-hidden="true"></span><span data-k="nav.order" data-ar="اطلب تصميمك" data-en="Order a design">اطلب تصميمك</span></a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg><span data-k="nav.menu" data-ar="الأقسام" data-en="Sections">الأقسام</span></button>
   <button id="lang" type="button" lang="en">English</button>
 </div></nav>
 
 <main>
 <div id="home">
-  <header class="hero"><div class="sky" aria-hidden="true"><div class="lay l1"><i class="aura a1"></i><i class="aura a2"></i><i class="aura a3"></i><svg class="net" viewBox="0 0 1370 220" aria-hidden="true"><g class="lines"><path pathLength="1" d="M40 150L130 60" style="--i:0"/><path pathLength="1" d="M130 60L250 120" style="--i:1"/><path pathLength="1" d="M250 120L330 30" style="--i:2"/><path pathLength="1" d="M330 30L440 100" style="--i:3"/><path pathLength="1" d="M440 100L560 40" style="--i:4"/><path pathLength="1" d="M560 40L640 140" style="--i:5"/><path pathLength="1" d="M640 140L780 70" style="--i:6"/><path pathLength="1" d="M780 70L880 130" style="--i:7"/><path pathLength="1" d="M880 130L1000 36" style="--i:8"/><path pathLength="1" d="M1000 36L1110 110" style="--i:9"/><path pathLength="1" d="M1110 110L1230 50" style="--i:10"/><path pathLength="1" d="M1230 50L1330 140" style="--i:11"/><path pathLength="1" d="M130 60L330 30" style="--i:12"/><path pathLength="1" d="M330 30L560 40" style="--i:13"/><path pathLength="1" d="M560 40L780 70" style="--i:14"/><path pathLength="1" d="M780 70L1000 36" style="--i:15"/><path pathLength="1" d="M1000 36L1230 50" style="--i:16"/><path pathLength="1" d="M40 150L250 120" style="--i:17"/><path pathLength="1" d="M250 120L300 190" style="--i:18"/><path pathLength="1" d="M300 190L440 100" style="--i:19"/><path pathLength="1" d="M440 100L640 140" style="--i:20"/><path pathLength="1" d="M640 140L720 195" style="--i:21"/><path pathLength="1" d="M720 195L880 130" style="--i:22"/><path pathLength="1" d="M880 130L1060 190" style="--i:23"/><path pathLength="1" d="M1060 190L1110 110" style="--i:24"/><path pathLength="1" d="M40 150L300 190" style="--i:25"/><path pathLength="1" d="M300 190L640 140" style="--i:26"/><path pathLength="1" d="M720 195L780 70" style="--i:27"/><path pathLength="1" d="M1060 190L1330 140" style="--i:28"/><path pathLength="1" d="M880 130L1110 110" style="--i:29"/></g><g class="dots"><circle cx="40" cy="150" r="4.5" style="--i:0"/><circle cx="130" cy="60" r="3" style="--i:1"/><circle cx="250" cy="120" r="3" style="--i:2"/><circle cx="330" cy="30" r="4.5" style="--i:3"/><circle cx="440" cy="100" r="3" style="--i:4"/><circle cx="560" cy="40" r="3" style="--i:5"/><circle cx="640" cy="140" r="4.5" style="--i:6"/><circle cx="780" cy="70" r="3" style="--i:7"/><circle cx="880" cy="130" r="3" style="--i:8"/><circle cx="1000" cy="36" r="4.5" style="--i:9"/><circle cx="1110" cy="110" r="3" style="--i:10"/><circle cx="1230" cy="50" r="3" style="--i:11"/><circle cx="1330" cy="140" r="4.5" style="--i:12"/><circle cx="300" cy="190" r="3" style="--i:13"/><circle cx="720" cy="195" r="3" style="--i:14"/><circle cx="1060" cy="190" r="4.5" style="--i:15"/></g></svg></div><div class="lay l2"><span class="glints"><i style="--x:7%;--y:16%;--s:26px;--t:0s"></i><i style="--x:17%;--y:44%;--s:14px;--t:1.7s"></i><i style="--x:29%;--y:8%;--s:18px;--t:3.1s"></i><i style="--x:73%;--y:10%;--s:24px;--t:0.9s"></i><i style="--x:86%;--y:38%;--s:16px;--t:2.4s"></i><i style="--x:94%;--y:16%;--s:12px;--t:3.8s"></i><i style="--x:64%;--y:30%;--s:12px;--t:4.4s"></i><i style="--x:40%;--y:22%;--s:10px;--t:2s"></i><i style="--x:56%;--y:6%;--s:16px;--t:3.5s"></i><i style="--x:12%;--y:80%;--s:14px;--t:1.2s"></i><i style="--x:90%;--y:78%;--s:18px;--t:4.8s"></i></span><i class="shoot" style="--x:6%;--y:14%;--p:9s;--t:3s"></i><i class="shoot" style="--x:38%;--y:3%;--p:13s;--t:7.5s"></i></div><div class="lay l3"><span class="fl f1"><img src="img/work/onswik/cover.webp" width="420" height="840" alt="" decoding="async" fetchpriority="low"></span><span class="fl f2"><img src="img/work/silent-witness/cover.webp" width="600" height="338" alt="" decoding="async" fetchpriority="low"></span><span class="fl f3"><img src="img/work/fosfomycin/cover.webp" width="480" height="340" alt="" decoding="async" fetchpriority="low"></span><span class="fl f4"><img src="img/work/januvia-box/cover.webp" width="480" height="360" alt="" decoding="async" fetchpriority="low"></span><span class="fl f5"><img src="img/work/hbv/cover.webp" width="420" height="840" alt="" decoding="async" fetchpriority="low"></span></div></div><div class="wrap">
-    <span class="ring"><i class="orbit"><b></b></i><img class="mark" src="img/logo.webp" width="420" height="420" alt=""></span>
-    <div class="name"><h1><span>Smart</span> <span>Design</span></h1><p data-ar="المطلوب عليك، والتصميم علينا." data-en="Your task, our design.">المطلوب عليك، والتصميم علينا.</p><p class="rot"><span data-ar="بنصمم:" data-en="We design:">بنصمم:</span> <span class="words" id="words" aria-live="off"></span></p></div>
+  <header class="hero"><div class="sky" aria-hidden="true"><div class="lay l1"><i class="aura a1"></i><i class="aura a2"></i><i class="aura a3"></i><i class="beam"></i><svg class="net" viewBox="0 0 1370 220" aria-hidden="true"><g class="lines"><path pathLength="1" d="M40 150L130 60" style="--i:0"/><path pathLength="1" d="M130 60L250 120" style="--i:1"/><path pathLength="1" d="M250 120L330 30" style="--i:2"/><path pathLength="1" d="M330 30L440 100" style="--i:3"/><path pathLength="1" d="M440 100L560 40" style="--i:4"/><path pathLength="1" d="M560 40L640 140" style="--i:5"/><path pathLength="1" d="M640 140L780 70" style="--i:6"/><path pathLength="1" d="M780 70L880 130" style="--i:7"/><path pathLength="1" d="M880 130L1000 36" style="--i:8"/><path pathLength="1" d="M1000 36L1110 110" style="--i:9"/><path pathLength="1" d="M1110 110L1230 50" style="--i:10"/><path pathLength="1" d="M1230 50L1330 140" style="--i:11"/><path pathLength="1" d="M130 60L330 30" style="--i:12"/><path pathLength="1" d="M330 30L560 40" style="--i:13"/><path pathLength="1" d="M560 40L780 70" style="--i:14"/><path pathLength="1" d="M780 70L1000 36" style="--i:15"/><path pathLength="1" d="M1000 36L1230 50" style="--i:16"/><path pathLength="1" d="M40 150L250 120" style="--i:17"/><path pathLength="1" d="M250 120L300 190" style="--i:18"/><path pathLength="1" d="M300 190L440 100" style="--i:19"/><path pathLength="1" d="M440 100L640 140" style="--i:20"/><path pathLength="1" d="M640 140L720 195" style="--i:21"/><path pathLength="1" d="M720 195L880 130" style="--i:22"/><path pathLength="1" d="M880 130L1060 190" style="--i:23"/><path pathLength="1" d="M1060 190L1110 110" style="--i:24"/><path pathLength="1" d="M40 150L300 190" style="--i:25"/><path pathLength="1" d="M300 190L640 140" style="--i:26"/><path pathLength="1" d="M720 195L780 70" style="--i:27"/><path pathLength="1" d="M1060 190L1330 140" style="--i:28"/><path pathLength="1" d="M880 130L1110 110" style="--i:29"/></g><g class="dots"><circle cx="40" cy="150" r="4.5" style="--i:0"/><circle cx="130" cy="60" r="3" style="--i:1"/><circle cx="250" cy="120" r="3" style="--i:2"/><circle cx="330" cy="30" r="4.5" style="--i:3"/><circle cx="440" cy="100" r="3" style="--i:4"/><circle cx="560" cy="40" r="3" style="--i:5"/><circle cx="640" cy="140" r="4.5" style="--i:6"/><circle cx="780" cy="70" r="3" style="--i:7"/><circle cx="880" cy="130" r="3" style="--i:8"/><circle cx="1000" cy="36" r="4.5" style="--i:9"/><circle cx="1110" cy="110" r="3" style="--i:10"/><circle cx="1230" cy="50" r="3" style="--i:11"/><circle cx="1330" cy="140" r="4.5" style="--i:12"/><circle cx="300" cy="190" r="3" style="--i:13"/><circle cx="720" cy="195" r="3" style="--i:14"/><circle cx="1060" cy="190" r="4.5" style="--i:15"/></g></svg></div><div class="lay l2"><span class="glints"><i style="--x:7%;--y:16%;--s:26px;--t:0s"></i><i style="--x:17%;--y:44%;--s:14px;--t:1.7s"></i><i style="--x:29%;--y:8%;--s:18px;--t:3.1s"></i><i style="--x:73%;--y:10%;--s:24px;--t:0.9s"></i><i style="--x:86%;--y:38%;--s:16px;--t:2.4s"></i><i style="--x:94%;--y:16%;--s:12px;--t:3.8s"></i><i style="--x:64%;--y:30%;--s:12px;--t:4.4s"></i><i style="--x:40%;--y:22%;--s:10px;--t:2s"></i><i style="--x:56%;--y:6%;--s:16px;--t:3.5s"></i><i style="--x:12%;--y:80%;--s:14px;--t:1.2s"></i><i style="--x:90%;--y:78%;--s:18px;--t:4.8s"></i></span><span class="dust"><i style="--x:6%;--s:7px;--p:9s;--t:0s"></i><i style="--x:14%;--s:5px;--p:11s;--t:3.2s"></i><i style="--x:23%;--s:9px;--p:10s;--t:6.1s"></i><i style="--x:31%;--s:6px;--p:12s;--t:1.4s"></i><i style="--x:42%;--s:8px;--p:9.5s;--t:4.6s"></i><i style="--x:51%;--s:5px;--p:11.5s;--t:7.3s"></i><i style="--x:60%;--s:7px;--p:10.5s;--t:2.2s"></i><i style="--x:69%;--s:9px;--p:12s;--t:5.4s"></i><i style="--x:77%;--s:6px;--p:9s;--t:8.1s"></i><i style="--x:85%;--s:8px;--p:11s;--t:0.8s"></i><i style="--x:93%;--s:5px;--p:10s;--t:3.9s"></i><i style="--x:37%;--s:4px;--p:13s;--t:9.2s"></i></span><i class="shoot" style="--x:6%;--y:14%;--p:9s;--t:3s"></i><i class="shoot" style="--x:38%;--y:3%;--p:13s;--t:7.5s"></i></div><div class="lay l3"><!--sd:floaters--><span class="fl f1"><img src="img/work/onswik/cover.webp" width="420" height="840" alt="" decoding="async" fetchpriority="low"></span><span class="fl f2"><img src="img/work/silent-witness/cover.webp" width="600" height="338" alt="" decoding="async" fetchpriority="low"></span><span class="fl f3"><img src="img/work/fosfomycin/cover.webp" width="480" height="340" alt="" decoding="async" fetchpriority="low"></span><span class="fl f4"><img src="img/work/januvia-box/cover.webp" width="480" height="360" alt="" decoding="async" fetchpriority="low"></span><span class="fl f5"><img src="img/work/hbv/cover.webp" width="420" height="840" alt="" decoding="async" fetchpriority="low"></span><!--/sd:floaters--></div></div><div class="wrap">
+    <span class="ring"><i class="orbit"><b></b></i><i class="orbit o2"><b></b></i><i class="orbit o3"><b></b></i><img class="mark" src="img/logo.webp" width="420" height="420" alt=""></span>
+    <div class="name"><h1><span>Smart</span> <span>Design</span><span class="gl" aria-hidden="true"><i><b>Smart Design</b></i></span></h1><p data-k="hero.tag" data-ar="المطلوب عليك، والتصميم علينا." data-en="Your task, our design.">المطلوب عليك، والتصميم علينا.</p><p class="rot"><span data-k="hero.we" data-ar="بنصمم:" data-en="We design:">بنصمم:</span> <span class="words" id="words" aria-live="off"></span></p></div>
     <div class="acts">
-      <a class="btn gold" data-link="whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span data-ar="اطلب على واتساب" data-en="Order on WhatsApp">اطلب على واتساب</span></a>
-      <a class="btn line" href="#order"><span data-ar="اكتب طلبك" data-en="Write your order">اكتب طلبك</span></a>
+      <a class="btn gold" data-link="whatsapp" target="_blank" rel="noopener"><span class="fx" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span data-k="hero.wa" data-ar="اطلب على واتساب" data-en="Order on WhatsApp">اطلب على واتساب</span></a>
+      <a class="btn line" href="#order"><span class="fx" aria-hidden="true"></span><span data-k="hero.write" data-ar="اكتب طلبك" data-en="Write your order">اكتب طلبك</span></a>
     </div>
   </div></header>
 
-  <div class="wrap work"><div class="tiles">
+  <div class="wrap work"><div class="tiles"><!--sd:tiles-->
     <a class="tile big lit" style="--i:0" href="#team"><picture><source media="(max-width:1000px)" type="image/avif" srcset="img/home/team-wide.avif"><source media="(max-width:1000px)" srcset="img/home/team-wide.webp"><source type="image/avif" srcset="img/home/team.avif"><img src="img/home/team.webp" width="960" height="840" alt="" fetchpriority="high"></picture><span class="text"><b data-ar="شغل تيم كامل" data-en="Full team packages">شغل تيم كامل</b> <small data-ar="بوستر وفلاير وبروشور وكروت لنفس الموضوع" data-en="Poster, flyer, brochure and cards for one topic">بوستر وفلاير وبروشور وكروت لنفس الموضوع</small><small data-count="team"></small></span></a>
     <a class="tile tall" style="--i:1" href="#posters"><picture><source media="(min-width:1001px)" type="image/avif" srcset="img/home/posters-tall.avif"><source media="(min-width:1001px)" srcset="img/home/posters-tall.webp"><source type="image/avif" srcset="img/home/posters.avif"><img src="img/home/posters.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="بوسترات" data-en="Posters">بوسترات</b><small data-count="posters"></small></span></a>
     <a class="tile tall" style="--i:2" href="#research"><picture><source media="(min-width:1001px)" type="image/avif" srcset="img/home/research-tall.avif"><source media="(min-width:1001px)" srcset="img/home/research-tall.webp"><source type="image/avif" srcset="img/home/research.avif"><img src="img/home/research.webp" width="600" height="420" alt="" decoding="async"></picture><span class="text"><b data-ar="أبحاث وتقارير" data-en="Papers and reports">أبحاث وتقارير</b><small data-count="research"></small></span></a>
@@ -622,65 +762,66 @@ html[dir=ltr] .bar .ic svg{transform:scaleX(-1)}
     <a class="tile" style="--i:8" href="#boxes"><picture><source type="image/avif" srcset="img/home/boxes.avif"><img src="img/home/boxes.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="علب الأدوية" data-en="Medicine boxes">علب الأدوية</b><small data-count="boxes"></small></span></a>
     <a class="tile" style="--i:9" href="#video"><picture><source type="image/avif" srcset="img/home/video.avif"><img src="img/home/video.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="فيديوهات" data-en="Videos">فيديوهات</b><small data-count="video"></small></span></a>
     <a class="tile long" style="--i:10" href="#logos"><picture><source media="(min-width:1001px)" type="image/avif" srcset="img/home/logos-long.avif"><source media="(min-width:1001px)" srcset="img/home/logos-long.webp"><source type="image/avif" srcset="img/home/logos.avif"><img src="img/home/logos.webp" width="600" height="420" alt="" decoding="async" loading="lazy"></picture><span class="text"><b data-ar="لوجوهات" data-en="Logos">لوجوهات</b><small data-count="logos"></small></span></a>
-    <a class="tile cta lit" style="--i:11" href="#order"><span class="cta-in"><i class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></i><b data-ar="تصميمك الجاي هنا" data-en="Your next design goes here">تصميمك الجاي هنا</b><small data-ar="اختار نوع التصميم واكتب طلبك في دقيقة." data-en="Pick the design type and write your order in a minute.">اختار نوع التصميم واكتب طلبك في دقيقة.</small><span class="cta-go" data-ar="اكتب طلبك" data-en="Write your order">اكتب طلبك</span></span></a>
+    <!--/sd:tiles-->
+    <a class="tile cta lit" style="--i:11" href="#order"><span class="cta-in"><i class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></i><b data-k="cta.title" data-ar="تصميمك الجاي هنا" data-en="Your next design goes here">تصميمك الجاي هنا</b><small data-k="cta.text" data-ar="اختار نوع التصميم واكتب طلبك في دقيقة." data-en="Pick the design type and write your order in a minute.">اختار نوع التصميم واكتب طلبك في دقيقة.</small><span class="cta-go"><span class="fx" aria-hidden="true"></span><span data-k="cta.go" data-ar="اكتب طلبك" data-en="Write your order">اكتب طلبك</span></span></span></a>
   </div></div>
 
   <section class="stats wrap" aria-label="Smart Design"><div class="nums reveal">
-    <div><b data-num="designs">72</b><span data-ar="تصميم" data-en="designs">تصميم</span></div>
-    <div><b data-num="pages">345</b><span data-ar="صفحة وشريحة" data-en="pages and slides">صفحة وشريحة</span></div>
-    <div><b data-num="team">6</b><span data-ar="شغل تيم كامل" data-en="full team packages">شغل تيم كامل</span></div>
-    <div><b data-num="cats">10</b><span data-ar="قسم" data-en="sections">قسم</span></div>
+    <div><b data-num="designs">72</b><span data-k="stats.designs" data-ar="تصميم" data-en="designs">تصميم</span></div>
+    <div><b data-num="pages">345</b><span data-k="stats.pages" data-ar="صفحة وشريحة" data-en="pages and slides">صفحة وشريحة</span></div>
+    <div><b data-num="team">6</b><span data-k="stats.team" data-ar="شغل تيم كامل" data-en="full team packages">شغل تيم كامل</span></div>
+    <div><b data-num="cats">10</b><span data-k="stats.cats" data-ar="قسم" data-en="sections">قسم</span></div>
   </div></section>
 
-  <section class="reel" aria-labelledby="reel-t"><div class="wrap reveal"><h2 id="reel-t" data-ar="من شغلنا" data-en="From our work">من شغلنا</h2><p data-ar="دوس على أي تصميم وافتحه." data-en="Tap any design to open it.">دوس على أي تصميم وافتحه.</p></div>
+  <section class="reel" aria-labelledby="reel-t"><div class="wrap reveal"><h2 data-k="reel.title" id="reel-t" data-ar="من شغلنا" data-en="From our work">من شغلنا</h2><i class="hl" aria-hidden="true"></i><p data-k="reel.text" data-ar="دوس على أي تصميم وافتحه." data-en="Tap any design to open it.">دوس على أي تصميم وافتحه.</p></div>
     <div class="belt"><div class="track" id="track"></div></div>
     <div class="belt rev"><div class="track" id="track2"></div></div>
   </section>
 
   <section class="says" aria-labelledby="says-t"><div class="wrap">
-    <div class="says-h reveal"><h2 id="says-t" data-ar="آراء الناس فينا" data-en="What people say about us">آراء الناس فينا</h2><p data-ar="من محادثاتنا على واتساب مع اللي اشتغلنا معاهم." data-en="From our WhatsApp chats with the people we worked with.">من محادثاتنا على واتساب مع اللي اشتغلنا معاهم.</p></div>
+    <div class="says-h reveal"><h2 data-k="says.title" id="says-t" data-ar="آراء الناس فينا" data-en="What people say about us">آراء الناس فينا</h2><i class="hl" aria-hidden="true"></i><p data-k="says.text" data-ar="من محادثاتنا على واتساب مع اللي اشتغلنا معاهم." data-en="From our WhatsApp chats with the people we worked with.">من محادثاتنا على واتساب مع اللي اشتغلنا معاهم.</p></div>
     <div class="says-row"><button class="says-go" id="says-prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="says-track" id="says"></div><button class="says-go" id="says-next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
     <div class="says-dots" id="says-dots" aria-hidden="true"></div>
   </div></section>
 
   <section class="how" id="order"><div class="wrap">
     <div class="orderbox reveal" id="orderbox">
-      <h2 class="pop-h ohead" data-ar="اكتب طلبك" data-en="Write your order">اكتب طلبك</h2>
+      <h2 data-k="order.title" class="pop-h ohead" data-ar="اكتب طلبك" data-en="Write your order">اكتب طلبك</h2><i class="hl" aria-hidden="true"></i>
       <ol class="oflow" aria-label="Smart Design">
-        <li><b>1</b><span data-ar="اختار نوع التصميم، وحدد جامعتك وكليتك والليفل، وفردي ولا جروب" data-en="Pick the design type, your university, faculty and level, and one student or a group">اختار نوع التصميم، وحدد جامعتك وكليتك والليفل، وفردي ولا جروب</span></li>
-        <li><b>2</b><span data-ar="دوس «ابعت»، وواتساب يفتح والطلب مكتوب" data-en="Press “Send”: WhatsApp opens with the order written">دوس «ابعت»، وواتساب يفتح والطلب مكتوب</span></li>
-        <li><b>3</b><span data-ar="نرد عليك بالسعر والمدة، وتراجع التصميم قبل الملف النهائي" data-en="We reply with the price and time; you review before the final file">نرد عليك بالسعر والمدة، وتراجع التصميم قبل الملف النهائي</span></li>
+        <li><b>1</b><span data-k="order.step1" data-ar="اختار نوع التصميم، وحدد جامعتك وكليتك والليفل، وفردي ولا جروب" data-en="Pick the design type, your university, faculty and level, and one student or a group">اختار نوع التصميم، وحدد جامعتك وكليتك والليفل، وفردي ولا جروب</span></li>
+        <li><b>2</b><span data-k="order.step2" data-ar="دوس «ابعت»، وواتساب يفتح والطلب مكتوب" data-en="Press “Send”: WhatsApp opens with the order written">دوس «ابعت»، وواتساب يفتح والطلب مكتوب</span></li>
+        <li><b>3</b><span data-k="order.step3" data-ar="نرد عليك بالسعر والمدة، وتراجع التصميم قبل الملف النهائي" data-en="We reply with the price and time; you review before the final file">نرد عليك بالسعر والمدة، وتراجع التصميم قبل الملف النهائي</span></li>
       </ol>
       <div class="facts">
-        <p hidden><b data-ar="مدة التسليم:" data-en="Delivery time:">مدة التسليم:</b><span id="time"></span></p>
-        <p hidden><b data-ar="طريقة الدفع:" data-en="Payment:">طريقة الدفع:</b><span id="payment"></span></p>
+        <p hidden><b data-k="order.time" data-ar="مدة التسليم:" data-en="Delivery time:">مدة التسليم:</b><span id="time"></span></p>
+        <p hidden><b data-k="order.pay" data-ar="طريقة الدفع:" data-en="Payment:">طريقة الدفع:</b><span id="payment"></span></p>
       </div>
       <form id="oform" novalidate>
-        <div class="ofield"><span class="olabel" id="otype-l" data-ar="محتاج إيه؟" data-en="What do you need?">محتاج إيه؟</span><div class="ochips otypes" id="otype" role="radiogroup" aria-labelledby="otype-l"></div></div>
+        <div class="ofield"><span data-k="order.type" class="olabel" id="otype-l" data-ar="محتاج إيه؟" data-en="What do you need?">محتاج إيه؟</span><div class="ochips otypes" id="otype" role="radiogroup" aria-labelledby="otype-l"></div></div>
         <div class="odet" id="odet" aria-live="polite"></div>
         <div class="orow">
-          <label class="ofield"><span id="otopic-l" data-ar="الموضوع" data-en="Topic">الموضوع</span><input id="otopic" enterkeyhint="next"></label>
-          <label class="ofield"><span data-ar="اسمك" data-en="Your name">اسمك</span><input id="oname" autocomplete="name" enterkeyhint="next"></label>
+          <label class="ofield"><span data-k="order.topic" id="otopic-l" data-ar="الموضوع" data-en="Topic">الموضوع</span><input id="otopic" enterkeyhint="next"></label>
+          <label class="ofield"><span data-k="order.name" data-ar="اسمك" data-en="Your name">اسمك</span><input id="oname" autocomplete="name" enterkeyhint="next"></label>
         </div>
         <div class="orow">
-          <label class="ofield"><span data-ar="الجامعة" data-en="University">الجامعة</span><input id="ouni" list="ounis" autocomplete="organization" enterkeyhint="next" data-ph-ar="اكتب أو اختار جامعتك" data-ph-en="Type or pick your university"></label>
-          <label class="ofield"><span data-ar="الكلية" data-en="Faculty">الكلية</span><input id="ofac" list="ofacs" enterkeyhint="next" data-ph-ar="اكتب أو اختار كليتك" data-ph-en="Type or pick your faculty"></label>
+          <label class="ofield"><span data-k="order.uni" data-ar="الجامعة" data-en="University">الجامعة</span><input id="ouni" data-kp="order.uniPh" list="ounis" autocomplete="organization" enterkeyhint="next" data-ph-ar="اكتب أو اختار جامعتك" data-ph-en="Type or pick your university"></label>
+          <label class="ofield"><span data-k="order.fac" data-ar="الكلية" data-en="Faculty">الكلية</span><input id="ofac" data-kp="order.facPh" list="ofacs" enterkeyhint="next" data-ph-ar="اكتب أو اختار كليتك" data-ph-en="Type or pick your faculty"></label>
         </div>
         <datalist id="ounis"></datalist><datalist id="ofacs"></datalist>
-        <div class="ofield"><span class="olabel" id="olevel-l" data-ar="الليفل (الفرقة)" data-en="Level (year)">الليفل (الفرقة)</span><div class="ochips small" id="olevel" role="radiogroup" aria-labelledby="olevel-l"></div></div>
-        <div class="ofield"><span class="olabel" id="owho-l" data-ar="الأسماء: الطلب فردي ولا جروب؟" data-en="Names: one student or a group?">الأسماء: الطلب فردي ولا جروب؟</span><div class="ochips small" id="owho" role="radiogroup" aria-labelledby="owho-l"></div>
+        <div class="ofield"><span data-k="order.level" class="olabel" id="olevel-l" data-ar="الليفل (الفرقة)" data-en="Level (year)">الليفل (الفرقة)</span><div class="ochips small" id="olevel" role="radiogroup" aria-labelledby="olevel-l"></div></div>
+        <div class="ofield"><span data-k="order.who" class="olabel" id="owho-l" data-ar="الأسماء: الطلب فردي ولا جروب؟" data-en="Names: one student or a group?">الأسماء: الطلب فردي ولا جروب؟</span><div class="ochips small" id="owho" role="radiogroup" aria-labelledby="owho-l"></div>
           <div class="ogroup" id="ogroup" hidden>
-            <label class="ofield"><span data-ar="رقم الجروب (لو في)" data-en="Group number (if any)">رقم الجروب (لو في)</span><input id="ogno" inputmode="numeric" data-ph-ar="مثال: 13" data-ph-en="e.g. 13"></label>
-            <label class="ofield"><span data-ar="أسماء أعضاء الجروب" data-en="Group members' names">أسماء أعضاء الجروب</span><textarea id="onames" rows="3" data-ph-ar="كل اسم في سطر، ومعاه الـ ID لو مطلوب" data-ph-en="One name per line, with the ID if needed"></textarea></label>
+            <label class="ofield"><span data-k="order.gno" data-ar="رقم الجروب (لو في)" data-en="Group number (if any)">رقم الجروب (لو في)</span><input id="ogno" data-kp="order.gnoPh" inputmode="numeric" data-ph-ar="مثال: 13" data-ph-en="e.g. 13"></label>
+            <label class="ofield"><span data-k="order.names" data-ar="أسماء أعضاء الجروب" data-en="Group members' names">أسماء أعضاء الجروب</span><textarea id="onames" data-kp="order.namesPh" rows="3" data-ph-ar="كل اسم في سطر، ومعاه الـ ID لو مطلوب" data-ph-en="One name per line, with the ID if needed"></textarea></label>
           </div>
         </div>
-        <div class="ofield"><span class="olabel" id="owhen-l" data-ar="ميعاد التسليم" data-en="Deadline">ميعاد التسليم</span><div class="ochips small" id="owhen" role="radiogroup" aria-labelledby="owhen-l"></div><input id="odate" type="date" hidden aria-labelledby="owhen-l"></div>
-        <label class="ofield"><span data-ar="تفاصيل تانية (لو في)" data-en="Anything else (optional)">تفاصيل تانية (لو في)</span><textarea id="onote" rows="2" data-ph-ar="اللوجوهات، الألوان اللي بتحبها، اسم الدكتور…" data-ph-en="Logos, colours you like, the lecturer's name…"></textarea></label>
-        <div class="osum" id="osum" hidden><b data-ar="الرسالة اللي هتتبعت:" data-en="The message we will get:">الرسالة اللي هتتبعت:</b><p id="osum-t" dir="auto"></p></div>
+        <div class="ofield"><span data-k="order.when" class="olabel" id="owhen-l" data-ar="ميعاد التسليم" data-en="Deadline">ميعاد التسليم</span><div class="ochips small" id="owhen" role="radiogroup" aria-labelledby="owhen-l"></div><input id="odate" type="date" hidden aria-labelledby="owhen-l"></div>
+        <label class="ofield"><span data-k="order.note" data-ar="تفاصيل تانية (لو في)" data-en="Anything else (optional)">تفاصيل تانية (لو في)</span><textarea id="onote" data-kp="order.notePh" rows="2" data-ph-ar="اللوجوهات، الألوان اللي بتحبها، اسم الدكتور…" data-ph-en="Logos, colours you like, the lecturer's name…"></textarea></label>
+        <div class="osum" id="osum" hidden><b data-k="order.sum" data-ar="الرسالة اللي هتتبعت:" data-en="The message we will get:">الرسالة اللي هتتبعت:</b><p id="osum-t" dir="auto"></p></div>
         <p class="oerr" id="oerr" role="alert" hidden></p>
         <div class="oacts">
-          <button class="btn gold" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span data-ar="ابعت الطلب على واتساب" data-en="Send the order on WhatsApp">ابعت الطلب على واتساب</span></button>
-          <button class="btn soft" type="button" id="ocopy"><span data-ar="انسخ الطلب" data-en="Copy the order">انسخ الطلب</span></button>
+          <button class="btn gold" type="submit"><span class="fx" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span data-k="order.send" data-ar="ابعت الطلب على واتساب" data-en="Send the order on WhatsApp">ابعت الطلب على واتساب</span></button>
+          <button class="btn soft" type="button" id="ocopy"><span data-k="order.copy" data-ar="انسخ الطلب" data-en="Copy the order">انسخ الطلب</span></button>
         </div>
         <p class="ohint" id="ohint" role="status" hidden></p>
       </form>
@@ -692,17 +833,17 @@ html[dir=ltr] .bar .ic svg{transform:scaleX(-1)}
 
 <div class="talk" id="contact"><div class="wrap">
   <div class="reveal">
-    <h2 data-ar="عندك تصميم محتاجه؟" data-en="Need something designed?">عندك تصميم محتاجه؟</h2>
-    <p data-ar="كلمنا على أي واحد من دول، وهنرد عليك بسرعة." data-en="Message us on any of these and we will get back to you fast.">كلمنا على أي واحد من دول، وهنرد عليك بسرعة.</p>
+    <h2 data-k="talk.title" data-ar="عندك تصميم محتاجه؟" data-en="Need something designed?">عندك تصميم محتاجه؟</h2><i class="hl" aria-hidden="true"></i>
+    <p data-k="talk.text" data-ar="كلمنا على أي واحد من دول، وهنرد عليك بسرعة." data-en="Message us on any of these and we will get back to you fast.">كلمنا على أي واحد من دول، وهنرد عليك بسرعة.</p>
   </div>
   <div class="ways reveal">
-    <a class="way w-wa" data-link="whatsapp" target="_blank" rel="noopener"><i class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></i><span class="wt"><b data-ar="واتساب" data-en="WhatsApp">واتساب</b><small id="tel" dir="ltr"></small></span><i class="go" aria-hidden="true"></i></a>
-    <a class="way w-fb" data-link="facebook" target="_blank" rel="noopener"><i class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.6V7c0-.7.4-1 1-1h2V2.5h-2.8C10.9 2.5 10 4.4 10 6.8v1.8H7.5V12H10v9.5h4V12h2.8l.5-3.4Z"/></svg></i><span class="wt"><b data-ar="فيسبوك" data-en="Facebook">فيسبوك</b><small dir="ltr">Smart Design</small></span><i class="go" aria-hidden="true"></i></a>
-    <a class="way w-ig" data-link="instagram" target="_blank" rel="noopener"><i class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></i><span class="wt"><b data-ar="انستجرام" data-en="Instagram">انستجرام</b><small id="insta" dir="ltr"></small></span><i class="go" aria-hidden="true"></i></a>
+    <a class="way w-wa" data-link="whatsapp" target="_blank" rel="noopener"><i class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></i><span class="wt"><b data-k="talk.wa" data-ar="واتساب" data-en="WhatsApp">واتساب</b><small id="tel" dir="ltr"></small></span><i class="go" aria-hidden="true"></i></a>
+    <a class="way w-fb" data-link="facebook" target="_blank" rel="noopener"><i class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.6V7c0-.7.4-1 1-1h2V2.5h-2.8C10.9 2.5 10 4.4 10 6.8v1.8H7.5V12H10v9.5h4V12h2.8l.5-3.4Z"/></svg></i><span class="wt"><b data-k="talk.fb" data-ar="فيسبوك" data-en="Facebook">فيسبوك</b><small dir="ltr">Smart Design</small></span><i class="go" aria-hidden="true"></i></a>
+    <a class="way w-ig" data-link="instagram" target="_blank" rel="noopener"><i class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></i><span class="wt"><b data-k="talk.ig" data-ar="انستجرام" data-en="Instagram">انستجرام</b><small id="insta" dir="ltr"></small></span><i class="go" aria-hidden="true"></i></a>
   </div>
 </div></div>
 <footer class="foot"><div class="wrap">
-  <div class="fbrand"><img src="img/logo.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><div><b><span>Smart</span> <span>Design</span></b><p data-ar="المطلوب عليك، والتصميم علينا." data-en="Your task, our design.">المطلوب عليك، والتصميم علينا.</p></div></div>
+  <div class="fbrand"><img src="img/logo.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><div><b><span>Smart</span> <span>Design</span></b><p data-k="foot.tag" data-ar="المطلوب عليك، والتصميم علينا." data-en="Your task, our design.">المطلوب عليك، والتصميم علينا.</p></div></div>
   <nav class="flinks" id="flinks" aria-label="Smart Design"></nav>
   <div class="fbottom"><small>© 2026 Smart Design</small><div class="fways">
     <a data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></a>
@@ -715,12 +856,12 @@ html[dir=ltr] .bar .ic svg{transform:scaleX(-1)}
 <button id="up" type="button" aria-label="Top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="trk" cx="24" cy="24" r="20"/><circle class="prg" cx="24" cy="24" r="20"/><path d="M24 31V17m-7 7 7-7 7 7"/></svg></button>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" hidden><div class="sheet-in">
-  <div class="sheet-h"><h2 id="sheet-t" data-ar="الأقسام" data-en="Sections">الأقسام</h2><a class="home" href="#" data-ar="الرئيسية" data-en="Home">الرئيسية</a><button class="btn line" id="sheet-x" type="button" data-ar="إغلاق" data-en="Close">إغلاق</button></div>
+  <div class="sheet-h"><h2 data-k="sheet.title" id="sheet-t" data-ar="الأقسام" data-en="Sections">الأقسام</h2><a data-k="sheet.home" class="home" href="#" data-ar="الرئيسية" data-en="Home">الرئيسية</a><button data-k="sheet.close" class="btn line" id="sheet-x" type="button" data-ar="إغلاق" data-en="Close">إغلاق</button></div>
   <div class="sheet-g" id="sheet-g"></div>
 </div></div>
 
 <dialog id="box" aria-labelledby="cap">
-  <div class="bar"><p id="cap"></p><small id="tip"></small><span id="count"></span><button class="ic" id="prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ic" id="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="btn gold" id="like" target="_blank" rel="noopener" data-ar="اطلب زيه" data-en="Order one like this">اطلب زيه</a><button class="btn line" id="close" type="button" data-ar="إغلاق" data-en="Close">إغلاق</button></div>
+  <div class="bar"><p id="cap"></p><small id="tip"></small><span id="count"></span><button class="ic" id="prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ic" id="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="btn gold" id="like" target="_blank" rel="noopener"><span class="fx" aria-hidden="true"></span><span data-k="view.like" data-ar="اطلب زيه" data-en="Order one like this">اطلب زيه</span></a><button data-k="view.close" class="btn line" id="close" type="button" data-ar="إغلاق" data-en="Close">إغلاق</button></div>
   <div id="view" tabindex="0"></div>
 </dialog>
 </body>

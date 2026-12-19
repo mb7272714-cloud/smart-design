@@ -212,3 +212,91 @@ const WORKS = [
 // 5) آراء الناس فينا: صور المحادثات في فولدر img/reviews بالترتيب (1.webp و 2.webp …)
 //    الاسم متغطي في كل صورة، وبيظهر بس الطلب وسؤال «رايك؟» والرد
 const REVIEWS = [2, 3, 4, 13, 5, 6, 16, 7, 8, 14, 9, 10, 17, 11, 15, 12, 18, 1];
+
+// 6) الأقسام — الترتيب هنا هو ترتيب الظهور في القايمة اللي فوق والصفحة الرئيسية وفورم الطلب
+//    ar / en: الاسم     orderAr / orderEn: زرار الطلب في صفحة القسم     chipAr / chipEn: اسمه في فورم الطلب
+//    descAr / descEn: سطر تحت اسمه في الصفحة الرئيسية (اختياري)     icon: الأيقونة
+//    tile: شكل كارته في الرئيسية: big كبير، tall طويل، long عريض، normal عادي
+//    unit: بيتعد بإيه: designs تصميمات، pages صفحات، slides شرايح، sides وشوش، box علبة، images صور، videos فيديوهات
+//    cols: عدد الكروت في الصف [على الكمبيوتر، على الموبايل]     hidden: true يعني القسم مستخبي (شغله بيفضل محفوظ)
+const SECTIONS = [
+  { id: "team", ar: "شغل تيم كامل", en: "Full team packages", orderAr: "اطلب الباكدج", orderEn: "Order a full package", chipAr: "شغل تيم كامل", chipEn: "Team package", descAr: "بوستر وفلاير وبروشور وكروت لنفس الموضوع", descEn: "Poster, flyer, brochure and cards for one topic", tile: "big", icon: "team", unit: "designs", cols: [3, 1] },
+  { id: "posters", ar: "بوسترات", en: "Posters", orderAr: "اطلب بوستر", orderEn: "Order a poster", chipAr: "بوستر", chipEn: "Poster", tile: "tall", icon: "posters", unit: "designs", cols: [4, 2] },
+  { id: "research", ar: "أبحاث وتقارير", en: "Papers and reports", orderAr: "اطلب بحث", orderEn: "Order a paper", chipAr: "بحث أو تقرير", chipEn: "Paper", tile: "tall", icon: "research", unit: "pages", cols: [4, 2] },
+  { id: "slides", ar: "بريزنتيشن", en: "Presentations", orderAr: "اطلب بريزنتيشن", orderEn: "Order a presentation", chipAr: "بريزنتيشن", chipEn: "Slides", tile: "long", icon: "slides", unit: "slides", cols: [3, 1] },
+  { id: "flyers", ar: "فلاير A4", en: "A4 flyers", orderAr: "اطلب فلاير", orderEn: "Order a flyer", chipAr: "فلاير", chipEn: "Flyer", tile: "normal", icon: "flyers", unit: "designs", cols: [5, 2] },
+  { id: "brochures", ar: "بروشورات", en: "Brochures", orderAr: "اطلب بروشور", orderEn: "Order a brochure", chipAr: "بروشور", chipEn: "Brochure", tile: "normal", icon: "brochures", unit: "sides", cols: [4, 1] },
+  { id: "cards", ar: "كروت", en: "Cards", orderAr: "اطلب كروت", orderEn: "Order cards", chipAr: "كروت", chipEn: "Cards", tile: "normal", icon: "cards", unit: "designs", cols: [4, 2] },
+  { id: "labels", ar: "ليبل وستيكرات", en: "Labels and stickers", orderAr: "اطلب ليبل", orderEn: "Order a label", chipAr: "ليبل", chipEn: "Label", tile: "normal", icon: "labels", unit: "designs", cols: [4, 2] },
+  { id: "boxes", ar: "علب الأدوية", en: "Medicine boxes", orderAr: "اطلب علبة", orderEn: "Order a box", chipAr: "علبة دوا", chipEn: "Box", tile: "normal", icon: "boxes", unit: "box", cols: [4, 2] },
+  { id: "video", ar: "فيديوهات", en: "Videos", orderAr: "اطلب فيديو", orderEn: "Order a video", chipAr: "فيديو", chipEn: "Video", tile: "normal", icon: "video", unit: "videos", cols: [2, 1] },
+  { id: "logos", ar: "لوجوهات", en: "Logos", orderAr: "اطلب لوجو", orderEn: "Order a logo", chipAr: "لوجو", chipEn: "Logo", tile: "long", icon: "logos", unit: "designs", cols: [3, 1] }
+];
+
+// 7) فورم الطلب: الأسئلة اللي بتظهر لكل نوع تصميم، واختياراتها، والقوايم
+//    كل اختيار مكتوب [عربي, English]     type: choice اختيار واحد، multi أكتر من اختيار، num رقم، dims مقاس
+//    other: 1 يعني فيه اختيار «حاجة تانية» يكتب فيه     def: الاختيار اللي بيبقى متعلم من الأول
+const FORM = {
+  types: {
+    team: [
+      { id: "pieces", type: "multi", l: ["عايز إيه في الباكدج؟", "What goes in the package?"], m: ["الباكدج فيها", "The package has"], opts: [["بوستر", "Poster"], ["فلاير", "Flyer"], ["بروشور", "Brochure"], ["كروت", "Cards"], ["ليبل", "Labels"], ["لوجو", "Logo"], ["فيديو", "Video"], ["بريزنتيشن", "Presentation"], ["بحث أو تقرير", "Paper or report"], ["علبة دوا", "Medicine box"], ["فوتو بوينت", "Photo point"], ["ستيكرات", "Stickers"]], def: [0, 1, 2, 3], sub: { "0": [{ id: "p_size", type: "choice", l: ["مقاس البوستر", "Poster size"], opts: [["80×200 سم", "80×200 cm"], ["A3", "A3"], ["A4", "A4"]], other: 1, def: 0 }], "4": [{ id: "l_size", type: "choice", l: ["مقاس الليبل", "Label size"], opts: [["5×5 سم", "5×5 cm"], ["8×5 سم", "8×5 cm"], ["10×7 سم", "10×7 cm"], ["A6", "A6"]], other: 1, def: 0 }], "6": [{ id: "v_len", type: "choice", l: ["مدة الفيديو", "Video length"], opts: [["30 ثانية", "30 seconds"], ["دقيقة", "1 minute"], ["دقيقتين", "2 minutes"]], other: 1, def: 1 }], "7": [{ id: "s_count", type: "num", l: ["عدد السلايدات", "Number of slides"], def: 12, min: 3, max: 80 }], "8": [{ id: "r_count", type: "num", l: ["عدد صفحات البحث", "Pages in the paper"], def: 10, min: 1, max: 100 }] } }
+    ],
+    posters: [
+      { id: "size", type: "choice", l: ["مقاس البوستر", "Poster size"], opts: [["80×200 سم", "80×200 cm"], ["A3", "A3"], ["A4", "A4"], ["60×160 سم", "60×160 cm"], ["100×200 سم", "100×200 cm"], ["A2", "A2"], ["A1", "A1"]], other: 1, def: 0 },
+      { id: "count", type: "num", l: ["عدد البوسترات", "How many posters"], def: 1, min: 1, max: 20 }
+    ],
+    flyers: [
+      { id: "size", type: "choice", l: ["المقاس", "Size"], opts: [["A4", "A4"], ["A5", "A5"]], other: 1, def: 0 },
+      { id: "sides", type: "choice", l: ["الوشوش", "Sides"], opts: [["وش واحد", "One side"], ["وش وضهر", "Both sides"]], def: 0 },
+      { id: "count", type: "num", l: ["عدد التصميمات", "How many designs"], def: 1, min: 1, max: 20 }
+    ],
+    brochures: [
+      { id: "fold", type: "choice", l: ["شكل البروشور", "Brochure type"], opts: [["ثلاثي (3 طيات)", "Tri-fold"], ["ثنائي (طيتين)", "Bi-fold"]], other: 1, def: 0 },
+      { id: "size", type: "choice", l: ["المقاس", "Size"], opts: [["A4", "A4"], ["A3", "A3"]], def: 0 }
+    ],
+    cards: [
+      { id: "kind", type: "choice", l: ["نوع الكروت", "Card type"], opts: [["كارت شكر", "Thank-you card"], ["كارت شخصي", "Business card"], ["كروت لعبة", "Game cards"], ["كروت توعية", "Awareness cards"]], other: 1, def: 0 },
+      { id: "size", type: "choice", l: ["المقاس", "Size"], opts: [["A6", "A6"], ["9×5 سم", "9×5 cm"], ["A5", "A5"]], other: 1, def: 0 },
+      { id: "count", type: "num", l: ["عدد التصميمات", "How many designs"], def: 1, min: 1, max: 50 }
+    ],
+    labels: [
+      { id: "size", type: "choice", l: ["مقاس الليبل", "Label size"], opts: [["5×5 سم", "5×5 cm"], ["8×5 سم", "8×5 cm"], ["10×7 سم", "10×7 cm"], ["A6", "A6"]], other: 1, def: 0 },
+      { id: "use", type: "choice", l: ["الليبل لإيه؟", "What is the label for?"], m: ["الليبل هيتحط على", "The label goes on"], opts: [["علبة أو زجاجة", "A box or bottle"], ["كريم أو سيروم", "A cream or serum"], ["أكل أو شوكولاتة", "Food or chocolate"]], other: 1, def: 0 },
+      { id: "count", type: "num", l: ["عدد التصميمات", "How many designs"], def: 1, min: 1, max: 50 }
+    ],
+    boxes: [
+      { id: "dims", type: "dims", l: ["مقاس العلبة بالسنتي (لو تعرفه)", "Box size in cm (if you know it)"], ph: [["الطول", "Length"], ["العرض", "Width"], ["الارتفاع", "Height"]] },
+      { id: "count", type: "num", l: ["عدد العلب", "How many boxes"], def: 1, min: 1, max: 20 }
+    ],
+    slides: [
+      { id: "count", type: "num", l: ["عدد السلايدات", "Number of slides"], def: 12, min: 3, max: 80, quick: [8, 12, 15, 20] },
+      { id: "move", type: "choice", l: ["الانتقالات بين السلايدات", "Slide transitions"], opts: [["تحويل (Morph)", "Morph"], ["عادية", "Simple"]], def: 0 },
+      { id: "lang", type: "choice", l: ["لغة البريزنتيشن", "Language"], opts: [["إنجليزي", "English"], ["عربي", "Arabic"]], def: 0 }
+    ],
+    research: [
+      { id: "count", type: "num", l: ["عدد الصفحات", "Number of pages"], def: 10, min: 1, max: 100, quick: [5, 10, 15, 20] },
+      { id: "lang", type: "choice", l: ["لغة البحث", "Language"], opts: [["إنجليزي", "English"], ["عربي", "Arabic"]], def: 0 },
+      { id: "cover", type: "choice", l: ["الغلاف", "Cover"], opts: [["غلاف باللوجوهات", "Cover with logos"], ["من غير غلاف", "No cover"]], def: 0 }
+    ],
+    video: [
+      { id: "len", type: "choice", l: ["مدة الفيديو", "Length"], opts: [["30 ثانية", "30 seconds"], ["دقيقة", "1 minute"], ["دقيقتين", "2 minutes"]], other: 1, def: 1 },
+      { id: "shape", type: "choice", l: ["شكل الفيديو", "Format"], opts: [["عرضي 16:9", "Landscape 16:9"], ["طولي (ريلز)", "Vertical (reels)"], ["مربع", "Square"]], def: 0 }
+    ],
+    logos: [
+      { id: "style", type: "choice", l: ["ستايل اللوجو", "Logo style"], opts: [["بسيط", "Simple"], ["فخم", "Elegant"], ["مرح", "Playful"]], def: 0 },
+      { id: "count", type: "num", l: ["عدد الأفكار", "How many ideas"], def: 2, min: 1, max: 6 }
+    ]
+  },
+  topic: { logos: ["اسم البراند أو المشروع", "Brand or project name"] },
+  examples: { labels: ["ليبل سيروم Green Tea", "A Green Tea serum label"], team: "Hepatitis B", posters: ["التوعية بمرض السكر", "Diabetes awareness"], flyers: "Dengue Fever", brochures: "Fosfomycin", cards: ["كارت شكر لدكتور المادة", "A thank-you card for the lecturer"], boxes: ["علبة Januvia", "A Januvia box"], slides: "Ion Chromatography", research: "Proteins", video: ["Ozempic في دقيقة", "Ozempic in one minute"], logos: "KhodraLab" },
+  when: [["في أسرع وقت", "As soon as possible"], ["خلال 3 أيام", "Within 3 days"], ["خلال أسبوع", "Within a week"]],
+  unis: ["جامعة المنصورة الجديدة", "جامعة المنصورة", "جامعة دراية", "جامعة الإسماعيلية الجديدة الأهلية"],
+  facs: [["صيدلة", "Pharmacy"], ["طب بشري", "Medicine"], ["طب أسنان", "Dentistry"], ["علوم", "Science"], ["تمريض", "Nursing"], ["علاج طبيعي", "Physical therapy"], ["تكنولوجيا العلوم الصحية التطبيقية", "Applied health sciences technology"], ["هندسة", "Engineering"], ["حاسبات ومعلومات", "Computers and information"], ["تجارة وإدارة أعمال", "Business"], ["آداب", "Arts"]],
+  levels: [["ليفل 1", "Level 1"], ["ليفل 2", "Level 2"], ["ليفل 3", "Level 3"], ["ليفل 4", "Level 4"], ["ليفل 5", "Level 5"], ["ليفل 6", "Level 6"], ["دراسات عليا", "Postgraduate"]]
+};
+
+// 8) كلام الموقع اللي اتغير من لوحة التحكم (اللي مش مكتوب هنا بيفضل زي ما هو)
+const TEXTS = {};
+
+// 9) الشكل: الحركة (full كتير، soft هادية، none من غير حركة) والتصميمات اللي بتطير في الهيدر
+const LOOK = { motion: "full", floaters: ["onswik", "silent-witness", "fosfomycin", "januvia-box", "hbv"] };
