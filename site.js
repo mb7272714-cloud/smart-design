@@ -65,9 +65,13 @@ function note(w,u){
   return lang==="en"?(n===1?"1 "+u[4].slice(0,-1):n+" "+u[4]):n===1?u[0]:n===2?u[1]:n+" "+(n<11?u[2]:u[3]);
 }
 // cover.avif is the light one; cover.webp, then the first page, stand in when it is missing
-const coversOf=w=>(VER[w.id]?[]:[file(w,"cover.avif")]).concat(file(w,"cover.webp"),pageFile(w,pagesOf(w)[0]));
+// on a touch phone WebP comes first: an AVIF picture is smaller but costs the phone far more work to open while it scrolls
+const touch=matchMedia("(hover:none)").matches;
+const coversOf=w=>(VER[w.id]||touch?[]:[file(w,"cover.avif")]).concat(file(w,"cover.webp"),pageFile(w,pagesOf(w)[0]));
 
 /* ---------- a section: built once, then kept ---------- */
+// a card's loops (its shine) run only while it is on screen, so a long section does not keep dozens of them going
+const farSeen="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("far",!e.isIntersecting)),{rootMargin:"120px 0px"}):null;
 const built=new Map();
 function card(w,u,i,first,list){
   const b=el("button","card"+(w.feature?" wide":"")); b.style.setProperty("--i",Math.min(i,12)); const p=el("span","pic"), m=new Image(), h=el("h3","",w[lang]), src=coversOf(w);
@@ -79,7 +83,7 @@ function card(w,u,i,first,list){
   const chip=el("span","chip"+(hasShow(w)||w.video?" play-chip":""));
   chip.innerHTML=hasShow(w)||w.video?'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M10.5 7.5v6M7.5 10.5h6"/></svg>';
   chip.append(el("span","",hasShow(w)?T("card.show","شوف العرض","Watch the show"):w.video?T("card.play","شغّل الفيديو","Play the video"):T("card.zoom","اضغط للتكبير","Tap to enlarge"))); p.append(chip);
-  b.append(p,h,el("small","",note(w,u))); b.onclick=()=>show(w,m.currentSrc,list); return b;
+  b.append(p,h,el("small","",note(w,u))); b.onclick=()=>show(w,m.currentSrc,list); if(farSeen){b.classList.add("far");farSeen.observe(b)} return b;
 }
 function section(k){
   const key=k+lang+phone.matches; if(built.has(key)) return built.get(key);
@@ -111,7 +115,7 @@ function show(w,cover,list,d){
   $("cap").replaceChildren(Object.assign(el("bdi","",w[lang]),{dir:dirOf(w[lang])}));
   const u=wa(T("wa.like","السلام عليكم، عايز تصميم زي: ","Hello, I would like a design like: ")+w[lang]); $("like").hidden=!u; if(u)$("like").href=u;
   const many=!!ring&&ring.length>1&&at>-1; $("prev").hidden=$("next").hidden=!many; $("count").textContent=many?(at+1)+" / "+ring.length:"";
-  if(!box.open){ box.showModal(); history.pushState({view:1},""); document.documentElement.style.overflow="hidden" }
+  if(!box.open){ box.showModal(); history.pushState({view:1},""); document.documentElement.style.overflow="hidden"; document.documentElement.classList.add("vopen") }
   see.disconnect(); view.classList.toggle("side",!!d); if(d) view.style.setProperty("--sx",d*(lang==="ar"?-70:70)+"px");
   view.classList.remove("zoom");
   const film=()=>{const f=el("video");f.controls=f.playsInline=true;f.muted=w.cat==="slides";f.preload="metadata";f.poster=file(w,"cover.webp");f.src="video/"+w.id+".mp4"+ver(w.id);f.play().catch(()=>{});return f};
@@ -133,7 +137,7 @@ function show(w,cover,list,d){
   }
   view.scrollTop=0; view.focus({preventScroll:true});
 }
-function shut(){ see.disconnect(); ring=null; document.documentElement.style.overflow=""; view.replaceChildren(); if(box.open) box.close() }
+function shut(){ see.disconnect(); ring=null; document.documentElement.style.overflow=""; document.documentElement.classList.remove("vopen"); view.replaceChildren(); if(box.open) box.close() }
 function step(d){ if(!ring||ring.length<2||at<0) return; const n=ring[(at+d+ring.length)%ring.length]; show(n,coversOf(n)[0],null,d) }
 $("prev").onclick=()=>step(-1); $("next").onclick=()=>step(1);
 addEventListener("keydown",e=>{
@@ -162,7 +166,7 @@ const calm={matches:false}; // the owner wants the motion on every device
 function go(keep){
   const id=location.hash.slice(1), stay=!CATS[id]&&!$("home").hidden;
   // a soft hand-over between home and sections where the browser can do it
-  if(!keep&&!stay&&document.startViewTransition&&!calm.matches&&document.documentElement.dataset.perf!=="lite"&&!box.open){document.startViewTransition(()=>move(keep));return}
+  if(!keep&&!stay&&document.startViewTransition&&!calm.matches&&!box.open){document.startViewTransition(()=>move(keep));return}
   move(keep);
 }
 function move(keep){
