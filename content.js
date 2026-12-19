@@ -93,6 +93,8 @@ const WORKS = [
   { id: "zika", cat: "posters", use: [1], ar: "Zika Virus", en: "Zika Virus" },
   { id: "mec233",             cat: "posters", pages: 1, ar: "Human and Equipment Safety",   en: "Human and Equipment Safety" },
   { id: "electrodiagnosis",   cat: "posters", pages: 1, ar: "Electrodiagnosis",             en: "Electrodiagnosis" },
+  { id: "forensic-dentistry", cat: "posters", pages: 1, ar: "Forensic Dentistry",           en: "Forensic Dentistry" },
+  { id: "used-cooking-oil",   cat: "posters", pages: 1, ar: "Used Cooking Oil",             en: "Used Cooking Oil" },
 
   { id: "flyer-onswik",       cat: "flyers", src: "onswik",    use: [2],    ar: "Onswik",               en: "Onswik" },
   { id: "flyer-hbv",          cat: "flyers", src: "hbv",       use: [1],    ar: "Hepatitis B",          en: "Hepatitis B" },
@@ -105,6 +107,8 @@ const WORKS = [
   { id: "dysmenorrhea",       cat: "flyers", pages: 1,         ar: "Dysmenorrhea",         en: "Dysmenorrhea" },
   { id: "rtpcr",              cat: "flyers", pages: 1,         ar: "Reverse Transcriptase PCR", en: "Reverse Transcriptase PCR" },
   { id: "flyer-voltaren",     cat: "flyers", pages: 1,         ar: "Voltaren",             en: "Voltaren" },
+  { id: "flyer-metformin",    cat: "flyers", pages: 1,         ar: "Metformin",            en: "Metformin" },
+  { id: "flyer-contafever",   cat: "flyers", pages: 1,         ar: "Contafever N",         en: "Contafever N" },
 
   { id: "fosfomycin",         cat: "brochures", pages: 2, ar: "Fosfomycin",                 en: "Fosfomycin" },
   { id: "tobramycin",         cat: "brochures", pages: 2, ar: "Tobramycin",                 en: "Tobramycin" },
@@ -117,6 +121,8 @@ const WORKS = [
   { id: "brochure-gout",      cat: "brochures", pages: 2, ar: "Gout",                       en: "Gout" },
   { id: "brochure-ppe",       cat: "brochures", pages: 2, ar: "PPE for COVID-19",           en: "PPE for COVID-19" },
   { id: "brochure-antiseptics", cat: "brochures", pages: 2, ar: "Antiseptics",              en: "Antiseptics" },
+  { id: "brochure-bruxism",   cat: "brochures", pages: 2, ar: "Bruxism",                    en: "Bruxism" },
+  { id: "brochure-dental-anomalies", cat: "brochures", pages: 1, ar: "Dental Anomalies",   en: "Dental Anomalies" },
   { id: "brochure-onswik",    cat: "brochures", src: "onswik",   use: [3, 4], ar: "Onswik",          en: "Onswik" },
   { id: "brochure-foundayo",  cat: "brochures", src: "foundayo", use: [3],    ar: "Foundayo",        en: "Foundayo" },
   { id: "brochure-cmv",       cat: "brochures", src: "cmv",      use: [3, 4], ar: "Cytomegalovirus", en: "Cytomegalovirus" },
@@ -142,6 +148,7 @@ const WORKS = [
   { id: "xigduo-box",         cat: "boxes", pages: 3, ar: "علبتين Xigduo XR",               en: "Xigduo XR boxes" },
 
   { id: "organic-farming",    cat: "slides", pages: 8,  ar: "الزراعة العضوية",              en: "Organic Farming" },
+  { id: "organometallic-chemistry", cat: "slides", pages: 15, ar: "When Chemistry Breaks the Rules", en: "When Chemistry Breaks the Rules" },
   { id: "dental",             cat: "slides", pages: 9,  ar: "Mummifying and Bleaching Agents", en: "Mummifying and Bleaching Agents" },
   { id: "fashion",            cat: "slides", pages: 5,  ar: "Fashion & Style",              en: "Fashion & Style" },
   { id: "ion-chromatography", cat: "slides", pages: 18, ar: "Ion Chromatography",           en: "Ion Chromatography" },
@@ -201,6 +208,8 @@ const WORKS = [
   { id: "nursing-english",    cat: "research", pages: 7,  ar: "Nursing English Topics",     en: "Nursing English Topics" },
   { id: "dental-amalgam",     cat: "research", pages: 7,  ar: "Dental Amalgam",             en: "Dental Amalgam" },
   { id: "thermometers-teal",  cat: "research", pages: 6,  ar: "Thermometers",               en: "Thermometers" },
+  { id: "proline",            cat: "research", pages: 3,  ar: "Proline",                    en: "Proline" },
+  { id: "dental-porcelain",   cat: "research", pages: 5,  ar: "Dental Porcelain",           en: "Dental Porcelain" },
 
   { id: "ozempic-video",      cat: "video", video: true, pages: 1, ar: "Ozempic في دقيقة", en: "Ozempic in one minute" },
 
