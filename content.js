@@ -1,4 +1,4 @@
-// آخر نشر من لوحة التحكم: 2026-12-19T10:46:04.299Z
+// آخر نشر من لوحة التحكم: 2026-12-19T13:03:36.663Z
 /* ============================================================
    ده الملف الوحيد اللي بتعدل فيه
    ============================================================ */
@@ -65,7 +65,10 @@ const VERSIONS = {
   "rushton-turbine": 1797684822552,
   "silent-witness": 1797684822552,
   "vaccines": 1797684822552,
-  "zerbaxa": 1797684822552, "dental": 1797684822552, "organic-farming": 1797684822552, "organometallic-chemistry": 1797684822552};
+  "zerbaxa": 1797684822552,
+  "dental": 1797684822552,
+  "organic-farming": 1797684822552
+};
 
 // 4) الأعمال — الترتيب هنا هو ترتيب الظهور في الموقع
 //    كل شغل له فولدر جوه img/work باسم الـ id، وفيه:
@@ -137,7 +140,6 @@ const WORKS = [
   { id: "fashion", cat: "slides", pages: 5, ar: "Fashion & Style", en: "Fashion & Style" },
   { id: "dental", cat: "slides", pages: 9, ar: "Mummifying and Bleaching Agents", en: "Mummifying and Bleaching Agents" },
   { id: "silent-witness", cat: "slides", pages: 9, ar: "Silent Witness", en: "Silent Witness" },
-  { id: "organometallic-chemistry", cat: "slides", pages: 15, ar: "When Chemistry Breaks the Rules", en: "When Chemistry Breaks the Rules" },
   { id: "ion-chromatography", cat: "slides", pages: 18, ar: "Ion Chromatography", en: "Ion Chromatography" },
   { id: "khodralab", cat: "slides", pages: 12, ar: "KhodraLab", en: "KhodraLab", arNote: "عرض مشروع، 12 شريحة", enNote: "Investor pitch, 12 slides" },
   { id: "ammonium", cat: "slides", pages: 15, ar: "Ammonium Chloride", en: "Ammonium Chloride" },
